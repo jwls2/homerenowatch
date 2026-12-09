@@ -1,0 +1,2553 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Design your space — HomeRenoWatch</title>
+    <style>
+      /* Self-hosted elegant face (Jost) — no external fonts */
+      @font-face {
+        font-family: "Jost"; font-style: normal; font-weight: 500; font-display: swap;
+        src: url("assets/fonts/jost-latin-ext-500-normal.woff2") format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: "Jost"; font-style: normal; font-weight: 500; font-display: swap;
+        src: url("assets/fonts/jost-latin-500-normal.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Jost"; font-style: normal; font-weight: 600; font-display: swap;
+        src: url("assets/fonts/jost-latin-ext-600-normal.woff2") format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: "Jost"; font-style: normal; font-weight: 600; font-display: swap;
+        src: url("assets/fonts/jost-latin-600-normal.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Jost"; font-style: normal; font-weight: 700; font-display: swap;
+        src: url("assets/fonts/jost-latin-ext-700-normal.woff2") format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: "Jost"; font-style: normal; font-weight: 700; font-display: swap;
+        src: url("assets/fonts/jost-latin-700-normal.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      :root {
+        color-scheme: light;
+        --bg: #eef1f3;
+        --bg-2: #dde5e9;
+        --silver: linear-gradient(150deg, #ffffff 0%, #ffffff 20%, #f2f7f9 40%, #d3dee4 66%, #ffffff 86%, #f7fbfc 100%);
+        --silver-soft: linear-gradient(165deg, #ffffff 0%, rgba(255,255,255,0.98) 30%, rgba(226,233,237,0.9) 58%, rgba(255,255,255,0.98) 100%);
+        --charcoal: #232a30;
+        --charcoal-2: #171d21;
+        --ink: #20272d;
+        --ink-soft: #3c474f;
+        --ink-dim: #5a6871;
+        --mint: #57d9ae;
+        --mint-bright: #7fe7c3;
+        --mint-hi: #a9f5d8;
+        --mint-mid: #4ecfa3;
+        --mint-deep: #2b7a64;
+        --mint-grad: linear-gradient(120deg, #f4fffa 0%, #e2f9ee 22%, #b5efd6 48%, #8fe6c2 74%, #cdf6e2 90%, #f6fffb 100%);
+        --line: rgba(0, 168, 112, 0.5);
+        --line-soft: rgba(35, 42, 48, 0.16);
+        --field: rgba(255, 255, 255, 0.78);
+        --shadow: 0 24px 50px -20px rgba(35, 42, 48, 0.42), 0 0 0 1px rgba(94, 231, 184, 0.3), inset 0 2px 0 rgba(255,255,255,1), inset 0 -1px 0 rgba(255,255,255,0.4);
+        --shadow-soft: 0 14px 32px -16px rgba(35, 42, 48, 0.32), 0 0 0 1px rgba(35,42,48,0.06), inset 0 2px 0 rgba(255,255,255,1), inset 0 -8px 16px rgba(255,255,255,0.35);
+        --glow: 0 5px 16px -6px rgba(30, 165, 118, 0.32);
+        --radius: 24px;
+        --sans: "Jost", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        color: var(--ink);
+        font-size: 17px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        line-height: 1.7;
+        background:
+          radial-gradient(900px 480px at 85% -6%, rgba(94, 231, 184, 0.10) 0%, rgba(94, 231, 184, 0.04) 42%, transparent 68%),
+          radial-gradient(760px 520px at -12% 22%, rgba(143, 255, 217, 0.13) 0%, transparent 55%),
+          radial-gradient(1000px 700px at 110% 78%, rgba(80, 220, 175, 0.07) 0%, transparent 55%),
+          radial-gradient(420px 200px at 30% -4%, rgba(255, 255, 255, 0.95) 0%, transparent 70%),
+          linear-gradient(105deg, transparent 38%, rgba(255,255,255,0.75) 47%, transparent 57%),
+          linear-gradient(115deg, rgba(255,255,255,0.98) 0%, transparent 34%),
+          linear-gradient(180deg, #ffffff 0%, var(--bg) 34%, var(--bg-2) 100%);
+        background-color: var(--bg);
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+      h1, h2, h3 { font-family: var(--sans); margin: 0; line-height: 1.22; letter-spacing: 0.014em; font-weight: 700; }
+      p { margin: 0; }
+      strong, b { font-weight: 700; }
+      button, input, select, textarea { font: inherit; color: inherit; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+      label { display: block; font-weight: 600; font-size: 0.76rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mint-deep); margin-bottom: 0.5rem; }
+      input[type="text"], input[type="email"], input[type="password"], input[type="number"], select, textarea {
+        width: 100%; padding: 0.78rem 0.95rem; border: 1px solid var(--line-soft);
+        border-radius: 14px; background: var(--field); font-size: 1rem;
+        transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+      }
+      input::placeholder { color: #7b8a92; }
+      select option { background: #ffffff; color: var(--ink); }
+      input:focus, select:focus, textarea:focus {
+        outline: none; border-color: var(--mint);
+        box-shadow: 0 0 0 3px rgba(94, 231, 184, 0.35); background: #ffffff;
+      }
+      textarea { resize: vertical; min-height: 5.5rem; }
+
+      /* ---------- App header ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 50;
+        background: rgba(248, 250, 251, 0.78);
+        backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5);
+        border-bottom: 1px solid var(--line-soft);
+      }
+      .topbar-in {
+        max-width: 1120px; margin: 0 auto; padding: 0.65rem 1.1rem;
+        display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap;
+      }
+      .brand { display: flex; align-items: center; gap: 0.6rem; margin-right: auto; }
+      .brand-mark {
+        width: 38px; height: 38px; border-radius: 12px; flex: none;
+        background: var(--mint-grad);
+        display: grid; place-items: center; color: #052e21;
+        box-shadow: var(--glow), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      }
+      .brand-name { font-size: 1.22rem; font-weight: 600; letter-spacing: 0.04em; }
+      .brand-name em {
+        font-style: normal;
+        background: var(--mint-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      nav.mainnav {
+        display: flex; gap: 0.25rem; padding: 0.28rem;
+        background: rgba(255,255,255,0.72); border: 1px solid var(--line-soft); border-radius: 999px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 6px 18px -10px rgba(35,42,48,0.35);
+      }
+      .navbtn {
+        border: none; background: transparent; cursor: pointer; color: var(--ink-soft);
+        padding: 0.5rem 1rem; border-radius: 999px; font-weight: 600; font-size: 0.93rem; letter-spacing: 0.05em; min-height: 2.4rem;
+        transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+      }
+      .navbtn:hover { color: var(--ink); }
+      .navbtn.active { background: var(--mint-grad); color: #10181c; font-weight: 700; box-shadow: 0 4px 12px -5px rgba(30, 165, 118, 0.45); }
+
+      /* ---------- Layout ---------- */
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.1rem 3.5rem; }
+      .screen { display: none; }
+      .screen.on { display: block; animation: screenIn 0.45s cubic-bezier(0.22, 0.9, 0.3, 1) both; }
+      @keyframes screenIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+      .rise { opacity: 0; transform: translateY(22px); }
+      .rise.in { animation: riseIn 0.5s cubic-bezier(0.22, 0.9, 0.3, 1) both; animation-delay: calc(var(--d, 0) * 70ms); }
+      @keyframes riseIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 2.3rem 0 1.4rem; }
+      .hero h1 { font-size: clamp(2.55rem, 5.2vw, 3.9rem); font-weight: 700; line-height: 1.16; letter-spacing: 0.01em; max-width: 16ch; }
+      .hero h1 .mint {
+        background: var(--mint-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .hero .lede { margin-top: 1.4rem; font-size: 1.18rem; font-weight: 600; line-height: 1.75; color: var(--ink-soft); max-width: 37rem; }
+      .hero-cta { margin-top: 1.7rem; display: flex; gap: 0.7rem; flex-wrap: wrap; }
+      .word { display: inline-block; }
+      .hero.play .word { animation: wordIn 0.3s ease-out both; animation-delay: calc(var(--i) * 35ms); }
+      @keyframes wordIn { from { opacity: 0.35; transform: translateY(0.16em); } to { opacity: 1; transform: none; } }
+
+      .showcase {
+        margin-top: 2.2rem; border-radius: 28px; padding: 1.5rem;
+        background: linear-gradient(155deg, #ffffff 0%, #f0f5f3 55%, #e4f2ec 100%);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 18px 44px -18px rgba(94, 231, 184, 0.4);
+        display: grid; gap: 1.2rem;
+      }
+      @media (min-width: 760px) { .showcase { grid-template-columns: 1.25fr 1fr; align-items: center; padding: 1.8rem; } }
+      .showcase .sc-kicker { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--mint); }
+      .showcase h2 { font-size: clamp(1.6rem, 4vw, 2.15rem); margin-top: 0.5rem; }
+      .showcase .sc-sub { color: var(--ink-soft); margin-top: 0.45rem; font-size: 0.99rem; }
+      .sc-stats { display: grid; gap: 0.7rem; }
+      .sc-stat {
+        border-radius: 18px; padding: 0.95rem 1.1rem;
+        background: linear-gradient(150deg, #2b343b 0%, #171d21 100%); border: 1px solid rgba(94,231,184,0.35);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      }
+      .sc-stat .k { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mint); }
+      .sc-stat .v { font-size: 1.5rem; font-weight: 600; letter-spacing: 0.01em; margin-top: 0.2rem; }
+      .sc-stat .v.mintv { background: var(--mint-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+      /* ---------- Buttons ---------- */
+      .btn {
+        position: relative; overflow: hidden;
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+        border: none; cursor: pointer; border-radius: 999px; font-weight: 600;
+        padding: 0.82rem 1.6rem; font-size: 1rem; text-decoration: none; letter-spacing: 0.05em;
+        transition: transform 0.16s, box-shadow 0.16s, background 0.16s, border-color 0.16s;
+      }
+      .btn:active { transform: scale(0.97); }
+      .btn-teal { background: var(--mint-grad); color: #052e21; box-shadow: var(--glow), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
+      .btn-teal::after {
+        content: ""; position: absolute; inset: 0;
+        background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+        transform: translateX(-120%); transition: transform 0.55s ease;
+      }
+      .btn-teal:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -10px rgba(30, 165, 118, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.75); }
+      .btn-teal:hover::after { transform: translateX(120%); }
+      .btn-ghost { background: rgba(255,255,255,0.72); color: var(--ink); border: 1px solid var(--line); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+      .btn-ghost:hover { background: rgba(94, 231, 184, 0.13); border-color: var(--mint); }
+      .btn-small { padding: 0.6rem 1.15rem; font-size: 0.95rem; }
+      .btn[disabled] { opacity: 0.45; cursor: default; transform: none; box-shadow: none; }
+      .btn[disabled]::after { display: none; }
+
+      /* ---------- Cards & modules ---------- */
+      .card {
+        background: var(--silver-soft);
+        border: 1px solid var(--line-soft); border-radius: var(--radius);
+        box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+        padding: 1.6rem; margin-top: 1.5rem;
+      }
+      .card h2 { font-size: 1.75rem; margin-bottom: 0.55rem; }
+      .card h3 { font-size: 1.25rem; }
+      .card .sub { color: var(--ink-soft); font-size: 0.98rem; }
+      .grid3 { display: grid; gap: 1rem; margin-top: 1.5rem; }
+      @media (min-width: 760px) { .grid3 { grid-template-columns: repeat(3, 1fr); } }
+      .step {
+        background: linear-gradient(155deg, #39464f 0%, #232a30 48%, #12181c 100%);
+        border: 1px solid rgba(94, 231, 184, 0.4); border-radius: var(--radius);
+        padding: 1.5rem; color: #eef6f2;
+        box-shadow: inset 0 2px 0 rgba(255,255,255,0.25), inset 0 -16px 28px rgba(0,0,0,0.32), 0 18px 38px -18px rgba(18,23,27,0.55);
+      }
+      .step .n {
+        width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+        background: var(--mint-grad); color: #052e21;
+        font-weight: 600; font-size: 1.35rem; letter-spacing: 0; margin-bottom: 0.85rem;
+        box-shadow: 0 8px 22px -6px rgba(94, 231, 184, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      }
+      .step h3 { margin-bottom: 0.4rem; font-size: 1.3rem; color: #f4fffa; }
+      .step p { color: #d9e6ea; font-size: 0.97rem; }
+
+      .authbox .row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.1rem; }
+      .fineprint { font-size: 0.88rem; color: var(--ink-dim); margin-top: 0.85rem; }
+
+      footer.site {
+        margin-top: 3rem; border-top: 1px solid var(--line-soft); padding-top: 1.4rem;
+        color: var(--ink-dim); font-size: 0.95rem; display: flex; gap: 0.8rem; align-items: flex-start;
+      }
+      footer.site svg { flex: none; color: var(--mint); margin-top: 0.1rem; }
+
+      /* ---------- Projects screen ---------- */
+      .pagehead { padding: 2.4rem 0 0.4rem; }
+      .pagehead h1 { font-size: clamp(2.3rem, 6.5vw, 3.4rem); font-weight: 700; }
+      .pagehead .sub { color: var(--ink-soft); margin-top: 0.5rem; font-size: 1.05rem; }
+      .proj {
+        display: flex; gap: 1.05rem; align-items: center; width: 100%; text-align: left;
+        background: linear-gradient(155deg, #ffffff 0%, #e9f0f3 52%, #b9f6df 100%);
+        border: 1px solid var(--line); border-radius: 26px;
+        box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        padding: 1.35rem 1.45rem; margin-top: 1.1rem; cursor: pointer;
+        transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+      }
+      .proj:hover { transform: translateY(-3px); border-color: var(--mint); box-shadow: var(--shadow), var(--glow); }
+      .proj:active { transform: scale(0.99); }
+      .proj .thumb {
+        width: 58px; height: 58px; border-radius: 17px; flex: none; display: grid; place-items: center;
+        background: var(--mint-grad); color: #052e21;
+        box-shadow: 0 8px 22px -6px rgba(94, 231, 184, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      }
+      .proj h3 { font-size: 1.35rem; }
+      .proj p { color: var(--ink-soft); font-size: 0.95rem; margin-top: 0.2rem; }
+      .proj .go {
+        margin-left: auto; flex: none; width: 38px; height: 38px; border-radius: 50%;
+        display: grid; place-items: center; color: #052e21; background: var(--mint-grad);
+        box-shadow: 0 6px 18px -5px rgba(94, 231, 184, 0.65);
+      }
+      .formgrid { display: grid; gap: 0.95rem; margin-top: 1.05rem; }
+      @media (min-width: 640px) { .formgrid.two { grid-template-columns: 1fr 1fr; } }
+      .checkline { display: flex; gap: 0.65rem; align-items: flex-start; font-weight: 600; font-size: 0.97rem; text-transform: none; letter-spacing: normal; color: inherit; }
+      .checkline input { width: 22px; height: 22px; margin-top: 0.15rem; accent-color: var(--mint-mid); flex: none; }
+      .panel-gold {
+        background: linear-gradient(150deg, rgba(94, 231, 184, 0.38), rgba(143,255,217,0.35) 55%, rgba(255,255,255,0.85));
+        border: 1px solid var(--mint); border-radius: var(--radius);
+        box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 34px -14px rgba(94, 231, 184, 0.4);
+        padding: 1.6rem; margin-top: 1.5rem;
+      }
+      .panel-gold h2 { font-size: 1.7rem; margin-bottom: 0.55rem; }
+      .panel-gold p + p { margin-top: 0.6rem; }
+      .formactions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.15rem; }
+      .saved-note { display: none; margin-top: 0.95rem; font-weight: 600; letter-spacing: 0.03em; color: var(--mint-hi); }
+      .saved-note.show { display: block; animation: screenIn 0.35s both; }
+
+      /* ---------- Project screen ---------- */
+      .projhead { padding: 2rem 0 0.2rem; }
+      .projhead h1 { font-size: clamp(2.3rem, 7vw, 3.6rem); font-weight: 700; margin-top: 0.6rem; }
+      .projhead .addr { color: var(--ink-soft); margin-top: 0.5rem; font-size: 1.05rem; }
+      .backlink {
+        background: rgba(255,255,255,0.72); border: 1px solid var(--line-soft); cursor: pointer;
+        color: var(--ink); font-weight: 600; letter-spacing: 0.03em; border-radius: 999px;
+        padding: 0.45rem 0.95rem 0.45rem 0.75rem; min-height: 2.4rem;
+        display: inline-flex; align-items: center; gap: 0.35rem;
+        transition: background 0.16s, border-color 0.16s;
+      }
+      .backlink:hover { background: rgba(94, 231, 184, 0.13); border-color: var(--mint); }
+      .backlink svg { color: var(--mint-hi); }
+
+      .seclist { list-style: none; margin: 1.05rem 0 0; padding: 0; display: grid; gap: 0.7rem; }
+      .seclist li {
+        display: flex; gap: 0.9rem; align-items: flex-start;
+        border: 1px solid var(--line-soft); border-radius: 18px; padding: 1rem 1.1rem;
+        background: rgba(255,255,255,0.68); box-shadow: inset 0 1px 0 rgba(255,255,255,0.95);
+      }
+      .seclist .ic {
+        width: 44px; height: 44px; border-radius: 13px; flex: none; display: grid; place-items: center;
+        background: linear-gradient(140deg, rgba(94, 231, 184, 0.32), rgba(94, 231, 184, 0.12));
+        color: var(--mint-hi); border: 1px solid var(--line);
+      }
+      .seclist .nm { font-weight: 600; letter-spacing: 0.02em; }
+      .seclist .tp { color: var(--ink-dim); font-size: 0.9rem; text-transform: capitalize; }
+      .seclist .nt { color: var(--ink-soft); font-size: 0.92rem; margin-top: 0.2rem; }
+      .seclist li.new { animation: popIn 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+      @keyframes popIn { from { opacity: 0; transform: scale(0.94) translateY(10px); } to { opacity: 1; transform: none; } }
+
+      .readback {
+        display: none; margin-top: 1.05rem; border: 1px solid var(--mint); border-radius: 18px;
+        padding: 1.1rem 1.2rem;
+        background: linear-gradient(150deg, rgba(94, 231, 184, 0.34), rgba(143,255,217,0.28));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      }
+      .readback.show { display: block; animation: screenIn 0.4s both; }
+      .readback .rb-text { font-size: 1.28rem; font-weight: 600; letter-spacing: 0.01em; line-height: 1.6; margin: 0.45rem 0 0.85rem; }
+      .confirmed-note { display: none; margin-top: 0.95rem; font-weight: 600; letter-spacing: 0.02em; color: var(--mint-hi); align-items: center; gap: 0.45rem; }
+      .confirmed-note.show { display: inline-flex; animation: screenIn 0.35s both; }
+
+      .reveal { display: none; }
+      .reveal.show { display: block; }
+      .stages { list-style: none; margin: 1.15rem 0 0; padding: 0; display: grid; gap: 0.55rem; }
+      .stages li {
+        display: flex; gap: 0.8rem; align-items: center; padding: 0.75rem 1rem;
+        border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(255,255,255,0.72);
+        opacity: 0; transform: translateX(-14px);
+      }
+      .reveal.show .stages li { animation: stageIn 0.4s cubic-bezier(0.22, 0.9, 0.3, 1) both; animation-delay: calc(var(--i) * 65ms); }
+      @keyframes stageIn { to { opacity: 1; transform: none; } }
+      .stages .sn {
+        width: 30px; height: 30px; border-radius: 9px; flex: none; display: grid; place-items: center;
+        background: var(--mint-grad); color: #052e21; font-weight: 600; font-size: 0.95rem;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      }
+      .stages .snm { font-weight: 600; letter-spacing: 0.02em; }
+      .stages .snt { color: var(--ink-soft); font-size: 0.92rem; }
+
+      .estbox {
+        margin-top: 1.4rem; border-radius: 26px; padding: 1.6rem;
+        background:
+          radial-gradient(520px 240px at 88% -10%, rgba(204, 255, 240, 0.75) 0%, transparent 60%),
+          linear-gradient(150deg, #33424b 0%, #1a2228 42%, #0d1215 100%);
+        color: #f4fffa;
+        border: 1px solid var(--mint);
+        box-shadow: var(--shadow), 0 18px 40px -14px rgba(94, 231, 184, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      }
+      .estbox .big {
+        font-size: clamp(2.7rem, 8.5vw, 4rem); font-weight: 700; letter-spacing: 0.01em; line-height: 1.1;
+        background: linear-gradient(115deg, #f0fff9 0%, var(--mint-hi) 30%, var(--mint) 62%, #a9f5d8 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        filter: drop-shadow(0 3px 10px rgba(94, 231, 184, 0.35));
+      }
+      .estbox .lbl { font-size: 0.92rem; color: var(--ink-soft); }
+      .estbox .lbl.top { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--mint); margin-bottom: 0.4rem; }
+      .estrows { margin-top: 1.05rem; display: grid; gap: 0.45rem; font-size: 0.98rem; }
+      .estrows .r { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid rgba(255, 250, 240, 0.16); padding-top: 0.55rem; }
+      .estrows .r strong { color: var(--mint-hi); white-space: nowrap; }
+      .estwarn { margin-top: 0.9rem; font-size: 0.93rem; color: var(--ink-soft); }
+
+      /* Schedule timeline */
+      .forecast { font-size: 1.7rem; font-weight: 600; letter-spacing: 0.01em; margin-top: 1.05rem; }
+      .forecast .date {
+        background: var(--mint-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .forecast-note { color: var(--ink-soft); font-size: 0.95rem; margin-top: 0.3rem; }
+      .timeline { margin-top: 1.6rem; position: relative; padding-left: 0.4rem; }
+      .tl-track { position: absolute; left: 15px; top: 8px; bottom: 8px; width: 4px; border-radius: 4px; background: rgba(35,42,48,0.14); overflow: hidden; }
+      .tl-fill { width: 100%; height: 0%; background: linear-gradient(var(--mint-hi), var(--mint-mid)); box-shadow: 0 0 8px rgba(94, 231, 184, 0.55); }
+      .reveal.show .tl-fill { animation: drawLine 1.3s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both; }
+      @keyframes drawLine { from { height: 0%; } to { height: 100%; } }
+      .tl-step { position: relative; display: flex; gap: 1rem; align-items: flex-start; padding: 0.55rem 0; opacity: 0; transform: translateY(10px); }
+      .reveal.show .tl-step { animation: stageIn 0.35s ease both; animation-delay: calc(0.2s + var(--i) * 0.13s); }
+      .tl-dot {
+        width: 26px; height: 26px; border-radius: 50%; flex: none; margin-left: 2px; z-index: 1;
+        background: #ffffff; border: 3px solid var(--mint-mid); display: grid; place-items: center;
+        box-shadow: 0 0 0 4px rgba(94, 231, 184, 0.22), 0 0 9px rgba(94, 231, 184, 0.45);
+      }
+      .tl-dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--mint-hi); }
+      .tl-step .t { font-weight: 600; letter-spacing: 0.02em; }
+      .tl-step .d { color: var(--ink-soft); font-size: 0.92rem; }
+      .slipbox {
+        margin-top: 1.4rem; border: 1px solid var(--line-soft); border-radius: 18px; padding: 1.1rem 1.2rem;
+        background: rgba(255,255,255,0.68); box-shadow: inset 0 1px 0 rgba(255,255,255,0.95);
+      }
+      .slip-result { display: none; margin-top: 0.85rem; font-weight: 600; }
+      .slip-result.show { display: block; animation: screenIn 0.35s both; }
+
+      .uploadgrid { display: grid; gap: 0.95rem; margin-top: 1.05rem; }
+      .filepick {
+        display: flex; align-items: center; gap: 0.8rem; border: 1.5px dashed var(--mint);
+        border-radius: 16px; padding: 1.05rem 1.15rem; cursor: pointer; font-weight: 600; font-size: 1rem; text-transform: none; letter-spacing: normal; color: inherit;
+        background: linear-gradient(150deg, rgba(94, 231, 184, 0.24), rgba(94, 231, 184, 0.09));
+        transition: background 0.16s;
+      }
+      .filepick:hover { background: linear-gradient(150deg, rgba(94, 231, 184, 0.34), rgba(94, 231, 184, 0.15)); }
+      .filepick svg { color: var(--mint-hi); flex: none; }
+      .filepick input { display: none; }
+      .fname { font-weight: 600; color: var(--ink-soft); font-size: 0.93rem; }
+      .rights { display: none; }
+      .rights.show { display: flex; }
+
+      .kv { display: grid; gap: 0.85rem; margin-top: 1.05rem; }
+      .kv .item {
+        display: flex; gap: 0.9rem; align-items: flex-start;
+        border: 1px solid var(--line-soft); border-radius: 18px; padding: 1rem 1.1rem;
+        background: rgba(255,255,255,0.68); box-shadow: inset 0 1px 0 rgba(255,255,255,0.95);
+      }
+      .kv .ic {
+        width: 44px; height: 44px; border-radius: 13px; flex: none; display: grid; place-items: center;
+        background: linear-gradient(140deg, rgba(94, 231, 184, 0.32), rgba(94, 231, 184, 0.12));
+        color: var(--mint-hi); border: 1px solid var(--line);
+      }
+      .kv .t { font-weight: 600; letter-spacing: 0.02em; }
+      .kv .d { color: var(--ink-soft); font-size: 0.95rem; }
+
+      .toast {
+        position: fixed; left: 50%; bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 1rem);
+        transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+        background: var(--mint-grad); color: #052e21; padding: 0.8rem 1.35rem; border-radius: 999px;
+        font-weight: 600; letter-spacing: 0.03em; box-shadow: var(--shadow), var(--glow); z-index: 90; transition: opacity 0.28s, transform 0.28s;
+        max-width: calc(100vw - 2rem); text-align: center;
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+      @media (max-width: 560px) {
+        .topbar-in { gap: 0.6rem; }
+        nav.mainnav { width: 100%; }
+        .navbtn { flex: 1; padding: 0.5rem 0.4rem; }
+        .hero { padding-top: 2.2rem; }
+        .card, .panel-gold { padding: 1.3rem; }
+        .estbox { padding: 1.35rem; }
+      }
+
+      /* ---------- Silvery Bright + Mint contrast tuning ---------- */
+      /* Gradient text on silver needs the deeper end of the mint range to stay readable */
+      .hero h1 .mint, .brand-name em, .forecast .date {
+        background: linear-gradient(115deg, #3cb48e 0%, #63dcab 42%, #9df0cd 74%, #d9fbe9 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .showcase .sc-kicker, .card h2 + .sub strong { color: var(--mint-deep); }
+      /* Charcoal stat panels: light text on charcoal */
+      .sc-stat .k { color: var(--mint-hi); }
+      .sc-stat .v { color: #f4fffa; }
+      .sc-stat .v.mintv {
+        background: linear-gradient(115deg, #f0fff9 0%, var(--mint-hi) 30%, var(--mint-bright) 62%, #a9f5d8 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      /* Estimate box sits on charcoal: lift its soft text */
+      .estbox .lbl { color: #c9d6dc; }
+      .estbox .lbl.top { color: var(--mint-hi); }
+      .estbox .estwarn { color: #c9d6dc; }
+      .estrows .r { border-top-color: rgba(240, 255, 249, 0.22); }
+      /* Pale mint icons/notes were designed for a dark page — deepen on silver */
+      .backlink svg, .filepick svg { color: var(--mint-deep); }
+      .seclist .ic, .kv .ic { color: var(--mint-deep); background: linear-gradient(140deg, rgba(94,231,184,0.42), rgba(94,231,184,0.16)); }
+      .saved-note, .confirmed-note { color: var(--mint-deep); }
+      .tl-dot::after { background: var(--mint-mid); }
+      /* Metallic sheen sweep across silver cards */
+      .card, .step { position: relative; }
+      .showcase { border-color: rgba(34,197,141,0.28); }
+
+      /* ---------- Gloss pass: polished glass & metal ---------- */
+      .topbar { box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 12px 30px -18px rgba(35,42,48,0.4); }
+      nav.mainnav {
+        background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(238,245,247,0.78));
+        box-shadow: inset 0 2px 0 #ffffff, inset 0 -10px 18px rgba(255,255,255,0.55), 0 10px 24px -12px rgba(35,42,48,0.42);
+      }
+      .navbtn.active { box-shadow: 0 5px 12px -5px rgba(30, 165, 118, 0.4), inset 0 2px 0 rgba(255,255,255,0.9), inset 0 -6px 10px rgba(0,121,90,0.22); }
+      .brand-mark { box-shadow: var(--glow), inset 0 2px 0 rgba(255,255,255,0.95), inset 0 -6px 10px rgba(0,121,90,0.25); }
+      .btn-teal { box-shadow: var(--glow), inset 0 2px 0 rgba(255,255,255,0.95), inset 0 -10px 18px rgba(0,121,90,0.28); }
+      .btn-teal::before {
+        content: ""; position: absolute; left: 6%; right: 6%; top: 2px; height: 46%;
+        border-radius: 999px; pointer-events: none;
+        background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0));
+      }
+      .btn-ghost {
+        background: linear-gradient(180deg, rgba(255,255,255,0.97), rgba(255,255,255,0.55));
+        box-shadow: inset 0 2px 0 #ffffff, inset 0 -8px 14px rgba(255,255,255,0.4), 0 8px 20px -12px rgba(35,42,48,0.35);
+      }
+      .btn-ghost:hover { background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(216,255,241,0.6)); }
+      .card, .step, .showcase, .proj, .panel-gold, .readback { position: relative; }
+      .card::before, .step::before, .showcase::before, .proj::before, .panel-gold::before, .readback::before {
+        content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+        background: linear-gradient(180deg, rgba(255,255,255,0.38) 0%, rgba(255,255,255,0.12) 16%, rgba(255,255,255,0) 36%);
+      }
+      .card, .step { box-shadow: var(--shadow-soft), inset 0 2px 0 #ffffff; }
+      .showcase { box-shadow: var(--shadow), inset 0 2px 0 #ffffff, 0 18px 44px -18px rgba(30, 165, 118, 0.25); }
+      .sc-stat {
+        background: linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0) 46%), linear-gradient(150deg, #2f3a41 0%, #171d21 100%);
+        box-shadow: inset 0 2px 0 rgba(255,255,255,0.4), inset 0 -16px 26px rgba(0,0,0,0.35);
+      }
+      .step .n, .proj .thumb, .stages .sn {
+        box-shadow: 0 8px 18px -6px rgba(94, 231, 184, 0.45), inset 0 2px 0 rgba(255,255,255,0.95), inset 0 -6px 10px rgba(0,121,90,0.25);
+      }
+      .proj .go { box-shadow: 0 6px 16px -5px rgba(94, 231, 184, 0.5), inset 0 2px 0 rgba(255,255,255,0.9), inset 0 -5px 8px rgba(0,121,90,0.25); }
+      input[type="text"], input[type="email"], input[type="password"], input[type="number"], select, textarea {
+        background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.66));
+        box-shadow: inset 0 2px 0 rgba(255,255,255,0.95), inset 0 -8px 14px rgba(255,255,255,0.45);
+      }
+      .seclist li, .kv .item, .slipbox { box-shadow: inset 0 2px 0 #ffffff, inset 0 -8px 14px rgba(255,255,255,0.5), 0 10px 22px -16px rgba(35,42,48,0.3); }
+      .filepick { box-shadow: inset 0 2px 0 rgba(255,255,255,0.9), 0 10px 24px -14px rgba(94, 231, 184, 0.32); }
+      .backlink { background: linear-gradient(180deg, rgba(255,255,255,0.97), rgba(255,255,255,0.6)); box-shadow: inset 0 2px 0 #ffffff, 0 8px 18px -12px rgba(35,42,48,0.35); }
+      .estbox {
+        box-shadow: var(--shadow), 0 20px 44px -14px rgba(94, 231, 184, 0.45), inset 0 2px 0 rgba(255,255,255,0.5), inset 0 -18px 30px rgba(0,0,0,0.35);
+      }
+      .estbox::before {
+        content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+        background: linear-gradient(168deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.07) 30%, rgba(255,255,255,0) 52%);
+      }
+      .estbox { position: relative; }
+      .tl-fill { background: linear-gradient(90deg, #4ecfa3 0%, #eafff7 50%, #4ecfa3 100%); box-shadow: 0 0 9px rgba(94, 231, 184, 0.6); }
+      .tl-dot {
+        background: radial-gradient(circle at 34% 30%, #ffffff 0%, #d9fff1 55%, #a9f5dc 100%);
+        box-shadow: 0 0 0 4px rgba(94, 231, 184, 0.28), 0 0 10px rgba(94, 231, 184, 0.5), inset 0 -3px 6px rgba(0,121,90,0.3);
+      }
+      .toast { box-shadow: var(--shadow), var(--glow), inset 0 2px 0 rgba(255,255,255,0.9), inset 0 -8px 14px rgba(0,121,90,0.25); }
+
+      /* ---------- Hero house: beside the headline, as the owner settled it ---------- */
+      /* Text on one side, the house at the side of it — the original photo in
+         a taller, upright frame at the owner's request: the frame crops the
+         photo's sides, the house kept whole and centred, no overlays, no
+         glow, no movement */
+      .hero-grid { display: grid; gap: 2rem; }
+      @media (min-width: 880px) {
+        .hero-grid { grid-template-columns: 1.05fr 0.95fr; align-items: center; gap: 2.4rem; }
+        .hero-copy { max-width: none; }
+      }
+      .hero-copy { max-width: 46rem; }
+      .house { margin: 0; }
+      .house-frame {
+        position: relative; overflow: hidden; border-radius: 26px;
+        aspect-ratio: 1 / 1;
+        border: 1px solid rgba(35, 42, 48, 0.22);
+        box-shadow: 0 24px 50px -22px rgba(35, 42, 48, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      }
+      .house-frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 48% 50%; }
+
+      /* ---------- Charcoal strengthening: a real third partner ---------- */
+      .topbar {
+        background: linear-gradient(165deg, rgba(53,65,73,0.97) 0%, rgba(29,36,41,0.97) 55%, rgba(16,21,24,0.98) 100%);
+        border-bottom: 1px solid rgba(94, 231, 184, 0.45);
+        box-shadow: inset 0 2px 0 rgba(255,255,255,0.25), inset 0 -14px 26px rgba(0,0,0,0.35), 0 14px 34px -16px rgba(18,23,27,0.55);
+      }
+      .brand-name { color: #f4fffa; }
+      .brand-name em { background: var(--mint-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      nav.mainnav {
+        background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.05));
+        border-color: rgba(255,255,255,0.18);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -8px 14px rgba(0,0,0,0.25);
+      }
+      .navbtn { color: #c3d2d9; }
+      .navbtn:hover { color: #ffffff; }
+      .proj {
+        background: linear-gradient(155deg, #39464f 0%, #232a30 48%, #12181c 100%);
+        border-color: rgba(94, 231, 184, 0.45); color: #f4fffa;
+        box-shadow: inset 0 2px 0 rgba(255,255,255,0.25), inset 0 -16px 28px rgba(0,0,0,0.32), 0 18px 38px -18px rgba(18,23,27,0.55);
+      }
+      .proj h3 { color: #f4fffa; }
+      .proj p { color: #d9e6ea; }
+      .panel-gold {
+        background: linear-gradient(155deg, #39464f 0%, #232a30 48%, #12181c 100%);
+        border-color: var(--mint); color: #eef6f2;
+        box-shadow: inset 0 2px 0 rgba(255,255,255,0.25), inset 0 -16px 28px rgba(0,0,0,0.32), 0 18px 40px -16px rgba(94, 231, 184, 0.35), 0 16px 34px -16px rgba(18,23,27,0.5);
+      }
+      .authbox {
+        background: linear-gradient(155deg, #39464f 0%, #232a30 48%, #12181c 100%);
+        border-color: rgba(94, 231, 184, 0.45); color: #eef6f2;
+        box-shadow: inset 0 2px 0 rgba(255,255,255,0.25), inset 0 -16px 28px rgba(0,0,0,0.32), 0 20px 42px -18px rgba(18,23,27,0.55);
+      }
+      .authbox h2 { color: #f4fffa; }
+      .authbox .sub { color: #d9e6ea; }
+      .authbox .fineprint { color: #9fb2ba; }
+      .authbox .btn-ghost {
+        background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06));
+        color: #f4fffa; border-color: rgba(143,255,217,0.5);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
+      }
+      .authbox .btn-ghost:hover { background: rgba(94, 231, 184, 0.22); }
+      .projhead {
+        margin-top: 1.5rem; padding: 1.5rem 1.6rem 1.6rem; border-radius: 26px;
+        background: linear-gradient(155deg, #39464f 0%, #232a30 48%, #12181c 100%);
+        border: 1px solid rgba(94, 231, 184, 0.45); color: #f4fffa;
+        box-shadow: inset 0 2px 0 rgba(255,255,255,0.25), inset 0 -16px 28px rgba(0,0,0,0.32), 0 20px 42px -18px rgba(18,23,27,0.55);
+      }
+      .projhead h1 { color: #f4fffa; }
+      .projhead .addr { color: #d9e6ea; }
+      .backlink {
+        background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06));
+        color: #f4fffa; border-color: rgba(143,255,217,0.45);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
+      }
+      .backlink:hover { background: rgba(94, 231, 184, 0.22); border-color: var(--mint-bright); }
+      .backlink svg { color: var(--mint-hi); }
+      .step .n {
+        background: linear-gradient(150deg, #3d4a53 0%, #1a2126 100%);
+        color: var(--mint-bright);
+        box-shadow: 0 10px 24px -8px rgba(18,23,27,0.6), inset 0 2px 0 rgba(255,255,255,0.35), inset 0 -6px 10px rgba(0,0,0,0.4);
+      }
+      footer.site {
+        background: linear-gradient(155deg, #39464f 0%, #232a30 48%, #12181c 100%);
+        border: 1px solid rgba(94, 231, 184, 0.35); border-radius: 20px;
+        padding: 1.15rem 1.3rem; color: #c9d6dc;
+        box-shadow: inset 0 2px 0 rgba(255,255,255,0.22), inset 0 -14px 24px rgba(0,0,0,0.3), 0 18px 36px -18px rgba(18,23,27,0.5);
+      }
+      footer.site svg { color: var(--mint-bright); }
+
+      /* ---------- Step card photos: glossy, still until touched ---------- */
+      .step { padding: 0; overflow: hidden; display: flex; flex-direction: column; box-shadow: inset 0 2px 0 rgba(255,255,255,0.25), inset 0 -16px 28px rgba(0,0,0,0.32), 0 18px 38px -18px rgba(18,23,27,0.55); }
+      .step-media { position: relative; overflow: hidden; aspect-ratio: 16 / 9; flex: none; background: #232a30; }
+      .step-media img {
+        display: block; width: 100%; height: 100%; object-fit: cover;
+        transition: transform 0.8s cubic-bezier(0.22, 0.9, 0.3, 1);
+      }
+      .step:hover .step-media img, .step:focus-within .step-media img { transform: scale(1.06); }
+      .step-media::after {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background:
+          linear-gradient(180deg, rgba(255,255,255,0.30) 0%, rgba(255,255,255,0) 26%),
+          linear-gradient(0deg, rgba(34,197,141,0.22) 0%, rgba(34,197,141,0) 36%),
+          linear-gradient(180deg, rgba(23,29,33,0) 64%, rgba(23,29,33,0.18) 100%);
+      }
+      .step-sheen {
+        position: absolute; inset: 0; pointer-events: none;
+        background: linear-gradient(102deg, transparent 34%, rgba(255,255,255,0.32) 48%, rgba(143,255,217,0.22) 54%, transparent 68%);
+        transform: translateX(-130%);
+        transition: transform 0.8s ease;
+      }
+      .step:hover .step-sheen, .step:focus-within .step-sheen { transform: translateX(130%); }
+      .step-body { padding: 1.35rem 1.5rem 1.55rem; }
+
+      /* ---------- Pricing card: charcoal, like the other panels ---------- */
+      .pricing-card {
+        background: linear-gradient(155deg, #39464f 0%, #232a30 48%, #12181c 100%);
+        border-color: rgba(94, 231, 184, 0.45); color: #eef6f2;
+        box-shadow: inset 0 2px 0 rgba(255,255,255,0.25), inset 0 -16px 28px rgba(0,0,0,0.32), 0 20px 42px -18px rgba(18,23,27,0.55);
+      }
+      .pricing-card h2 { color: #f4fffa; }
+      .pricing-card .sub { color: #d9e6ea; }
+
+      /* ---------- Protection story (front page) ---------- */
+      .protect-grid { display: grid; gap: 0.85rem; margin-top: 1.1rem; }
+      @media (min-width: 760px) { .protect-grid { grid-template-columns: 1fr 1fr; } }
+      .feat {
+        display: flex; gap: 0.9rem; align-items: flex-start;
+        border: 1px solid var(--line-soft); border-radius: 18px; padding: 1rem 1.1rem;
+        background: rgba(255,255,255,0.68);
+        box-shadow: inset 0 2px 0 #ffffff, inset 0 -8px 14px rgba(255,255,255,0.5), 0 10px 22px -16px rgba(35,42,48,0.3);
+      }
+      .feat .ic {
+        width: 44px; height: 44px; border-radius: 13px; flex: none; display: grid; place-items: center;
+        background: linear-gradient(140deg, rgba(94, 231, 184, 0.42), rgba(94, 231, 184, 0.16));
+        color: var(--mint-deep); border: 1px solid var(--line);
+      }
+      .feat .t { font-weight: 600; letter-spacing: 0.02em; }
+      .feat .d { color: var(--ink-soft); font-size: 0.95rem; }
+
+      /* ---------- Design your room visualiser ---------- */
+      .viz-note {
+        margin-top: 0.9rem; border: 1px solid var(--line); border-radius: 14px;
+        padding: 0.8rem 1rem; font-size: 0.94rem; color: var(--ink-soft);
+        background: linear-gradient(120deg, rgba(94, 231, 184, 0.16), rgba(94, 231, 184, 0.05));
+      }
+      .viz-note strong { color: var(--ink); }
+      .viz h3 { font-size: 1.15rem; margin-top: 1.5rem; }
+      .viz .hint { color: var(--ink-soft); font-size: 0.94rem; margin-top: 0.3rem; }
+      .viz-upload { display: grid; gap: 0.8rem; margin-top: 0.95rem; }
+      .plan-wrap.userplan img { display: block; width: 100%; height: auto; }
+      [hidden] { display: none !important; }
+      .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.8rem; }
+      .chip {
+        border: 1px solid var(--line-soft); background: rgba(255,255,255,0.75); cursor: pointer;
+        border-radius: 999px; padding: 0.42rem 0.95rem; font-weight: 600; font-size: 0.92rem;
+        letter-spacing: 0.03em; color: var(--ink-soft); min-height: 2.4rem;
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        box-shadow: inset 0 1px 0 #ffffff;
+        transition: background 0.16s, color 0.16s, border-color 0.16s;
+      }
+      .chip::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--mint-mid); flex: none; }
+      .chip:hover { border-color: var(--mint); color: var(--ink); }
+      .chip.armed { background: var(--mint-grad); color: #052e21; border-color: transparent; box-shadow: var(--glow); }
+      .chip.armed::before { background: #052e21; }
+      .plan-wrap {
+        position: relative; margin-top: 0.9rem; border-radius: 18px; overflow: hidden;
+        border: 1px solid var(--line-soft);
+        background: linear-gradient(160deg, #ffffff 0%, #eef4f2 55%, #dff5ec 100%);
+        box-shadow: inset 0 2px 0 #ffffff, 0 12px 26px -16px rgba(35,42,48,0.3);
+        cursor: crosshair; touch-action: manipulation;
+      }
+      .plan-wrap svg { display: block; width: 100%; height: auto; }
+      .plan-marker {
+        position: absolute; transform: translate(-50%, -50%); z-index: 3;
+        display: inline-flex; align-items: center; gap: 0.35rem;
+        border: none; cursor: pointer; border-radius: 999px; padding: 0.28rem 0.7rem 0.28rem 0.34rem;
+        background: linear-gradient(150deg, #2b343b, #171d21); color: #eafff5;
+        font-size: 0.8rem; font-weight: 600; letter-spacing: 0.03em; min-height: 2rem;
+        box-shadow: 0 8px 18px -8px rgba(18,23,27,0.6), inset 0 1px 0 rgba(255,255,255,0.3);
+      }
+      .plan-marker::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--mint-bright); box-shadow: 0 0 8px rgba(94,231,184,0.8); flex: none; }
+      .viz-tabs { display: flex; gap: 0.5rem; margin-top: 1.6rem; }
+      .viz-tab {
+        flex: 1; border: 1px solid var(--line-soft); cursor: pointer; border-radius: 14px;
+        padding: 0.65rem 1rem; font-weight: 600; letter-spacing: 0.04em; font-size: 0.98rem;
+        background: rgba(255,255,255,0.7); color: var(--ink-soft);
+        box-shadow: inset 0 1px 0 #ffffff;
+        transition: background 0.16s, color 0.16s, border-color 0.16s;
+      }
+      .viz-tab.active { background: var(--mint-grad); color: #052e21; border-color: transparent; box-shadow: var(--glow), inset 0 1px 0 rgba(255,255,255,0.6); }
+      .room-stage, .ba-stage {
+        position: relative; margin-top: 0.9rem; border-radius: 18px; overflow: hidden;
+        border: 1px solid rgba(35,42,48,0.2);
+        box-shadow: 0 18px 38px -18px rgba(35,42,48,0.45);
+        background: #171d21;
+      }
+      .room-stage > img, .ba-stage .ba-base { display: block; width: 100%; height: auto; }
+      .placed {
+        position: absolute; z-index: 2; cursor: grab; touch-action: none;
+        border-radius: 10px; user-select: none; -webkit-user-select: none;
+      }
+      .placed:active { cursor: grabbing; }
+      .placed img {
+        display: block; width: 100%; height: auto; border-radius: 6px; pointer-events: none;
+        position: relative; z-index: 1;
+        transition: transform 0.18s ease, filter 0.18s ease;
+        /* shadow follows the cut-out's own shape, not a rectangle */
+        filter: drop-shadow(0 10px 12px rgba(10, 14, 16, 0.35));
+      }
+      .placed.sel { outline: 2.5px solid var(--mint-bright); outline-offset: 2px; }
+      /* Floor pieces stand on a soft contact shadow pooled at their base,
+         so they read as resting on the floor, never hovering */
+      .placed.on-floor::after {
+        content: ""; position: absolute; z-index: 0; left: 7%; right: 7%; bottom: -3.5%; height: 13%;
+        background: radial-gradient(ellipse at center, rgba(8, 13, 15, 0.5) 0%, rgba(8, 13, 15, 0.26) 55%, rgba(8, 13, 15, 0) 72%);
+        border-radius: 50%;
+        transition: opacity 0.18s ease, transform 0.18s ease;
+      }
+      .placed.on-floor img { filter: drop-shadow(0 4px 6px rgba(10, 14, 16, 0.3)); transform-origin: 50% 100%; }
+      .placed:not(.on-floor) img { transform-origin: 50% 50%; }
+      /* Side handles on a selected piece: drag sideways to make the
+         piece wider or narrower without making it taller */
+      .phandle {
+        display: none; position: absolute; top: 50%; z-index: 3; width: 26px; height: 26px;
+        transform: translateY(-50%); border-radius: 50%; cursor: ew-resize; touch-action: none;
+        background: var(--mint-grad); border: 2px solid #ffffff;
+        box-shadow: 0 4px 10px -3px rgba(10, 14, 16, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      }
+      .phandle.hl { left: -13px; }
+      .phandle.hr { right: -13px; }
+      .placed.sel .phandle { display: block; }
+      /* Traced surfaces: the shape the user taps out on the photo,
+         filled with a real photo texture of the finish, lying in the
+         ground — never a flat coloured block */
+      #trace-layer { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+      .trace-fill {
+        position: absolute; inset: 0; background-repeat: repeat; background-size: 190px auto;
+        filter: brightness(0.94) saturate(0.92);
+        box-shadow: inset 0 0 46px rgba(10, 16, 12, 0.35);
+      }
+      .trace-dot {
+        position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; z-index: 2;
+        border-radius: 50%; background: var(--mint-bright); border: 2.5px solid #ffffff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      }
+      /* While a piece is held it lifts — bigger, higher, deeper shadow —
+         so it is obvious it is in your hand; it drops where you let go */
+      .placed.held { z-index: 6; }
+      .placed.held img { filter: drop-shadow(0 20px 18px rgba(10, 14, 16, 0.5)); }
+      .placed.held::after { opacity: 0.55; transform: scaleX(0.9); }
+      /* A floor piece let go in mid-air settles down onto the floor */
+      .placed.settling { transition: top 0.35s cubic-bezier(0.3, 0.7, 0.3, 1), left 0.35s cubic-bezier(0.3, 0.7, 0.3, 1); }
+      /* A tray piece that has been tapped and is waiting for its spot */
+      .tray-item.armed { border-color: var(--mint); background: var(--mint-grad); box-shadow: var(--glow), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
+      .tray-item.armed span { color: #052e21; }
+      .tray { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.9rem; }
+      .tray .tray-item { flex: 0 0 calc((100% - 1.2rem) / 3); height: 10.4rem; }
+      @media (min-width: 760px) { .tray .tray-item { flex-basis: calc((100% - 3.6rem) / 7); } }
+      @media (min-width: 760px) { #tray .tray-item { flex-basis: calc((100% - 3rem) / 6); } }
+      .tray-item {
+        border: 1px solid var(--line-soft); background: rgba(255,255,255,0.8); cursor: grab;
+        border-radius: 14px; padding: 0.45rem; text-align: center; touch-action: none;
+        box-shadow: inset 0 1px 0 #ffffff, 0 8px 18px -12px rgba(35,42,48,0.35);
+        transition: border-color 0.16s, transform 0.16s;
+      }
+      .tray-item:hover { border-color: var(--mint); }
+      .tray-item:active { cursor: grabbing; }
+      .tray { align-items: start; }
+      .tray-item { display: flex; flex-direction: column; }
+      .tray-item img { display: block; width: 100%; height: 6.8rem; flex: none; object-fit: contain; border-radius: 9px; pointer-events: none; }
+      .tray-item span { display: block; margin-top: 0.4rem; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.02em; color: var(--ink-soft); }
+      .item-controls {
+        display: none; margin-top: 0.9rem; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+        border: 1px solid var(--line-soft); border-radius: 14px; padding: 0.7rem 0.9rem;
+        background: rgba(255,255,255,0.68); box-shadow: inset 0 1px 0 #ffffff;
+      }
+      .item-controls.show { display: flex; }
+      .item-controls .ic-name { font-weight: 600; margin-right: auto; }
+      .make-after { font-size: 1.05rem; padding: 0.85rem 1.7rem; }
+      .make-after.armed { box-shadow: 0 0 0 3px var(--mint-deep); }
+      .fin-stage.flash { animation: afterflash 2s ease; }
+      @keyframes afterflash {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(43, 122, 100, 0); }
+        25%, 60% { box-shadow: 0 0 0 5px rgba(43, 122, 100, 0.9); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .fin-stage.flash { animation: none; box-shadow: 0 0 0 5px rgba(43, 122, 100, 0.9); }
+      }
+      .ic-btn {
+        border: 1px solid var(--line-soft); background: #ffffff; cursor: pointer; border-radius: 999px;
+        padding: 0.4rem 0.9rem; font-weight: 600; font-size: 0.9rem; min-height: 2.3rem;
+      }
+      .ic-btn:hover { border-color: var(--mint); background: rgba(94,231,184,0.12); }
+      .ba-after { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--p, 50%)) 0 0); }
+      .ba-after > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .ba-after .placed { cursor: default; }
+      .ba-handle {
+        position: absolute; top: 0; bottom: 0; left: var(--p, 50%); width: 3px; z-index: 5;
+        background: #ffffff; box-shadow: 0 0 0 1px rgba(23,29,33,0.35), 0 0 14px rgba(0,0,0,0.35);
+        transform: translateX(-50%); pointer-events: none;
+      }
+      .ba-handle::after {
+        content: "‹ ›"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        background: var(--mint-grad); color: #052e21; font-weight: 700; font-size: 0.95rem;
+        border-radius: 999px; padding: 0.42rem 0.6rem; white-space: nowrap;
+        box-shadow: 0 8px 20px -6px rgba(94, 231, 184, 0.6), inset 0 1px 0 rgba(255,255,255,0.7);
+      }
+      .ba-tag {
+        position: absolute; top: 0.65rem; z-index: 4; pointer-events: none;
+        background: rgba(23, 29, 33, 0.78); color: #f4fffa; font-size: 0.78rem; font-weight: 600;
+        letter-spacing: 0.14em; text-transform: uppercase; border-radius: 999px; padding: 0.3rem 0.75rem;
+      }
+      .ba-tag.before { right: 0.65rem; }
+      .ba-tag.after { left: 0.65rem; }
+      .ba-stage { cursor: ew-resize; touch-action: none; }
+      .ba-range { width: 100%; margin-top: 0.85rem; accent-color: var(--mint-mid); min-height: 2.2rem; }
+
+      /* Before/after wipe that lives on the design board itself: the plain
+         room photo wipes over the board to the right of the handle, so the
+         change can be checked where the work is being done */
+      .room-stage .ba-handle { z-index: 5; }
+      .room-stage .ba-tag { z-index: 6; }
+
+      /* Finished view: one before/after compare. The FIRST picture is the
+         genuine before photo (the base layer); the SECOND is the finished
+         picture, wiped in from the right of the handle as you slide. The
+         slider starts in the middle — half before and half after are
+         visible the moment the compare appears. */
+      .fin-stage { cursor: ew-resize; touch-action: none; }
+      .fin-stage > img.fin-before { display: block; width: 100%; height: auto; }
+      .fin-after-wrap { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--p, 50%)); pointer-events: none; }
+      .fin-after-wrap img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      .fin-stage .ba-handle { z-index: 5; }
+      .fin-stage .ba-tag { z-index: 6; }
+      .fin-stage .ba-tag.before { right: auto; left: 0.65rem; }
+      .fin-stage .ba-tag.after { left: auto; right: 0.65rem; }
+      .finish-groups { display: grid; gap: 0.9rem; margin-top: 1rem; }
+      .finish-group .fg-label { font-size: 0.76rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mint-deep); margin-bottom: 0.45rem; }
+      .board-label { display: inline-block; margin-top: 1.1rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mint-deep); }
+      .tray-item[aria-pressed="true"] { border-color: var(--mint); background: rgba(94,231,184,0.16); box-shadow: 0 0 0 2px rgba(127,231,195,0.45), inset 0 1px 0 #ffffff; }
+
+      /* ---------- Shaped boards: the arranging space takes the room's
+         real outline and proportions from the floor plan — the sample
+         room is nearly square, so its board is nearly square, never a
+         generic long rectangle. The stage itself is sized to the
+         plan's proportions, so anything clamped to the stage stays
+         inside the room outline. ---------- */
+      .shape-stage {
+        position: relative; margin: 0.9rem auto 0; border-radius: 18px; overflow: hidden;
+        border: 1px solid rgba(35,42,48,0.25); background: linear-gradient(165deg, #ffffff 0%, #eef4f2 60%, #e2f3ec 100%);
+        box-shadow: 0 18px 38px -18px rgba(35,42,48,0.4), inset 0 2px 0 #ffffff;
+        touch-action: none;
+      }
+      .shape-stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+      .shape-stage .placed-layer { position: absolute; inset: 0; }
+      #shape-room-stage { aspect-ratio: 1.1 / 1; max-width: 560px; }
+      #shape-garden-stage { aspect-ratio: 0.68 / 1; max-width: 400px; }
+      .shape-readout {
+        margin: 0.7rem auto 0; max-width: 560px; text-align: center;
+        font-size: 0.94rem; font-weight: 600; color: var(--mint-deep);
+      }
+      .shape-size { display: grid; gap: 0.8rem; margin: 1rem auto 0; max-width: 560px; }
+      @media (min-width: 640px) { .shape-size { grid-template-columns: 1fr 1fr auto; align-items: end; } }
+      .shape-size .btn { white-space: nowrap; }
+
+      /* Sections open into their own details — unmistakable way in */
+      .seclist li.sec-open { cursor: pointer; transition: border-color 0.16s, background 0.16s; }
+      .seclist li.sec-open:hover, .seclist li.sec-open:focus-visible { border-color: var(--mint); background: rgba(94,231,184,0.12); outline: none; }
+      .seclist li.sec-open.current { border-color: var(--mint); box-shadow: 0 0 0 2px rgba(127,231,195,0.5), inset 0 2px 0 #ffffff; }
+      .sec-open-hint { display: block; margin-top: 0.25rem; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; color: var(--mint-deep); }
+      .seclist .sec-go { margin-left: auto; flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #052e21; background: var(--mint-grad); align-self: center; }
+      .mic-on { box-shadow: 0 0 0 3px rgba(43,122,100,0.55) !important; }
+      .stages li.stage-open { cursor: pointer; transition: border-color 0.16s, background 0.16s; }
+      .stages li.stage-open:hover, .stages li.stage-open:focus-visible { border-color: var(--mint); background: rgba(94,231,184,0.12); outline: none; }
+      .stages li.stage-open.current { border-color: var(--mint); box-shadow: 0 0 0 2px rgba(127,231,195,0.5); }
+      .stages .sec-go { margin-left: auto; flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #052e21; background: var(--mint-grad); align-self: center; }
+      .tl-dates { font-weight: 700; color: var(--mint-deep) !important; letter-spacing: 0.02em; }
+
+      /* Plan layers, extension compare, garden layout blocks */
+      .chip.active { background: var(--mint-grad); color: #052e21; border-color: transparent; box-shadow: var(--glow); }
+      .chip.active::before { background: #052e21; }
+      .ptab::before { display: none; }
+      .plan-stage { position: relative; margin-top: 0.9rem; }
+      .plan-stage .plan-wrap { margin-top: 0; }
+      .plan-layer-top { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--p, 50%)) 0 0); }
+      .plan-markers { position: absolute; inset: 0; pointer-events: none; }
+      .plan-markers .plan-marker { pointer-events: auto; }
+      .plan-stage .ba-tag { z-index: 6; }
+      .plan-handle { z-index: 6; }
+      .viz-part { margin-top: 2.4rem; border-top: 1px solid var(--line-soft); padding-top: 1.6rem; }
+      .viz-part > h3.part-title { font-size: 1.5rem; margin-top: 0; }
+
+      /* ---------- Protection story: glossy charcoal, like the step cards ---------- */
+      .protect-card {
+        background: linear-gradient(155deg, #39464f 0%, #232a30 48%, #12181c 100%);
+        border-color: rgba(94, 231, 184, 0.45); color: #eef6f2;
+        box-shadow: inset 0 2px 0 rgba(255,255,255,0.25), inset 0 -16px 28px rgba(0,0,0,0.32), 0 20px 42px -18px rgba(18,23,27,0.55);
+      }
+      .protect-card h2 { color: #f4fffa; }
+      .protect-card .sub { color: #d9e6ea; }
+      .protect-card .feat {
+        background: linear-gradient(160deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.04) 55%, rgba(0,0,0,0.14) 100%);
+        border-color: rgba(94, 231, 184, 0.38);
+        box-shadow: inset 0 2px 0 rgba(255,255,255,0.28), inset 0 -10px 18px rgba(0,0,0,0.28), 0 12px 26px -16px rgba(0,0,0,0.55);
+      }
+      .protect-card .feat .ic {
+        background: linear-gradient(140deg, rgba(94, 231, 184, 0.4), rgba(94, 231, 184, 0.14));
+        color: var(--mint-hi); border-color: rgba(94, 231, 184, 0.5);
+      }
+      .protect-card .feat .t { color: #f4fffa; }
+      .protect-card .feat .d { color: #d9e6ea; }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
+        html { scroll-behavior: auto; }
+        .rise, .word, .stages li, .tl-step { opacity: 1; transform: none; }
+        .reveal.show .tl-fill { height: 100%; }
+        .step-media img, .step-sheen { transition: none; }
+        .step:hover .step-media img { transform: none; }
+        .step-sheen { display: none; }
+      }
+
+      
+      /* ---------- Standalone planner page frame ---------- */
+      .planner-intro { font-size: 1.08rem; color: var(--ink-soft); max-width: 62ch; margin: 1.6rem 0 0; }
+      a.navbtn { text-decoration: none; display: inline-flex; align-items: center; }
+
+/* ---------- Contrast guard: selected states keep readable text ----------
+         A selected control fills with the pale mint gradient, so its label
+         must be near-black — in EVERY state. The charcoal pass set the nav's
+         hover text to white with the same specificity as the active rule
+         and later in the sheet, so a selected tab under the pointer (or a
+         tapped tab on touch screens, where hover sticks) rendered white on
+         pale mint and could not be read. These rules sit last and use
+         stronger selectors so no hover/focus rule can wash a selected
+         label out again. Fills are untouched — only label colours. */
+      /* Light mint fill → near-black text, hovered, focused or not */
+      nav.mainnav .navbtn.active,
+      nav.mainnav .navbtn.active:hover,
+      nav.mainnav .navbtn.active:focus,
+      nav.mainnav .navbtn.active:focus-visible,
+      nav.mainnav .navbtn.active:active { color: #10181c; }
+      .chip.armed, .chip.armed:hover, .chip.armed:focus-visible,
+      .chip.active, .chip.active:hover, .chip.active:focus-visible { color: #10181c; }
+      .chip.armed::before, .chip.active::before { background: #10181c; }
+      .viz-tab.active, .viz-tab.active:hover, .viz-tab.active:focus-visible { color: #10181c; }
+      .tray-item.armed, .tray-item.armed:hover { color: #10181c; }
+      .tray-item.armed span, .tray-item.armed:hover span { color: #10181c; }
+      .btn-teal, .btn-teal:hover, .btn-teal:focus-visible { color: #10181c; }
+      .toast { color: #10181c; }
+      .ba-handle::after { color: #10181c; }
+      /* Piece controls: pale mint hover wash keeps the dark label */
+      .ic-btn:hover { color: var(--ink); }
+      /* Dark fill → light text (slider tags, plan markers) */
+      .ba-tag { color: #f4fffa; }
+      .plan-marker { color: #eafff5; }
+        </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-in">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5h4v5"/></svg>
+          </span>
+          <span class="brand-name">Home<em>Reno</em>Watch</span>
+        </div>
+        <nav class="mainnav" aria-label="Back">
+          <a class="navbtn" href="./">Back to HomeRenoWatch</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <main>
+        <p class="planner-intro">Design your space — plan a room or the garden in three steps. This planner works on sample rooms; in your own projects your photos and plans shape the board.</p>
+
+<!-- Design your space visualiser -->
+        <div class="card rise viz" style="--d:1">
+          <h2>Design your space</h2>
+          <p class="sub">Picture the finished job before you commit to anything — inside and outside, the same three simple steps each time.</p>
+          <p class="viz-note"><strong>How this works:</strong> pick your finishes and pieces, then slide to compare the room as it is with the finished room — a designer-made picture of this sample room with your choices in it. In the full app, the finished picture is made from your own photo in the same way. The pieces you place on a board are markers showing where things go; in the finished picture your things appear as real objects in the scene — light, shadow and edges blended in, never pasted-on cut-outs.</p>
+
+          <h3>Step 1 · Add your room</h3>
+          <p class="hint">A photo, a floor plan, or drawings — start with any of them. This sample starts with the living room's plan. Extending? Upload the architect's drawings instead — the “With extension” plan shows how that looks.</p>
+          <div class="viz-upload">
+            <div>
+              <label for="viz-kind">Use your own photo, plan or drawing</label>
+              <select id="viz-kind">
+                <option value="photo">A photo of my room</option>
+                <option value="plan">My floor plan</option>
+                <option value="drawing">Architect's drawing (extension)</option>
+              </select>
+            </div>
+            <label class="filepick" for="viz-file">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></svg>
+              <span>Choose your file</span>
+              <span class="fname" id="viz-fname">Nothing chosen yet</span>
+              <input type="file" id="viz-file" accept="image/*" />
+            </label>
+            <label class="checkline rights" id="viz-rights">
+              <input type="checkbox" id="viz-rights-check" />
+              <span>I have the right to use this plan or drawing (it's mine, or the person who drew it has said I can use it)</span>
+            </label>
+            <p class="hint">In this preview your file loads into this page only — it isn't sent anywhere, and nothing is kept when you leave the page.</p>
+            <p class="saved-note" id="viz-saved"></p>
+            <div class="formactions" id="viz-sample-row" style="margin-top:0" hidden>
+              <button class="btn btn-ghost btn-small" id="viz-use-sample" type="button">Use the sample instead</button>
+            </div>
+          </div>
+          <div class="chips" id="plan-toggle" role="group" aria-label="Which plan to show">
+            <button class="chip ptab active" type="button" data-plan="existing">As it is now</button>
+            <button class="chip ptab" type="button" data-plan="extension">With extension</button>
+            <button class="chip ptab" type="button" data-plan="compare">Slide to compare</button>
+          </div>
+          <div class="plan-stage" id="plan-stage" style="--p:50%">
+            <div class="plan-wrap" id="plan-layer-existing">
+              <svg viewBox="0 0 400 360" aria-hidden="true">
+                <rect x="34" y="29" width="332" height="302" fill="rgba(255,255,255,0.45)" />
+                <path d="M30 25 H140 M260 25 H370 M370 25 V335 H334 M296 335 H30 V25" fill="none" stroke="#232a30" stroke-width="9" stroke-linecap="square" />
+                <rect x="140" y="18" width="120" height="14" fill="#cdeef7" stroke="#232a30" stroke-width="2.5" />
+                <line x1="140" y1="25" x2="260" y2="25" stroke="#232a30" stroke-width="1.6" />
+                <rect x="30" y="145" width="14" height="70" fill="#e8eff2" stroke="#232a30" stroke-width="2.5" />
+                <line x1="334" y1="335" x2="334" y2="297" stroke="#232a30" stroke-width="4" />
+                <path d="M334 297 A38 38 0 0 0 296 335" fill="none" stroke="#5a6871" stroke-width="1.6" stroke-dasharray="4 4" />
+                <text x="200" y="182" text-anchor="middle" font-size="15" letter-spacing="4" fill="#7b8a92" font-weight="600">LIVING ROOM</text>
+                <text x="200" y="52" text-anchor="middle" font-size="10.5" letter-spacing="2" fill="#7b8a92">WINDOW</text>
+                <text x="86" y="185" text-anchor="middle" font-size="10.5" letter-spacing="1.5" fill="#7b8a92" transform="rotate(-90 86 185)">FIREPLACE</text>
+                <text x="315" y="354" text-anchor="middle" font-size="10.5" letter-spacing="2" fill="#7b8a92">DOOR</text>
+              </svg>
+              <div class="plan-markers" id="markers-existing"></div>
+            </div>
+            <div class="plan-wrap plan-layer-top" id="plan-layer-extension" hidden>
+              <svg viewBox="0 0 400 360" aria-hidden="true">
+                <rect x="34" y="29" width="332" height="172" fill="rgba(255,255,255,0.45)" />
+                <rect x="114" y="209" width="252" height="122" fill="rgba(94,231,184,0.13)" />
+                <path d="M30 25 H140 M260 25 H370 M370 25 V335 H334 M296 335 H110 V205 M250 205 H370 M30 205 H110 M30 25 V205" fill="none" stroke="#232a30" stroke-width="9" stroke-linecap="square" />
+                <rect x="140" y="18" width="120" height="14" fill="#cdeef7" stroke="#232a30" stroke-width="2.5" />
+                <line x1="140" y1="25" x2="260" y2="25" stroke="#232a30" stroke-width="1.6" />
+                <rect x="30" y="90" width="14" height="55" fill="#e8eff2" stroke="#232a30" stroke-width="2.5" />
+                <line x1="334" y1="335" x2="334" y2="297" stroke="#232a30" stroke-width="4" />
+                <path d="M334 297 A38 38 0 0 0 296 335" fill="none" stroke="#5a6871" stroke-width="1.6" stroke-dasharray="4 4" />
+                <text x="200" y="118" text-anchor="middle" font-size="14" letter-spacing="4" fill="#7b8a92" font-weight="600">LIVING ROOM</text>
+                <text x="200" y="52" text-anchor="middle" font-size="10.5" letter-spacing="2" fill="#7b8a92">WINDOW</text>
+                <text x="240" y="278" text-anchor="middle" font-size="13" letter-spacing="3" fill="#00795a" font-weight="700">NEW EXTENSION</text>
+                <text x="180" y="222" text-anchor="middle" font-size="9.5" letter-spacing="1.5" fill="#7b8a92">BI-FOLD DOORS</text>
+                <text x="315" y="354" text-anchor="middle" font-size="10.5" letter-spacing="2" fill="#7b8a92">DOOR</text>
+              </svg>
+              <div class="plan-markers" id="markers-extension"></div>
+            </div>
+            <div class="plan-wrap userplan" id="plan-layer-user" hidden>
+              <img id="user-plan-img" alt="Your uploaded plan or drawing, shown as the board to place items on" />
+              <div class="plan-markers" id="markers-user"></div>
+            </div>
+            <span class="ba-tag after" id="plan-tag-after" hidden>With extension</span>
+            <span class="ba-tag before" id="plan-tag-before" hidden>As it is</span>
+            <div class="ba-handle plan-handle" id="plan-handle" hidden aria-hidden="true"></div>
+          </div>
+          <div id="plan-range-row" hidden>
+            <label for="plan-range" style="margin-top:0.9rem">Slide: the room as it is — and with the extension</label>
+            <input class="ba-range" type="range" id="plan-range" min="0" max="100" value="50" />
+          </div>
+          <p class="viz-note"><strong>Shaped from your floor plan.</strong> If your plan has measurements on it, we'll use them; if not, we go by the shape. True real-world scale needs measurements, or a scale marked on the plan — where a plan has neither, the boards below follow the plan's proportions only, and we never claim exact measurements the plan can't support. The sample plan's room is nearly square — 4.6 m wide by 4.2 m deep — so its board below is nearly square too, not a long rectangle.</p>
+
+          <h3>Step 2 · Add your things</h3>
+          <p class="hint">Tap a chip, then tap the plan to mark where it goes. Pick your finishes below — each wall has its own. Then add your pieces to the room picture: tap a piece, then tap the picture where it goes — and hold and drag any piece to move it. Every piece goes where it really fits: floor pieces stand on the floor, wall pieces stay on the wall, and ceiling lights hang from the ceiling. What you arrange here is what the finished picture in Step 3 is made from.</p>
+          <div class="chips" id="plan-chips" role="group" aria-label="Choose an item to place on the plan">
+            <button class="chip" type="button" data-item="flooring">Wood flooring</button>
+            <button class="chip" type="button" data-item="wallpaper">Wallpaper</button>
+            <button class="chip" type="button" data-item="tiles">Tiles</button>
+            <button class="chip" type="button" data-item="sofa">Sofa</button>
+            <button class="chip" type="button" data-item="lamp">Lamp</button>
+            <button class="chip" type="button" data-item="mirror">Mirror</button>
+            <button class="chip" type="button" data-item="curtains">Curtains</button>
+            <button class="chip" type="button" data-item="ceilinglight">Ceiling light</button>
+            <button class="chip" type="button" data-item="sconce">Wall light</button>
+          </div>
+          <div>
+            <span class="board-label">Your room, in its real shape — arrange inside it</span>
+            <p class="hint">This board is shaped from the floor plan above: same outline, same proportions. The sample room is nearly square, so this board is nearly square. Put your furniture inside the walls: hold a piece and drag it, pinch it bigger or smaller, spread it sideways to squeeze it narrower or wider, twist two fingers to turn it — or tap it and use Turn for a small step and Straighten to square it flat. Pieces stay inside the room outline. Type your own measurements and the board reshapes to your room.</p>
+            <div class="shape-stage" id="shape-room-stage" data-ratio="1.10">
+              <svg id="shape-room-outline-existing" viewBox="0 0 400 364" preserveAspectRatio="none" aria-hidden="true">
+                <rect x="12" y="12" width="376" height="340" fill="rgba(255,255,255,0.55)" stroke="#232a30" stroke-width="10" />
+                <rect x="150" y="4" width="110" height="16" fill="#cdeef7" stroke="#232a30" stroke-width="3" />
+                <rect x="4" y="140" width="16" height="80" fill="#e8eff2" stroke="#232a30" stroke-width="3" />
+                <path d="M352 352 A44 44 0 0 0 308 308" fill="none" stroke="#5a6871" stroke-width="2.5" stroke-dasharray="5 5" />
+                <text x="205" y="34" text-anchor="middle" font-size="12" letter-spacing="2" fill="#7b8a92">WINDOW</text>
+                <text x="330" y="342" text-anchor="middle" font-size="12" letter-spacing="2" fill="#7b8a92">DOOR</text>
+              </svg>
+              <svg id="shape-room-outline-extension" viewBox="0 0 400 364" preserveAspectRatio="none" aria-hidden="true" hidden>
+                <path d="M12 12 H388 V352 H238 V196 H12 Z" fill="rgba(255,255,255,0.55)" stroke="#232a30" stroke-width="10" stroke-linejoin="round" />
+                <rect x="150" y="4" width="110" height="16" fill="#cdeef7" stroke="#232a30" stroke-width="3" />
+                <text x="300" y="290" text-anchor="middle" font-size="13" letter-spacing="2" fill="#00795a" font-weight="700">EXTENSION</text>
+                <text x="205" y="34" text-anchor="middle" font-size="12" letter-spacing="2" fill="#7b8a92">WINDOW</text>
+              </svg>
+              <svg id="shape-room-outline-user" viewBox="0 0 400 364" preserveAspectRatio="none" aria-hidden="true" hidden>
+                <rect x="12" y="12" width="376" height="340" fill="rgba(255,255,255,0.55)" stroke="#232a30" stroke-width="10" stroke-dasharray="14 8" />
+                <text x="200" y="190" text-anchor="middle" font-size="14" letter-spacing="2" fill="#7b8a92">YOUR PLAN'S SHAPE</text>
+              </svg>
+              <div class="placed-layer" id="shape-room-layer"></div>
+            </div>
+            <p class="shape-readout" id="shape-room-readout">Plan: 4.6 m × 4.2 m — width ÷ depth 1.10, nearly square. Board: 1.10 — the same shape.</p>
+            <div class="shape-size">
+              <div>
+                <label for="shape-room-w">Room width, in metres</label>
+                <input type="number" id="shape-room-w" value="4.6" min="1" max="30" step="0.1" inputmode="decimal" />
+              </div>
+              <div>
+                <label for="shape-room-d">Room depth, in metres</label>
+                <input type="number" id="shape-room-d" value="4.2" min="1" max="30" step="0.1" inputmode="decimal" />
+              </div>
+              <button class="btn btn-teal btn-small" id="shape-room-apply" type="button">Shape the board to my room</button>
+            </div>
+            <p class="hint" style="margin-top:0.8rem">Hold a piece and drag it where you want it. Pinch a piece to make it bigger or smaller — spread two fingers sideways to make it wider, twist to turn it, or drag a selected piece's side handles to squeeze it.</p>
+            <div class="tray" id="shape-room-tray">
+              <button class="tray-item" type="button" data-item="sofa"><img src="assets/item-sofa.png" alt="" width="1173" height="521" /><span>Sofa</span></button>
+              <button class="tray-item" type="button" data-item="lamp"><img src="assets/item-lamp.png" alt="" width="404" height="711" /><span>Lamp</span></button>
+              <button class="tray-item" type="button" data-item="mirror"><img src="assets/item-mirror.png" alt="" width="546" height="546" /><span>Mirror</span></button>
+              <button class="tray-item" type="button" data-item="curtains"><img src="assets/item-curtains.png" alt="" width="1157" height="1733" /><span>Curtains</span></button>
+            </div>
+            <div class="item-controls" id="shape-room-controls">
+              <span class="ic-name" id="shape-room-ic-name">Item</span>
+              <button class="ic-btn" id="shape-room-ic-smaller" type="button">− Smaller</button>
+              <button class="ic-btn" id="shape-room-ic-bigger" type="button">+ Bigger</button>
+              <button class="ic-btn" id="shape-room-ic-turn" type="button">Turn</button>
+              <button class="ic-btn" id="shape-room-ic-straighten" type="button">Straighten</button>
+              <button class="ic-btn" id="shape-room-ic-remove" type="button">Remove</button>
+            </div>
+            <div class="formactions">
+              <button class="btn btn-ghost btn-small" id="shape-room-clear" type="button">Start again</button>
+            </div>
+          </div>
+          <div class="finish-groups">
+            <div class="finish-group">
+              <p class="fg-label" id="fg-floor-label">Floor</p>
+              <div class="chips" role="group" aria-labelledby="fg-floor-label" style="margin-top:0">
+                <button class="chip fin-chip active" type="button" data-floor="wood" aria-pressed="true">Wood flooring</button>
+                <button class="chip fin-chip" type="button" data-floor="carpet" aria-pressed="false">Carpet instead</button>
+              </div>
+            </div>
+            <div class="finish-group">
+              <p class="fg-label" id="fg-wall-label">Walls — each wall its own finish</p>
+              <p class="hint" style="margin-top:0">Tap a wall to put the finish on that wall — tap the wall itself in the room picture below, or tap its name here — then pick the finish. Every wall keeps its own finish, so the wallpaper can move to a different wall whenever you like.</p>
+              <div class="chips" role="group" aria-label="Choose a wall" style="margin-top:0.55rem">
+                <button class="chip wall-tab" type="button" data-walltab="back">Back wall · <span data-wallstate="back">Plain</span></button>
+                <button class="chip wall-tab active" type="button" data-walltab="left">Left wall · <span data-wallstate="left">Wallpaper</span></button>
+                <button class="chip wall-tab" type="button" data-walltab="right">Window wall · <span data-wallstate="right">Plain</span></button>
+              </div>
+              <div class="chips" role="group" aria-label="Finish for the chosen wall" style="margin-top:0.5rem">
+                <button class="chip fin-chip" type="button" data-wallfin="plain" aria-pressed="false">Plain painted</button>
+                <button class="chip fin-chip active" type="button" data-wallfin="wallpaper" aria-pressed="true">Wallpaper</button>
+                <button class="chip fin-chip" type="button" data-wallfin="tiles" aria-pressed="false">Tiles</button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <span class="board-label">The room picture — arrange your things on it</span>
+            <p class="hint">This is the room as it is now. Put your pieces on it where you want them — they mark where everything goes, and the finished picture in Step 3 is made from this layout.</p>
+            <div class="room-stage" id="room-stage">
+              <img src="assets/room-before.jpg" alt="The sample room as it is now — stripped, tired walls with paint test patches and a bare floor, ready to be designed" width="2000" height="1500" />
+              <div id="placed-layer"></div>
+            </div>
+            <p class="hint" style="margin-top:0.8rem">Hold a piece and drag it where you want it. Pinch a piece to make it bigger or smaller.</p>
+            <div class="tray" id="tray">
+              <button class="tray-item" type="button" data-item="sofa"><img src="assets/item-sofa.png" alt="" width="1173" height="521" /><span>Sofa</span></button>
+              <button class="tray-item" type="button" data-item="lamp"><img src="assets/item-lamp.png" alt="" width="404" height="711" /><span>Lamp</span></button>
+              <button class="tray-item" type="button" data-item="mirror"><img src="assets/item-mirror.png" alt="" width="546" height="546" /><span>Mirror</span></button>
+              <button class="tray-item" type="button" data-item="curtains"><img src="assets/item-curtains.png" alt="" width="1157" height="1733" /><span>Curtains</span></button>
+              <button class="tray-item" type="button" data-item="ceilinglight"><img src="assets/item-ceilinglight.png" alt="" width="223" height="757" /><span>Ceiling light</span></button>
+              <button class="tray-item" type="button" data-item="sconce"><img src="assets/item-sconce.png" alt="" width="223" height="572" /><span>Wall light</span></button>
+            </div>
+            <div class="item-controls" id="item-controls">
+              <span class="ic-name" id="ic-name">Item</span>
+              <button class="ic-btn" id="ic-smaller" type="button">− Smaller</button>
+              <button class="ic-btn" id="ic-bigger" type="button">+ Bigger</button>
+              <button class="ic-btn" id="ic-turn" type="button">Turn</button>
+              <button class="ic-btn" id="ic-straighten" type="button">Straighten</button>
+              <button class="ic-btn" id="ic-remove" type="button">Remove</button>
+            </div>
+            <div class="formactions">
+              <button class="btn btn-ghost btn-small" id="viz-clear" type="button">Start again</button>
+            </div>
+            <p class="hint">When the layout looks right, tap the button — Step 3 below is made from your arrangement.</p>
+            <div class="formactions">
+              <button class="btn make-after" id="make-after-room" type="button">Make my after picture</button>
+            </div>
+          </div>
+
+          <h3>Step 3 · Slide to see before and after</h3>
+          <p class="hint">One picture, before and after. It starts in the middle — half before, half after — so you can see both at once, then slide either way. Slide across to see the same room finished, made good with your finishes and the layout you arranged in Step 2: the sofa against the wall, the mirror above it, the lamp beside it, curtains at the window.</p>
+          <p class="saved-note" id="fin-own-note">You're planning on your own photo on the board above. Finished pictures from your own photo are made in the full app — this finished view shows the sample room, so you can see how it will look.</p>
+          <div class="room-stage fin-stage" id="fin-stage" style="--p:50%">
+            <img class="fin-before" src="assets/room-before.jpg" alt="Before — the sample room as it is now: stripped, tired walls with paint test patches and a bare floor" width="2000" height="1500" />
+            <div class="fin-after-wrap">
+              <img id="fin-after-img" src="assets/room-after-wallpaper-wood.jpg" alt="After — the sample room finished: wallpaper on the left wall, dark wood floor, the green sofa against the back wall with a round mirror above it, a lamp beside it and sage curtains at the window" width="1824" height="1376" />
+            </div>
+            <span class="ba-tag before">Before</span>
+            <span class="ba-tag after">After</span>
+            <div class="ba-handle" aria-hidden="true"></div>
+          </div>
+          <label for="fin-range" style="margin-top:0.9rem">Slide to compare — the room as it was, and finished with your choices</label>
+          <input class="ba-range" type="range" id="fin-range" min="0" max="100" value="50" />
+
+          <div class="viz-part">
+            <h3 class="part-title">Outside — driveway &amp; garden</h3>
+            <p class="hint">It works exactly the same way outside — the inside, the outside, the garden. The same three steps: add your outside, tap an item and tap where it goes, then slide to see before and after.</p>
+
+            <h3>Step 1 · Add your outside</h3>
+            <p class="hint">This sample starts with the garden as it is now — overgrown, with its worn stone path. Re-laying the garden out, or extending? Upload the drawings instead — then arrange everything the same way, on your own picture.</p>
+            <div class="viz-upload">
+              <div>
+                <label for="out-viz-kind">Use your own photo or drawing</label>
+                <select id="out-viz-kind">
+                  <option value="photo">A photo of my driveway or garden</option>
+                  <option value="drawing">Architect's drawing (outside)</option>
+                </select>
+              </div>
+              <label class="filepick" for="out-viz-file">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></svg>
+                <span>Choose your file</span>
+                <span class="fname" id="out-viz-fname">Nothing chosen yet</span>
+                <input type="file" id="out-viz-file" accept="image/*" />
+              </label>
+              <label class="checkline rights" id="out-viz-rights">
+                <input type="checkbox" id="out-viz-rights-check" />
+                <span>I have the right to use this drawing (it's mine, or the person who drew it has said I can use it)</span>
+              </label>
+              <p class="hint">In this preview your file loads into this page only — it isn't sent anywhere, and nothing is kept when you leave the page.</p>
+              <p class="saved-note" id="out-viz-saved"></p>
+              <div class="formactions" id="out-viz-sample-row" style="margin-top:0" hidden>
+                <button class="btn btn-ghost btn-small" id="out-viz-use-sample" type="button">Use the sample instead</button>
+              </div>
+            </div>
+            <h3>Step 2 · Add your things</h3>
+            <p class="hint">Pick the path finish below: paving, tarmac and patio tiles are alternatives, and each one comes with stone edging. The path on the garden picture is already traced round its real edge and filled with your finish, lying in the ground — tap “Trace an area” to trace it yourself. Then add your pieces to the garden picture: tap a piece, then tap the picture where it goes — and hold and drag any piece to move it. Pieces stand on the ground where you put them. What you arrange here is what the finished garden in Step 3 is made from.</p>
+            <div class="finish-groups">
+              <div class="finish-group">
+                <p class="fg-label" id="fg-path-label">Path — pick one</p>
+                <div class="chips" role="group" aria-labelledby="fg-path-label" style="margin-top:0">
+                  <button class="chip fin-chip active" type="button" data-path="paving" aria-pressed="true">Brick paving</button>
+                  <button class="chip fin-chip" type="button" data-path="tarmac" aria-pressed="false">Tarmac</button>
+                  <button class="chip fin-chip" type="button" data-path="patio" aria-pressed="false">Patio tiles</button>
+                </div>
+              </div>
+            </div>
+            <div>
+              <span class="board-label">Your garden, in its real shape — arrange inside it</span>
+              <p class="hint">This board takes its outline from the garden plan and photo: a long garden, wider at the house and running down to the gate. Arrange inside it the same way as the room — hold and drag, pinch bigger or smaller, spread sideways to make a piece wider, twist to turn it, Straighten to square it. Pieces stay inside the garden outline. Upload a drawing of your own garden above and this board reshapes to its proportions. Shaped from your floor plan — if your plan has measurements on it, we'll use them; if not, we go by the shape.</p>
+              <div class="shape-stage" id="shape-garden-stage" data-ratio="0.68">
+                <svg viewBox="0 0 300 440" preserveAspectRatio="none" aria-hidden="true">
+                  <rect x="10" y="10" width="280" height="420" fill="rgba(233,246,233,0.7)" stroke="#232a30" stroke-width="9" />
+                  <polygon points="132,430 146,60 154,60 168,430" fill="rgba(190,170,140,0.5)" />
+                  <line x1="10" y1="10" x2="10" y2="430" stroke="#7a9a6d" stroke-width="7" />
+                  <line x1="290" y1="10" x2="290" y2="430" stroke="#7a9a6d" stroke-width="7" />
+                  <text x="150" y="34" text-anchor="middle" font-size="12" letter-spacing="2" fill="#7b8a92">HOUSE END</text>
+                  <text x="150" y="420" text-anchor="middle" font-size="12" letter-spacing="2" fill="#7b8a92">GATE</text>
+                </svg>
+                <div class="placed-layer" id="shape-garden-layer"></div>
+              </div>
+              <p class="shape-readout" id="shape-garden-readout">Garden plan: 5.4 m × 8.0 m — width ÷ length 0.68, long and narrow. Board: 0.68 — the same shape.</p>
+              <div class="shape-size">
+                <div>
+                  <label for="shape-garden-w">Garden width, in metres</label>
+                  <input type="number" id="shape-garden-w" value="5.4" min="1" max="60" step="0.1" inputmode="decimal" />
+                </div>
+                <div>
+                  <label for="shape-garden-d">Garden length, in metres</label>
+                  <input type="number" id="shape-garden-d" value="8" min="1" max="80" step="0.1" inputmode="decimal" />
+                </div>
+                <button class="btn btn-teal btn-small" id="shape-garden-apply" type="button">Shape the board to my garden</button>
+              </div>
+              <p class="hint" style="margin-top:0.8rem">Hold a piece and drag it where you want it. Pinch a piece to make it bigger or smaller — spread two fingers sideways to make it wider, twist to turn it, or drag a selected piece's side handles.</p>
+              <div class="tray" id="shape-garden-tray">
+                <button class="tray-item" type="button" data-item="plant"><img src="assets/item-plant.png" alt="" width="269" height="386" /><span>Plant</span></button>
+                <button class="tray-item" type="button" data-item="fence"><img src="assets/item-fence.png" alt="" width="623" height="521" /><span>Fence panel</span></button>
+                <button class="tray-item" type="button" data-item="gate"><img src="assets/item-gate.png" alt="" width="435" height="573" /><span>Gate</span></button>
+              </div>
+              <div class="item-controls" id="shape-garden-controls">
+                <span class="ic-name" id="shape-garden-ic-name">Item</span>
+                <button class="ic-btn" id="shape-garden-ic-smaller" type="button">− Smaller</button>
+                <button class="ic-btn" id="shape-garden-ic-bigger" type="button">+ Bigger</button>
+                <button class="ic-btn" id="shape-garden-ic-turn" type="button">Turn</button>
+                <button class="ic-btn" id="shape-garden-ic-straighten" type="button">Straighten</button>
+                <button class="ic-btn" id="shape-garden-ic-remove" type="button">Remove</button>
+              </div>
+              <div class="formactions">
+                <button class="btn btn-ghost btn-small" id="shape-garden-clear" type="button">Start again</button>
+              </div>
+            </div>
+            <span class="board-label">The garden picture — arrange your things on it</span>
+            <p class="hint">This is the garden as it is now. Put your pieces on it where you want them — they mark where everything goes, and the finished picture in Step 3 is made from this layout.</p>
+            <div class="formactions" style="margin-top:0.2rem">
+              <button class="btn btn-ghost btn-small" id="trace-btn" type="button">Trace an area on the photo</button>
+              <button class="btn btn-ghost btn-small" id="trace-finish" type="button" hidden>Finish the shape</button>
+              <button class="btn btn-ghost btn-small" id="trace-undo" type="button" hidden>Undo last point</button>
+              <button class="btn btn-ghost btn-small" id="trace-clear" type="button" hidden>Clear tracing</button>
+            </div>
+            <p class="hint" id="trace-hint" hidden>Tap around the edge of the area — a tap at each corner. The shape you trace fills with the path finish you picked, lying in the ground. Tap “Finish the shape” when you've gone all the way round.</p>
+            <div class="room-stage" id="out-stage">
+              <img src="assets/garden-before.jpg" alt="The same sample garden as it is now — overgrown, with a worn stone path down the middle, a tired wooden fence, and the brick house at the side" width="1024" height="1024" />
+              <div id="trace-layer"></div>
+              <div id="out-placed-layer"></div>
+            </div>
+            <p class="hint" style="margin-top:0.8rem">Hold a piece and drag it where you want it. Pinch a piece to make it bigger or smaller — spread two fingers sideways to make it wider, up and down to make it taller, twist two fingers to turn it, or drag a selected piece's side handles.</p>
+            <div class="tray" id="out-tray">
+              <button class="tray-item" type="button" data-item="plant"><img src="assets/item-plant.png" alt="" width="269" height="386" /><span>Plant</span></button>
+              <button class="tray-item" type="button" data-item="fence"><img src="assets/item-fence.png" alt="" width="623" height="521" /><span>Fence panel</span></button>
+              <button class="tray-item" type="button" data-item="gate"><img src="assets/item-gate.png" alt="" width="435" height="573" /><span>Gate</span></button>
+            </div>
+            <div class="item-controls" id="out-controls">
+              <span class="ic-name" id="out-ic-name">Item</span>
+              <button class="ic-btn" id="out-ic-smaller" type="button">− Smaller</button>
+              <button class="ic-btn" id="out-ic-bigger" type="button">+ Bigger</button>
+              <button class="ic-btn" id="out-ic-turn" type="button">Turn</button>
+              <button class="ic-btn" id="out-ic-straighten" type="button">Straighten</button>
+              <button class="ic-btn" id="out-ic-remove" type="button">Remove</button>
+            </div>
+            <div class="formactions">
+              <button class="btn btn-ghost btn-small" id="out-clear" type="button">Start again</button>
+            </div>
+            <p class="hint">When the layout looks right, tap the button — Step 3 below is made from your arrangement.</p>
+            <div class="formactions">
+              <button class="btn make-after" id="make-after-garden" type="button">Make my after picture</button>
+            </div>
+
+            <h3>Step 3 · Slide to see before and after</h3>
+            <p class="hint">One picture, before and after. It starts in the middle — half before, half after — so you can see both at once, then slide either way. Slide across to see the same garden finished, cleared and made good with the layout you arranged in Step 2: your path laid, the new fence along the boundary, the gate at the end of the path and plants in the beds.</p>
+            <p class="saved-note" id="gfin-own-note">You're planning on your own photo on the board above. Finished pictures from your own photo are made in the full app — this finished view shows the sample garden, so you can see how it will look.</p>
+            <div class="room-stage fin-stage" id="gfin-stage" style="--p:50%">
+              <img class="fin-before" src="assets/garden-before.jpg" alt="Before — the sample garden as it is now: overgrown, with a worn stone path down the middle, a tired wooden fence, and the brick house at the side" width="1024" height="1024" />
+              <div class="fin-after-wrap">
+                <img id="gfin-after-img" src="assets/garden-after-paving.jpg" alt="After — the sample garden finished: a brick-paved path with stone edging, tidy lawns and beds, a new wooden fence along the boundary, a gate at the end of the path and terracotta pots of pink flowers in the beds" width="1600" height="1600" />
+              </div>
+              <span class="ba-tag before">Before</span>
+              <span class="ba-tag after">After</span>
+              <div class="ba-handle" aria-hidden="true"></div>
+            </div>
+            <label for="gfin-range" style="margin-top:0.9rem">Slide to compare — the garden as it was, and finished with your choices</label>
+            <input class="ba-range" type="range" id="gfin-range" min="0" max="100" value="50" />
+            <p class="viz-note"><strong>Sample garden:</strong> this finished picture was made from the sample photo with the choices above. In the full app, yours is made from your own photo in the same way.</p>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ---------- Toast ---------- */
+        var toast = document.getElementById("toast"), toastTimer = null;
+        function showToast(msg) {
+          toast.textContent = msg;
+          toast.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 3400);
+        }
+
+        /* ---------- Staggered rises ---------- */
+        function animateRises(scope) {
+          var els = scope.querySelectorAll(".rise");
+          els.forEach(function (el) { el.classList.remove("in"); });
+          void scope.offsetWidth;
+          els.forEach(function (el) { el.classList.add("in"); });
+        }
+
+        /* ---------- Design your room visualiser ---------- */
+        function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+        /* Furniture: placed pieces, arranged the way a designer would —
+           sofa against the back wall STANDING ON THE FLOOR as the focal
+           point, mirror centred above it, lamp on the floor beside it,
+           curtains dressing the big window, a pendant hanging from the
+           ceiling, a wall light on the back wall. Positions are % of
+           the photo. `ar` is each picture's height ÷ width; `mount`
+           says how the piece really fits the room — floor pieces stand
+           grounded on the floor, wall pieces stay on a wall, ceiling
+           pieces hang from the ceiling (see makeBoard). */
+        var VIZ_ITEMS = {
+          sofa: { name: "Sofa", src: "assets/item-sofa.png", x: 32, y: 53, w: 32, ar: 521 / 1173, mount: "floor" },
+          lamp: { name: "Lamp", src: "assets/item-lamp.png", x: 65, y: 57, w: 7, ar: 711 / 404, mount: "floor" },
+          mirror: { name: "Mirror", src: "assets/item-mirror.png", x: 30, y: 13, w: 14, ar: 1, mount: "wall" },
+          curtains: { name: "Curtains", src: "assets/item-curtains.png", x: 72, y: 8, w: 25, ar: 1733 / 1157, mount: "wall" },
+          ceilinglight: { name: "Ceiling light", src: "assets/item-ceilinglight.png", x: 44, y: 0, w: 9, ar: 757 / 223, mount: "ceiling" },
+          sconce: { name: "Wall light", src: "assets/item-sconce.png", x: 56, y: 18, w: 6, ar: 572 / 223, mount: "wall" }
+        };
+        var OUT_ITEMS = {
+          plant: { name: "Plant", src: "assets/item-plant.png", x: 64, y: 72, w: 11, ar: 386 / 269, mount: "floor" },
+          fence: { name: "Fence panel", src: "assets/item-fence.png", x: 40, y: 29, w: 17, ar: 521 / 623, mount: "floor" },
+          gate: { name: "Gate", src: "assets/item-gate.png", x: 45, y: 32, w: 11, ar: 573 / 435, mount: "floor" }
+        };
+        /* Finishes: applied as surfaces, the way they are fitted in real
+           life — flooring becomes the floor, wallpaper the wall, paving
+           the path. `layers` are the surface divs in the stage; a shared
+           `group` means the finishes are alternatives for the same area
+           (a path is paving OR tarmac, never both at once). */
+        var VIZ_SURFACES = {
+          flooring: { name: "Wood flooring" },
+          wallpaper: { name: "Wallpaper" },
+          tiles: { name: "Tiles" }
+        };
+        var OUT_SURFACES = {
+          paving: { name: "Brick paving" },
+          tarmac: { name: "Tarmac" },
+          otiles: { name: "Patio tiles" },
+          edging: { name: "Edging" }
+        };
+        /* Finishes are shown in the finished view (Step 3): designer-made
+           pictures of the sample room and garden. WALL FINISHES ARE
+           PER WALL: each wall — back, left, window — carries its own
+           finish, chosen by tapping the wall in the picture or its
+           name, then the finish. The finished picture is the scene
+           for the wall that carries a finish; if two walls carry one,
+           it shows the wall changed last (the state still records
+           every wall's own finish). Path finishes are alternatives —
+           one at a time. */
+        var roomFinish = { floor: "wood" };
+        var roomWalls = { back: "plain", left: "wallpaper", right: "plain" };
+        var selWall = "left";
+        var lastWallScene = "wallpaper-left";
+        var gardenFinish = { path: "paving" };
+        var WALL_NAMES = { back: "Back wall", left: "Left wall", right: "Window wall" };
+        var FIN_NAMES = { plain: "Plain", wallpaper: "Wallpaper", tiles: "Tiles" };
+        var ROOM_AFTER = {
+          "plain": { wood: "assets/room-after-plain-wood.jpg", carpet: "assets/room-after-plain-carpet.jpg" },
+          "wallpaper-left": { wood: "assets/room-after-wallpaper-wood.jpg", carpet: "assets/room-after-wallpaper-carpet.jpg" },
+          "wallpaper-back": { wood: "assets/room-after-wallpaper-back-wood.jpg", carpet: "assets/room-after-wallpaper-back-wood.jpg" },
+          "wallpaper-right": { wood: "assets/room-after-wallpaper-right-wood.jpg", carpet: "assets/room-after-wallpaper-right-wood.jpg" },
+          "tiles-back": { wood: "assets/room-after-tiles-wood.jpg", carpet: "assets/room-after-tiles-carpet.jpg" },
+          "tiles-left": { wood: "assets/room-after-tiles-left-wood.jpg", carpet: "assets/room-after-tiles-left-wood.jpg" },
+          "tiles-right": { wood: "assets/room-after-tiles-right-wood.jpg", carpet: "assets/room-after-tiles-right-wood.jpg" }
+        };
+        function roomScene() {
+          var nonPlain = ["back", "left", "right"].filter(function (w) { return roomWalls[w] !== "plain"; });
+          if (!nonPlain.length) return "plain";
+          if (nonPlain.length === 1) return roomWalls[nonPlain[0]] + "-" + nonPlain[0];
+          return lastWallScene;
+        }
+        function roomSceneAlt(scene) {
+          var base = "the green sofa against the back wall with a round mirror above it, a lamp beside it and sage curtains at the window";
+          if (scene === "plain") return "After — the sample room finished with plain painted walls throughout: " + base;
+          var parts = scene.split("-");
+          var finName = parts[0] === "wallpaper" ? "botanical wallpaper" : "deep green tiles";
+          var wallName = { back: "the back wall", left: "the left wall", right: "the window wall" }[parts[1]];
+          return "After — the sample room finished with " + finName + " on " + wallName + " only and the other walls plain: " + base;
+        }
+        function syncRoomAfter() {
+          var img = document.getElementById("fin-after-img");
+          var scene = roomScene();
+          img.src = ROOM_AFTER[scene][roomFinish.floor];
+          img.alt = roomSceneAlt(scene) + (roomFinish.floor === "wood" ? ", on a dark wood floor" : ", on a light carpet");
+        }
+        function syncWallUI() {
+          document.querySelectorAll(".wall-tab").forEach(function (t) {
+            var w = t.getAttribute("data-walltab");
+            t.classList.toggle("active", w === selWall);
+            var s = t.querySelector("[data-wallstate]");
+            if (s) s.textContent = FIN_NAMES[roomWalls[w]];
+          });
+          document.querySelectorAll(".fin-chip[data-wallfin]").forEach(function (c) {
+            var on = c.getAttribute("data-wallfin") === roomWalls[selWall];
+            c.classList.toggle("active", on);
+            c.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+        }
+        function selectWall(w) {
+          selWall = w;
+          syncWallUI();
+          showToast(WALL_NAMES[w] + " chosen — now pick its finish: plain, wallpaper or tiles.");
+        }
+        function applyWallFinish(fin) {
+          roomWalls[selWall] = fin;
+          if (fin !== "plain") lastWallScene = fin + "-" + selWall;
+          syncWallUI();
+          syncRoomAfter();
+          markAfterDirty("room");
+          showToast(fin === "plain"
+            ? WALL_NAMES[selWall] + " is plain painted now — see it in the finished room in Step 3."
+            : FIN_NAMES[fin] + " is on the " + WALL_NAMES[selWall].toLowerCase() + " — see it in the finished room in Step 3.");
+        }
+        /* Which wall of the room photo a tap lands on — the floor in
+           the middle foreground is not a wall */
+        function wallAt(px, py) {
+          if (py >= 70 && px > 30 && px < 70) return null;
+          if (px <= 34) return "left";
+          if (px >= 66) return "right";
+          return "back";
+        }
+        var GARDEN_AFTER = {
+          paving: "assets/garden-after-paving.jpg",
+          tarmac: "assets/garden-after-tarmac.jpg",
+          patio: "assets/garden-after-patio.jpg"
+        };
+        var GARDEN_AFTER_ALT = {
+          paving: "The sample garden finished — a brick-paved path with stone edging, tidy lawns and beds, a new wooden fence along the boundary, a gate at the end of the path and terracotta pots of pink flowers in the beds",
+          tarmac: "The sample garden finished — a smooth tarmac path with stone edging, tidy lawns and beds, a new wooden fence along the boundary, a gate at the end of the path and terracotta pots of pink flowers in the beds",
+          patio: "The sample garden finished — a pale patio-tile path and patio with stone edging, tidy lawns and beds, a new wooden fence along the boundary, a gate at the end of the path and terracotta pots of pink flowers in the beds"
+        };
+        function syncGardenAfter() {
+          var img = document.getElementById("gfin-after-img");
+          img.src = GARDEN_AFTER[gardenFinish.path];
+          img.alt = GARDEN_AFTER_ALT[gardenFinish.path];
+        }
+        function setChipGroup(attr, value) {
+          document.querySelectorAll(".fin-chip[data-" + attr + "]").forEach(function (c) {
+            var on = c.getAttribute("data-" + attr) === value;
+            c.classList.toggle("active", on);
+            c.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+        }
+        /* Every pickable thing, for names (plan markers, toasts) */
+        var ALL_DEFS = {};
+        [VIZ_ITEMS, OUT_ITEMS, VIZ_SURFACES, OUT_SURFACES].forEach(function (t) {
+          Object.keys(t).forEach(function (k) { ALL_DEFS[k] = t[k]; });
+        });
+
+        /* A before/after slider: drag on the stage, or the range input */
+        function makeSlider(stage, range) {
+          if (!stage) return;
+          function setP(v) {
+            v = clamp(Math.round(v), 0, 100);
+            stage.style.setProperty("--p", v + "%");
+            if (range) range.value = v;
+            if (stage._onP) stage._onP(v);
+          }
+          if (range) range.addEventListener("input", function () { setP(parseFloat(range.value)); });
+          stage.addEventListener("pointerdown", function (e) {
+            if (e.target.closest(".placed, .plan-marker, button")) return;
+            var r = stage.getBoundingClientRect();
+            function mv(ev) { setP((ev.clientX - r.left) / r.width * 100); }
+            function up() { window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", up); }
+            mv(e);
+            window.addEventListener("pointermove", mv);
+            window.addEventListener("pointerup", up);
+          });
+          return { setP: setP };
+        }
+
+        /* Arranging on the room/garden picture itself: tap a piece,
+           then tap the picture where it goes (or drag it straight in);
+           hold a piece to drag it to a new spot; pinch a piece — or
+           use the +/− buttons or the mouse wheel — to change its size;
+           tap it to turn it. The pieces on the picture are the
+           placement instructions — the finished picture in Step 3 is
+           made from this layout.
+           NOTHING FLOATS: pieces marked `floor` stand on the floor.
+           Each board supplies floorY(centre-x) — the highest line a
+           floor piece's base may rest at in that spot. A floor piece
+           placed or dropped with its base above that line settles
+           down until its base touches the floor, and it wears a soft
+           contact shadow at its base. Wall pieces (mirror, curtains)
+           are exempt — they belong on walls. */
+        function makeBoard(cfg) {
+          var items = cfg.items;
+          var stage = document.getElementById(cfg.stageId);
+          var layer = document.getElementById(cfg.layerId);
+          var controls = document.getElementById(cfg.controlsId);
+          var nameEl = document.getElementById(cfg.nameId);
+          var placed = [];
+          var selected = null;
+          var armedKey = null;
+          var pendingSpot = null;
+
+          function applyPos(o) {
+            o.el.style.left = o.x + "%";
+            o.el.style.top = o.y + "%";
+            o.el.style.width = o.w + "%";
+            /* Turning and the held "lift" scale act on the picture
+               itself, so the piece's box — and the contact shadow
+               pooled at its base — stay flat on the floor */
+            o.img.style.transform = "rotate(" + (o.rot || 0) + "deg)" + (o.held ? " scale(1.05)" : "") + " scaleY(" + (o.sy || 1) + ")";
+          }
+          function arrangeChanged() { if (cfg.onArrange) cfg.onArrange(); }
+          /* A piece's height as % of the stage, from its picture's
+             proportions and the stage's live shape — reliable even
+             before the picture file has loaded */
+          function hPct(o) {
+            var r = stage.getBoundingClientRect();
+            if (!r.width || !r.height) return 0;
+            return o.w * (items[o.key].ar || 1) * (r.width / r.height) * (o.sy || 1);
+          }
+          function baseOf(o) { return o.y + hPct(o); }
+          function isFloor(o) { return items[o.key].mount === "floor"; }
+          function floorAt(o) { return cfg.floorY(o.x + o.w / 2); }
+          /* Settle a piece onto its mounting: a floor piece dropped
+             in mid-air drops until its base touches the floor where
+             it stands; a wall piece slides back into the wall band;
+             a ceiling piece rises back until it hangs from the
+             ceiling. Nothing is ever left floating or mounted wrong */
+          function settle(o, animate) {
+            /* Shaped (top-down) boards have no floor line or wall
+               band — pieces are free anywhere inside the outline */
+            if (cfg.freePlace) return;
+            /* While the board is hidden its stage has no size, so
+               piece heights read as zero and settling would slam
+               pieces onto the floor line by their tops. The designed
+               starting positions already stand every piece on its
+               mounting, so there is nothing to settle until the
+               board is on screen */
+            var sr = stage.getBoundingClientRect();
+            if (!sr.width || !sr.height) return;
+            var target = null;
+            if (isFloor(o)) {
+              var fl = floorAt(o);
+              if (baseOf(o) < fl - 0.05) target = Math.max(0, fl - hPct(o));
+            } else if (cfg.bands && cfg.bands[items[o.key].mount]) {
+              var band = cfg.bands[items[o.key].mount];
+              var t = clamp(o.y, band[0], band[1]);
+              if (Math.abs(t - o.y) > 0.05) target = t;
+            }
+            if (target === null) return;
+            o.y = target;
+            if (animate && !reduced) {
+              o.el.classList.add("settling");
+              applyPos(o);
+              setTimeout(function () { o.el.classList.remove("settling"); }, 380);
+            } else {
+              applyPos(o);
+            }
+          }
+          /* Resize keeping the piece on its mounting — a floor piece
+             grows up from its base, a ceiling piece hangs lower from
+             the same rose, a wall piece grows around its centre */
+          function resize(o, newW) {
+            var base = baseOf(o), top = o.y, cy = o.y + hPct(o) / 2;
+            o.w = clamp(newW, 7, 92);
+            o.x = clamp(o.x, 0, 100 - o.w);
+            var m = items[o.key].mount;
+            if (cfg.freePlace) o.y = cy - hPct(o) / 2;
+            else if (m === "floor") o.y = base - hPct(o);
+            else if (m === "ceiling") o.y = top;
+            else o.y = cy - hPct(o) / 2;
+            o.y = clamp(o.y, 0, Math.max(0, 100 - hPct(o)));
+            applyPos(o);
+            settle(o, false);
+            arrangeChanged();
+          }
+          /* Tap-to-place: a tapped tray piece waits, highlighted, until
+             the user taps the picture where it goes — that tap is the
+             placement instruction. Tapping the picture first marks the
+             spot instead, and the next piece tapped lands there. */
+          function refreshArmed() {
+            document.getElementById(cfg.trayId).querySelectorAll(".tray-item").forEach(function (b) {
+              var on = b.getAttribute("data-item") === armedKey;
+              b.classList.toggle("armed", on);
+              b.setAttribute("aria-pressed", on ? "true" : "false");
+            });
+          }
+          function disarm() { armedKey = null; refreshArmed(); }
+          function centerOn(o, px, py) {
+            o.x = clamp(px - o.w / 2, 0, 100 - o.w);
+            o.y = clamp(py - hPct(o) / 2, 0, Math.max(0, 100 - hPct(o)));
+            applyPos(o);
+            /* A floor piece tapped onto the wall still ends up
+               standing on the floor below the tap */
+            settle(o, false);
+          }
+          function placeAtSpot(key) {
+            var o = addItem(key, 0, 0);
+            if (o) { centerOn(o, pendingSpot.x, pendingSpot.y); select(o); }
+            pendingSpot = null;
+            disarm();
+          }
+          function armOrPlace(key) {
+            if (pendingSpot) { placeAtSpot(key); return; }
+            if (armedKey === key) { disarm(); return; }
+            armedKey = key;
+            refreshArmed();
+            showToast("Now tap the picture where the " + items[key].name.toLowerCase() + " goes.");
+          }
+          function select(o) {
+            selected = o;
+            placed.forEach(function (p) { p.el.classList.toggle("sel", p === o); });
+            if (o) {
+              nameEl.textContent = items[o.key].name;
+              controls.classList.add("show");
+            } else {
+              controls.classList.remove("show");
+            }
+          }
+          /* --- Furniture pieces --- */
+          function addItem(key, x, y, w) {
+            var def = items[key];
+            if (!def) return null;
+            var o = { key: key, x: (x == null ? def.x : x), y: (y == null ? def.y : y), w: (w == null ? def.w : w), rot: 0, sy: 1, held: false };
+            var el = document.createElement("div");
+            el.className = "placed" + (def.mount === "floor" ? " on-floor" : "");
+            var im = document.createElement("img");
+            im.src = def.src; im.alt = def.name; im.draggable = false;
+            el.appendChild(im);
+            o.el = el;
+            o.img = im;
+            applyPos(o);
+            layer.appendChild(el);
+            placed.push(o);
+            /* Starting pieces stand on the floor from the first paint */
+            settle(o, false);
+            arrangeChanged();
+            /* Hold to drag, two fingers to pinch: pointer capture
+               keeps the gesture on this piece even when a finger
+               drifts off it, for mouse and touch alike */
+            var pointers = new Map();
+            var drag = null, pinch = null;
+            el.addEventListener("pointerdown", function (e) {
+              e.preventDefault();
+              select(o);
+              try { el.setPointerCapture(e.pointerId); } catch (err) {}
+              pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+              if (pointers.size === 1) {
+                drag = { sx: e.clientX, sy: e.clientY, ox: o.x, oy: o.y, r: stage.getBoundingClientRect() };
+                pinch = null;
+                o.held = true;
+                el.classList.add("held");
+                applyPos(o);
+              } else if (pointers.size === 2) {
+                /* Two fingers down: the full gesture set — pinch or
+                   spread to resize (sideways spread widens, vertical
+                   spread heightens), twist to turn */
+                var pts = Array.from(pointers.values());
+                var r2 = stage.getBoundingClientRect();
+                pinch = {
+                  dx0: Math.abs(pts[0].x - pts[1].x), dy0: Math.abs(pts[0].y - pts[1].y),
+                  d0: Math.max(1, Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y)),
+                  ang0: Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x),
+                  w0: o.w, h0: hPct(o), base0: baseOf(o), y0: o.y,
+                  cx0: o.x + o.w / 2, cy0: o.y + hPct(o) / 2, rot0: o.rot || 0,
+                  ratio: r2.height ? r2.width / r2.height : 1
+                };
+                drag = null;
+              }
+            });
+            el.addEventListener("pointermove", function (e) {
+              if (!pointers.has(e.pointerId)) return;
+              pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+              if (pinch && pointers.size === 2) {
+                var pts = Array.from(pointers.values());
+                var dx = Math.abs(pts[0].x - pts[1].x), dy = Math.abs(pts[0].y - pts[1].y);
+                var dist = Math.max(1, Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y));
+                /* Sideways spread drives the width, vertical spread
+                   drives the height; a diagonal pinch drives both,
+                   which is a plain bigger/smaller. Fingers held level
+                   (no vertical spread) never change the height, and
+                   fingers stacked (no sideways spread) never change
+                   the width */
+                var fx, fy;
+                if (pinch.dx0 >= 24) fx = dx / pinch.dx0;
+                else if (dx >= 24) fx = dist / pinch.d0;
+                else fx = 1;
+                if (pinch.dy0 >= 24) fy = dy / pinch.dy0;
+                else if (dy >= 24) fy = dist / pinch.d0;
+                else fy = 1;
+                var wN = clamp(pinch.w0 * fx, 7, 92);
+                var hN = clamp(pinch.h0 * fy, 4, 97);
+                o.w = wN;
+                o.sy = clamp(hN / Math.max(1, wN * (items[o.key].ar || 1) * pinch.ratio), 0.35, 3);
+                o.x = clamp(pinch.cx0 - wN / 2, 0, 100 - wN);
+                /* Resizing keeps the piece on its mounting: a floor
+                   piece grows from its base, a ceiling piece hangs
+                   from the same rose, a wall piece around its centre */
+                var mnt = cfg.freePlace ? "wall" : items[o.key].mount;
+                o.y = mnt === "floor" ? pinch.base0 - hN : mnt === "ceiling" ? pinch.y0 : pinch.cy0 - hN / 2;
+                o.y = clamp(o.y, 0, Math.max(0, 100 - hN));
+                /* Twist: the angle between the fingers turns the piece */
+                var ang = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x);
+                o.rot = pinch.rot0 + (ang - pinch.ang0) * 180 / Math.PI;
+                applyPos(o);
+              } else if (drag) {
+                var r = drag.r;
+                o.x = clamp(drag.ox + (e.clientX - drag.sx) / r.width * 100, 0, 100 - o.w);
+                o.y = clamp(drag.oy + (e.clientY - drag.sy) / r.height * 100, 0, Math.max(0, 100 - hPct(o)));
+                applyPos(o);
+              }
+            });
+            function endPointer(e) {
+              if (!pointers.has(e.pointerId)) return;
+              pointers.delete(e.pointerId);
+              if (pointers.size < 2) pinch = null;
+              if (pointers.size === 1) {
+                /* One finger lifted mid-pinch: carry on dragging from
+                   where that finger is, without a jump */
+                var p = Array.from(pointers.values())[0];
+                drag = { sx: p.x, sy: p.y, ox: o.x, oy: o.y, r: stage.getBoundingClientRect() };
+              }
+              if (pointers.size === 0) {
+                drag = null;
+                o.held = false;
+                el.classList.remove("held");
+                applyPos(o);
+                /* Let go in mid-air and a floor piece settles down
+                   onto the floor — it is never left hovering */
+                settle(o, true);
+                arrangeChanged();
+              }
+            }
+            el.addEventListener("pointerup", endPointer);
+            el.addEventListener("pointercancel", endPointer);
+            /* Side handles on a selected piece: drag one sideways to
+               make the piece WIDER or narrower without making it
+               taller — the way a fence panel is stretched along a
+               boundary */
+            ["hl", "hr"].forEach(function (side) {
+              var hd = document.createElement("span");
+              hd.className = "phandle " + side;
+              hd.setAttribute("aria-hidden", "true");
+              el.appendChild(hd);
+              hd.addEventListener("pointerdown", function (e) {
+                /* A second finger landing on a handle is part of a
+                   pinch on the piece, not a handle drag — let it
+                   bubble through to the piece instead of stealing it */
+                if (e.isPrimary === false) return;
+                e.preventDefault();
+                e.stopPropagation();
+                select(o);
+                try { hd.setPointerCapture(e.pointerId); } catch (err) {}
+                var r = stage.getBoundingClientRect();
+                var startX = o.x, startW = o.w, base = baseOf(o), h0 = hPct(o);
+                var ratio = r.height ? r.width / r.height : 1;
+                function mv(ev) {
+                  var px = (ev.clientX - r.left) / r.width * 100;
+                  var wN;
+                  if (side === "hr") { wN = clamp(px - startX, 7, 100 - startX); o.x = startX; }
+                  else { var right = startX + startW; wN = clamp(right - px, 7, right); o.x = right - wN; }
+                  o.w = wN;
+                  o.sy = clamp(h0 / Math.max(1, wN * (items[o.key].ar || 1) * ratio), 0.35, 3);
+                  if (!cfg.freePlace && isFloor(o)) o.y = base - h0;
+                  o.y = clamp(o.y, 0, Math.max(0, 100 - h0));
+                  applyPos(o);
+                }
+                function up() {
+                  hd.removeEventListener("pointermove", mv);
+                  hd.removeEventListener("pointerup", up);
+                  hd.removeEventListener("pointercancel", up);
+                  settle(o, true);
+                  arrangeChanged();
+                }
+                hd.addEventListener("pointermove", mv);
+                hd.addEventListener("pointerup", up);
+                hd.addEventListener("pointercancel", up);
+              });
+            });
+            return o;
+          }
+          function removeItem(o) {
+            placed = placed.filter(function (p) { return p !== o; });
+            o.el.remove();
+            if (selected === o) select(null);
+            arrangeChanged();
+          }
+          /* One of each piece (plants are the exception — a garden can
+             hold several): tapping a piece that's already in selects it
+             instead of dropping a duplicate on the board */
+          function addOrSelect(key) {
+            if (key !== "plant") {
+              var existing = null;
+              placed.forEach(function (p) { if (p.key === key) existing = p; });
+              if (existing) { select(existing); return existing; }
+            }
+            var o = addItem(key);
+            if (o) select(o);
+            return o;
+          }
+          /* Tray: pieces drag in, or tap to drop in */
+          var lastPointer = 0;
+          document.getElementById(cfg.trayId).querySelectorAll(".tray-item").forEach(function (btn) {
+            var key = btn.getAttribute("data-item");
+            btn.addEventListener("pointerdown", function (e) {
+              e.preventDefault();
+              var created = null;
+              function mv(ev) {
+                var r = stage.getBoundingClientRect();
+                var inside = ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom;
+                if (inside && !created) created = addItem(key, 0, 0);
+                if (created) {
+                  created.x = clamp((ev.clientX - r.left) / r.width * 100 - created.w / 2, 0, 100 - created.w);
+                  created.y = clamp((ev.clientY - r.top) / r.height * 100 - hPct(created) / 2, 0, Math.max(0, 100 - hPct(created)));
+                  applyPos(created);
+                }
+              }
+              function up() {
+                window.removeEventListener("pointermove", mv);
+                window.removeEventListener("pointerup", up);
+                lastPointer = Date.now();
+                if (created) { select(created); disarm(); settle(created, true); }
+                else armOrPlace(key);
+              }
+              window.addEventListener("pointermove", mv);
+              window.addEventListener("pointerup", up);
+            });
+            btn.addEventListener("click", function () {
+              if (Date.now() - lastPointer < 500) return; /* keyboard use only */
+              if (pendingSpot) { placeAtSpot(key); return; }
+              disarm();
+              addOrSelect(key);
+            });
+          });
+          document.getElementById(cfg.smallerId).addEventListener("click", function () {
+            if (selected) resize(selected, selected.w - 5);
+          });
+          document.getElementById(cfg.biggerId).addEventListener("click", function () {
+            if (selected) resize(selected, selected.w + 5);
+          });
+          /* Desktop: the mouse wheel over the selected piece resizes it */
+          stage.addEventListener("wheel", function (e) {
+            if (!selected) return;
+            if (!e.target.closest || e.target.closest(".placed") !== selected.el) return;
+            e.preventDefault();
+            resize(selected, selected.w * (e.deltaY < 0 ? 1.08 : 0.92));
+          }, { passive: false });
+          document.getElementById(cfg.removeId).addEventListener("click", function () {
+            if (selected) removeItem(selected);
+          });
+          /* Turn: a small step at a time (15°), so a piece can be
+             squared up finely or swung right round tap by tap — the
+             two-finger twist turns freely, and Straighten below
+             squares a piece back to the wall in one tap */
+          document.getElementById(cfg.turnId).addEventListener("click", function () {
+            if (!selected) return;
+            selected.rot = ((selected.rot || 0) + 15) % 360;
+            applyPos(selected);
+            arrangeChanged();
+          });
+          /* Straighten: one tap cancels whatever angle the piece sits
+             at and squares it to the wall/floor line */
+          document.getElementById(cfg.straightenId).addEventListener("click", function () {
+            if (!selected) return;
+            selected.rot = 0;
+            applyPos(selected);
+            arrangeChanged();
+            showToast(items[selected.key].name + " straightened — square to the wall, flat on its mounting.");
+          });
+          document.getElementById(cfg.clearId).addEventListener("click", function () {
+            placed.slice().forEach(removeItem);
+            select(null);
+            pendingSpot = null;
+            disarm();
+            arrangeChanged();
+            showToast("Board cleared — start again whenever you're ready.");
+          });
+          /* Tap the picture itself: with a piece chosen it lands there;
+             with nothing chosen it marks the spot for the next piece */
+          stage.addEventListener("pointerdown", function (e) {
+            if (e.target.closest && e.target.closest(".placed")) return;
+            var r = stage.getBoundingClientRect();
+            var px = (e.clientX - r.left) / r.width * 100;
+            var py = (e.clientY - r.top) / r.height * 100;
+            /* A board add-on (the garden's trace-an-area) may claim
+               the tap before anything is placed */
+            if (cfg.onStageTap && cfg.onStageTap(px, py)) return;
+            if (armedKey) {
+              var o = addItem(armedKey, 0, 0);
+              if (o) {
+                centerOn(o, px, py);
+                select(o);
+                showToast(items[o.key].name + " placed — hold it to drag it where you want it.");
+              }
+              disarm();
+              return;
+            }
+            if (selected) { select(null); return; }
+            /* A board add-on (the room's tap-a-wall) may claim the
+               tap before it becomes a marked spot */
+            if (cfg.onStageTapLast && cfg.onStageTapLast(px, py)) return;
+            pendingSpot = { x: px, y: py };
+            showToast("Spot marked — now tap the piece that goes there.");
+          });
+          return {
+            addItem: addItem,
+            select: select,
+            hasItem: function (key) { return placed.some(function (p) { return p.key === key; }); }
+          };
+        }
+
+        /* ---------- "Make my after picture": the Step 2 activate button ----------
+           Arranging alone does not touch Step 3 — the user taps the
+           button to say "I'm done arranging", the finished picture is
+           made from the arrangement, and the page takes their eye to
+           it. Any later change re-arms the button as an update */
+        var afterMade = { room: false, garden: false };
+        function markAfterDirty(which) {
+          if (!afterMade[which]) return;
+          var btn = document.getElementById(which === "room" ? "make-after-room" : "make-after-garden");
+          if (btn && !btn.classList.contains("armed")) {
+            btn.textContent = "Update my after picture";
+            btn.classList.add("armed");
+          }
+        }
+        function wireMakeAfter(which, btnId, stageId, applyFn) {
+          var btn = document.getElementById(btnId);
+          if (!btn) return;
+          btn.addEventListener("click", function () {
+            applyFn();
+            afterMade[which] = true;
+            btn.textContent = "Make my after picture";
+            btn.classList.remove("armed");
+            var st = document.getElementById(stageId);
+            if (st) {
+              /* The compare always (re)opens in the middle — half
+                 before, half after — even if it was left slid over */
+              st.style.setProperty("--p", "50%");
+              var rng = document.getElementById(which === "room" ? "fin-range" : "gfin-range");
+              if (rng) rng.value = 50;
+              st.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+              st.classList.add("flash");
+              setTimeout(function () { st.classList.remove("flash"); }, 2100);
+            }
+            showToast("Your after picture is ready — slide to compare before and after.");
+          });
+        }
+        wireMakeAfter("room", "make-after-room", "fin-stage", function () { syncRoomAfter(); });
+        wireMakeAfter("garden", "make-after-garden", "gfin-stage", function () { syncGardenAfter(); renderTrace(); });
+
+        var roomBoard = makeBoard({
+          items: VIZ_ITEMS, stageId: "room-stage", layerId: "placed-layer", trayId: "tray",
+          controlsId: "item-controls", nameId: "ic-name", smallerId: "ic-smaller", biggerId: "ic-bigger",
+          turnId: "ic-turn", straightenId: "ic-straighten", removeId: "ic-remove", clearId: "viz-clear",
+          onArrange: function () { markAfterDirty("room"); },
+          /* The floor line in the room photo: level along the back
+             wall (base ≈ 70% down), sloping down both side walls
+             towards the camera — a floor piece's base may never rest
+             above this line */
+          floorY: function (cx) {
+            if (cx <= 36) return 99 - (cx / 36) * 29;
+            if (cx >= 64) return 70 + ((cx - 64) / 36) * 29;
+            return 70;
+          },
+          /* Where wall and ceiling pieces belong in this photo: wall
+             pieces keep their top within the wall band, ceiling
+             pieces keep their top at the ceiling */
+          bands: { wall: [2, 48], ceiling: [0, 5] },
+          onStageTapLast: function (px, py) {
+            var w = wallAt(px, py);
+            if (!w) return false;
+            selectWall(w);
+            return true;
+          }
+        });
+        /* The choices board starts with the designed pieces arranged on
+           it as a rough plan — the same pieces the finished view in
+           Step 3 shows properly placed in the finished room */
+        roomBoard.addItem("sofa");
+        roomBoard.addItem("lamp");
+        roomBoard.addItem("mirror");
+        roomBoard.addItem("curtains");
+        roomBoard.addItem("ceilinglight");
+        roomBoard.addItem("sconce");
+        roomBoard.select(null);
+
+        /* The before/after slider lives with the finished view, and
+           starts in the middle — half before, half after */
+        var finSlider = makeSlider(document.getElementById("fin-stage"), document.getElementById("fin-range"));
+        if (finSlider) finSlider.setP(50);
+
+        /* Finish chips swap the finished view — one wall finish at a
+           time, one path finish at a time, floor as an alternative */
+        document.querySelectorAll(".fin-chip[data-floor]").forEach(function (c) {
+          c.addEventListener("click", function () {
+            roomFinish.floor = c.getAttribute("data-floor");
+            setChipGroup("floor", roomFinish.floor);
+            syncRoomAfter();
+            markAfterDirty("room");
+            showToast(roomFinish.floor === "wood" ? "Wood flooring — see it in the finished room in Step 3." : "Carpet instead of wood — see it in the finished room in Step 3.");
+          });
+        });
+        document.querySelectorAll(".wall-tab").forEach(function (t) {
+          t.addEventListener("click", function () { selectWall(t.getAttribute("data-walltab")); });
+        });
+        document.querySelectorAll(".fin-chip[data-wallfin]").forEach(function (c) {
+          c.addEventListener("click", function () { applyWallFinish(c.getAttribute("data-wallfin")); });
+        });
+        syncWallUI();
+        document.querySelectorAll(".fin-chip[data-path]").forEach(function (c) {
+          c.addEventListener("click", function () {
+            gardenFinish.path = c.getAttribute("data-path");
+            setChipGroup("path", gardenFinish.path);
+            syncGardenAfter();
+            renderTrace();
+            markAfterDirty("garden");
+            var names = { paving: "Brick paving", tarmac: "Tarmac", patio: "Patio tiles" };
+            showToast(names[gardenFinish.path] + " path — see it in the finished garden in Step 3.");
+          });
+        });
+        syncRoomAfter();
+        syncGardenAfter();
+
+        var outBoard = makeBoard({
+          items: OUT_ITEMS, stageId: "out-stage", layerId: "out-placed-layer", trayId: "out-tray",
+          controlsId: "out-controls", nameId: "out-ic-name", smallerId: "out-ic-smaller", biggerId: "out-ic-bigger",
+          turnId: "out-ic-turn", straightenId: "out-ic-straighten", removeId: "out-ic-remove", clearId: "out-clear",
+          onArrange: function () { markAfterDirty("garden"); },
+          /* The garden's ground reaches up to the far end by the shed
+             (base ≈ 42% down); nothing stands on the ground above
+             that line — no pots on pipes, no panels in the trees */
+          floorY: function () { return 42; },
+          onStageTap: function (px, py) { return traceTap(px, py); }
+        });
+        /* The garden choices board starts with its pieces fitted into
+           the garden as a rough plan — the fence panel on the far
+           boundary at panel size, the gate in the path's end opening,
+           plants standing in the beds either side of the path */
+        outBoard.addItem("fence");
+        outBoard.addItem("gate");
+        outBoard.addItem("plant");
+        outBoard.addItem("plant", 14, 75, 12);
+        outBoard.select(null);
+
+        var gfinSlider = makeSlider(document.getElementById("gfin-stage"), document.getElementById("gfin-range"));
+        if (gfinSlider) gfinSlider.setP(50);
+
+        /* ---------- Shaped boards: the arranging space takes the
+           plan's real outline and proportions ----------
+           The stage element itself is sized to the plan's proportions
+           (aspect-ratio), and the outline drawing fills it, so the
+           board IS the room's shape and pieces clamped to the stage
+           stay inside the walls. The sample room is nearly square
+           (4.6 m × 4.2 m, ratio 1.10) — so its board is nearly square,
+           where the room photo board is a 4:3 photograph (1.33). */
+        var shapeRoomStage = document.getElementById("shape-room-stage");
+        var shapeGardenStage = document.getElementById("shape-garden-stage");
+        var roomShapeDims = "4.6 m × 4.2 m";
+        var gardenShapeDims = "5.4 m × 8.0 m";
+        function setStageRatio(stage, ratio) {
+          ratio = clamp(ratio, 0.45, 2.2);
+          stage.style.aspectRatio = ratio + " / 1";
+          stage.dataset.ratio = ratio.toFixed(2);
+          return ratio;
+        }
+        function measuredRatio(stage) {
+          var r = stage.getBoundingClientRect();
+          if (r.width && r.height) return r.width / r.height;
+          return parseFloat(stage.dataset.ratio || "1");
+        }
+        function shapeWords(ratio) {
+          if (ratio > 1.35) return "long and wide";
+          if (ratio > 1.18) return "wider than it is deep";
+          if (ratio >= 0.85) return "nearly square";
+          if (ratio >= 0.6) return "long and narrow";
+          return "very long and narrow";
+        }
+        function updateRoomReadout() {
+          var el = document.getElementById("shape-room-readout");
+          if (!el) return;
+          var plan = parseFloat(shapeRoomStage.dataset.ratio || "1.10");
+          var board = measuredRatio(shapeRoomStage);
+          el.textContent = "Plan: " + roomShapeDims + " — width ÷ depth " + plan.toFixed(2) + ", " + shapeWords(plan) + ". Board: " + board.toFixed(2) + " — the same shape.";
+        }
+        function updateGardenReadout() {
+          var el = document.getElementById("shape-garden-readout");
+          if (!el) return;
+          var plan = parseFloat(shapeGardenStage.dataset.ratio || "0.68");
+          var board = measuredRatio(shapeGardenStage);
+          el.textContent = "Garden plan: " + gardenShapeDims + " — width ÷ length " + plan.toFixed(2) + ", " + shapeWords(plan) + ". Board: " + board.toFixed(2) + " — the same shape.";
+        }
+        function showRoomOutline(which) {
+          document.getElementById("shape-room-outline-existing").hidden = which !== "existing";
+          document.getElementById("shape-room-outline-extension").hidden = which !== "extension";
+          document.getElementById("shape-room-outline-user").hidden = which !== "user";
+        }
+        function applyRoomShape(mode) {
+          if (mode === "extension") {
+            showRoomOutline("extension");
+            setStageRatio(shapeRoomStage, 400 / 360);
+            roomShapeDims = "4.6 m × 4.2 m, with the extension";
+          } else if (mode === "user") {
+            showRoomOutline("user");
+          } else {
+            showRoomOutline("existing");
+            setStageRatio(shapeRoomStage, 4.6 / 4.2);
+            roomShapeDims = "4.6 m × 4.2 m";
+          }
+          updateRoomReadout();
+        }
+        function applyUserPlanShape(url) {
+          var img = new Image();
+          img.onload = function () {
+            if (!img.naturalWidth || !img.naturalHeight) return;
+            var ratio = setStageRatio(shapeRoomStage, img.naturalWidth / img.naturalHeight);
+            roomShapeDims = "your plan's own proportions";
+            showRoomOutline("user");
+            updateRoomReadout();
+            showToast("Your plan's shape is on the board — width ÷ depth " + ratio.toFixed(2) + ", " + shapeWords(ratio) + ". Shaped from your floor plan: if it has measurements we'll use them; if not, we go by the shape.");
+          };
+          img.src = url;
+        }
+        function applyGardenImageShape(url) {
+          var img = new Image();
+          img.onload = function () {
+            if (!img.naturalWidth || !img.naturalHeight) return;
+            var ratio = setStageRatio(shapeGardenStage, img.naturalWidth / img.naturalHeight);
+            gardenShapeDims = "your photo or drawing's own proportions";
+            updateGardenReadout();
+            showToast("Your garden's shape is on its board — width ÷ length " + ratio.toFixed(2) + ", " + shapeWords(ratio) + ".");
+          };
+          img.src = url;
+        }
+        var shapeRoomBoard = makeBoard({
+          items: VIZ_ITEMS, stageId: "shape-room-stage", layerId: "shape-room-layer", trayId: "shape-room-tray",
+          controlsId: "shape-room-controls", nameId: "shape-room-ic-name", smallerId: "shape-room-ic-smaller", biggerId: "shape-room-ic-bigger",
+          turnId: "shape-room-ic-turn", straightenId: "shape-room-ic-straighten", removeId: "shape-room-ic-remove", clearId: "shape-room-clear",
+          freePlace: true,
+          onArrange: function () { markAfterDirty("room"); }
+        });
+        shapeRoomBoard.addItem("sofa", 30, 32, 36);
+        shapeRoomBoard.addItem("lamp", 72, 34, 9);
+        shapeRoomBoard.select(null);
+        var shapeGardenBoard = makeBoard({
+          items: OUT_ITEMS, stageId: "shape-garden-stage", layerId: "shape-garden-layer", trayId: "shape-garden-tray",
+          controlsId: "shape-garden-controls", nameId: "shape-garden-ic-name", smallerId: "shape-garden-ic-smaller", biggerId: "shape-garden-ic-bigger",
+          turnId: "shape-garden-ic-turn", straightenId: "shape-garden-ic-straighten", removeId: "shape-garden-ic-remove", clearId: "shape-garden-clear",
+          freePlace: true,
+          onArrange: function () { markAfterDirty("garden"); }
+        });
+        shapeGardenBoard.addItem("fence", 27, 5, 46);
+        shapeGardenBoard.addItem("gate", 39, 42, 22);
+        shapeGardenBoard.addItem("plant", 14, 76, 16);
+        shapeGardenBoard.addItem("plant", 68, 76, 16);
+        shapeGardenBoard.select(null);
+        document.getElementById("shape-room-apply").addEventListener("click", function () {
+          var w = parseFloat(document.getElementById("shape-room-w").value);
+          var d = parseFloat(document.getElementById("shape-room-d").value);
+          if (!w || !d || w <= 0 || d <= 0) { showToast("Type both measurements first — the room's width and depth, in metres."); return; }
+          var ratio = setStageRatio(shapeRoomStage, w / d);
+          roomShapeDims = w + " m × " + d + " m";
+          updateRoomReadout();
+          showToast("Board reshaped to your room: " + w + " m × " + d + " m — width ÷ depth " + ratio.toFixed(2) + ", " + shapeWords(ratio) + ".");
+        });
+        document.getElementById("shape-garden-apply").addEventListener("click", function () {
+          var w = parseFloat(document.getElementById("shape-garden-w").value);
+          var d = parseFloat(document.getElementById("shape-garden-d").value);
+          if (!w || !d || w <= 0 || d <= 0) { showToast("Type both measurements first — the garden's width and length, in metres."); return; }
+          var ratio = setStageRatio(shapeGardenStage, w / d);
+          gardenShapeDims = w + " m × " + d + " m";
+          updateGardenReadout();
+          showToast("Garden board reshaped: " + w + " m × " + d + " m — width ÷ length " + ratio.toFixed(2) + ", " + shapeWords(ratio) + ".");
+        });
+        window.addEventListener("resize", function () { updateRoomReadout(); updateGardenReadout(); });
+        applyRoomShape("existing");
+        updateGardenReadout();
+
+        /* ---------- Inside floor plan: existing / extension / compare ---------- */
+        var planStage = document.getElementById("plan-stage");
+        var planExisting = document.getElementById("plan-layer-existing");
+        var planExt = document.getElementById("plan-layer-extension");
+        var planRangeRow = document.getElementById("plan-range-row");
+        var planMode = "existing";
+        var armedItem = null;
+        var pendingSpot = null;
+        var markerBoxes = {
+          existing: document.getElementById("markers-existing"),
+          extension: document.getElementById("markers-extension"),
+          user: document.getElementById("markers-user")
+        };
+        var planUser = document.getElementById("plan-layer-user");
+        function setPlanMode(mode) {
+          planMode = mode;
+          /* The shaped board follows the plan being shown */
+          applyRoomShape(mode === "extension" ? "extension" : mode === "user" ? "user" : "existing");
+          document.querySelectorAll("#plan-toggle .chip").forEach(function (c) {
+            c.classList.toggle("active", c.getAttribute("data-plan") === mode);
+          });
+          var compare = mode === "compare";
+          var user = mode === "user";
+          planUser.hidden = !user;
+          planExt.hidden = mode === "existing" || user;
+          planExt.classList.toggle("plan-layer-top", compare);
+          planExisting.style.display = (mode === "extension" || user) ? "none" : "";
+          document.getElementById("plan-tag-after").hidden = !compare;
+          document.getElementById("plan-tag-before").hidden = !compare;
+          document.getElementById("plan-handle").hidden = !compare;
+          planRangeRow.hidden = !compare;
+        }
+        document.querySelectorAll("#plan-toggle .chip").forEach(function (c) {
+          c.addEventListener("click", function () { setPlanMode(c.getAttribute("data-plan")); });
+        });
+        makeSlider(planStage, document.getElementById("plan-range"));
+        function placeMarker(key, x, y) {
+          var box = markerBoxes[planMode] || markerBoxes.existing;
+          var m = document.createElement("button");
+          m.className = "plan-marker";
+          m.type = "button";
+          m.style.left = x + "%";
+          m.style.top = y + "%";
+          m.textContent = ALL_DEFS[key].name;
+          m.setAttribute("aria-label", ALL_DEFS[key].name + " — tap to remove");
+          m.addEventListener("click", function (e) {
+            e.stopPropagation();
+            m.remove();
+            showToast(ALL_DEFS[key].name + " taken off the plan.");
+          });
+          box.appendChild(m);
+          if (key === "flooring" || key === "wallpaper" || key === "tiles") {
+            if (key === "flooring") { roomFinish.floor = "wood"; setChipGroup("floor", "wood"); syncRoomAfter(); }
+            else applyWallFinish(key);
+          } else if (!roomBoard.hasItem(key)) {
+            var o = roomBoard.addItem(key);
+            if (o) roomBoard.select(o);
+          }
+          showToast(ALL_DEFS[key].name + " is on the plan — and in the finished room in Step 3.");
+        }
+        function disarmChips() {
+          armedItem = null;
+          document.querySelectorAll("#plan-chips .chip").forEach(function (c) { c.classList.remove("armed"); });
+        }
+        document.querySelectorAll("#plan-chips .chip").forEach(function (c) {
+          c.addEventListener("click", function () {
+            var key = c.getAttribute("data-item");
+            if (pendingSpot) {
+              var spot = pendingSpot;
+              pendingSpot = null;
+              disarmChips();
+              placeMarker(key, spot.x, spot.y);
+              return;
+            }
+            if (armedItem === key) { disarmChips(); return; }
+            disarmChips();
+            armedItem = key;
+            c.classList.add("armed");
+            showToast("Now tap the plan where the " + ALL_DEFS[key].name.toLowerCase() + " goes.");
+          });
+        });
+        planStage.addEventListener("pointerup", function (e) {
+          if (planMode === "compare") return;
+          if (e.target.closest(".plan-marker, button")) return;
+          var r = planStage.getBoundingClientRect();
+          var x = clamp((e.clientX - r.left) / r.width * 100, 2, 98);
+          var y = clamp((e.clientY - r.top) / r.height * 100, 3, 97);
+          if (armedItem) {
+            var key = armedItem;
+            disarmChips();
+            placeMarker(key, x, y);
+          } else {
+            pendingSpot = { x: x, y: y };
+            showToast("Spot marked — now tap the item that goes there.");
+          }
+        });
+
+        /* ---------- Garden surfaces: TRACE the area, never block it ----------
+           Surfaces on a photo are traced, not blocked: tap round the
+           edge of the path and the shape fills with a real photo
+           texture of the chosen finish, lying in the ground. Flat
+           labelled rectangles belong on top-down plan drawings only —
+           over a photo they were a shambles, and they are gone. The
+           sample path starts traced round its real route; the user
+           can clear it and trace it again, tap by tap. */
+        var PATH_TEX = {
+          paving: "assets/item-paving.png",
+          tarmac: "assets/item-tarmac.png",
+          patio: "assets/item-otiles.png"
+        };
+        var PATH_NAMES = { paving: "Brick paving", tarmac: "Tarmac", patio: "Patio tiles" };
+        var traceLayer = document.getElementById("trace-layer");
+        var tracing = false;
+        var tracePts = [];
+        var tracedShape = [[30, 100], [44, 58], [46.5, 42], [50, 37.5], [54, 40], [57, 55], [63, 100]];
+        function renderTrace() {
+          if (!traceLayer) return;
+          traceLayer.innerHTML = "";
+          var pts = tracing ? tracePts : tracedShape;
+          if (pts && pts.length >= 3) {
+            var fill = document.createElement("div");
+            fill.className = "trace-fill";
+            fill.style.clipPath = "polygon(" + pts.map(function (p) { return p[0] + "% " + p[1] + "%"; }).join(", ") + ")";
+            fill.style.backgroundImage = "url(" + PATH_TEX[gardenFinish.path] + ")";
+            traceLayer.appendChild(fill);
+          }
+          if (tracing) {
+            tracePts.forEach(function (p) {
+              var d = document.createElement("span");
+              d.className = "trace-dot";
+              d.style.left = p[0] + "%";
+              d.style.top = p[1] + "%";
+              traceLayer.appendChild(d);
+            });
+          }
+        }
+        function traceTap(px, py) {
+          if (!tracing) return false;
+          tracePts.push([Math.round(px * 10) / 10, Math.round(py * 10) / 10]);
+          renderTrace();
+          return true;
+        }
+        var traceBtn = document.getElementById("trace-btn");
+        var traceFinishBtn = document.getElementById("trace-finish");
+        var traceUndoBtn = document.getElementById("trace-undo");
+        var traceClearBtn = document.getElementById("trace-clear");
+        var traceHint = document.getElementById("trace-hint");
+        function setTracing(on) {
+          tracing = on;
+          traceFinishBtn.hidden = !on;
+          traceUndoBtn.hidden = !on;
+          traceClearBtn.hidden = !on;
+          traceHint.hidden = !on;
+          traceBtn.textContent = on ? "Tracing… tap the photo" : "Trace an area on the photo";
+          renderTrace();
+        }
+        traceBtn.addEventListener("click", function () {
+          if (tracing) { tracePts = []; setTracing(false); return; }
+          tracePts = [];
+          setTracing(true);
+          showToast("Tap around the edge of the area — a tap at each corner.");
+        });
+        traceFinishBtn.addEventListener("click", function () {
+          if (tracePts.length < 3) {
+            showToast("Tap at least three corners first — a shape needs three points.");
+            return;
+          }
+          tracedShape = tracePts.slice();
+          tracePts = [];
+          setTracing(false);
+          markAfterDirty("garden");
+          showToast("Traced — filled with " + PATH_NAMES[gardenFinish.path].toLowerCase() + ", lying in the ground. Pick another finish any time and the shape refills.");
+        });
+        traceUndoBtn.addEventListener("click", function () { tracePts.pop(); renderTrace(); });
+        traceClearBtn.addEventListener("click", function () {
+          tracePts = [];
+          tracedShape = null;
+          setTracing(false);
+          markAfterDirty("garden");
+          showToast("Tracing cleared — the photo is plain again.");
+        });
+        renderTrace();
+
+        /* ---------- Visualiser uploads: your own photo, plan or drawing ----------
+           A file loads into this page only, through FileReader — nothing is
+           sent anywhere and nothing is kept when the page is left. */
+        function wireVizUpload(cfg) {
+          var kind = document.getElementById(cfg.kindId);
+          var file = document.getElementById(cfg.fileId);
+          var fname = document.getElementById(cfg.fnameId);
+          var rights = document.getElementById(cfg.rightsId);
+          var rightsCheck = document.getElementById(cfg.rightsCheckId);
+          var saved = document.getElementById(cfg.savedId);
+          var sampleRow = document.getElementById(cfg.sampleRowId);
+          function needsRights() { return cfg.rightsKinds.indexOf(kind.value) !== -1; }
+          function syncRights() { rights.classList.toggle("show", needsRights()); }
+          kind.addEventListener("change", syncRights);
+          syncRights();
+          file.addEventListener("change", function () {
+            if (!file.files.length) return;
+            var f = file.files[0];
+            fname.textContent = f.name;
+            if (needsRights() && !rightsCheck.checked) {
+              showToast("Tick the box confirming you have the right to use this file first.");
+              file.value = "";
+              fname.textContent = "Nothing chosen yet";
+              return;
+            }
+            var reader = new FileReader();
+            reader.onload = function () {
+              var url = String(reader.result);
+              if (kind.value === "photo") cfg.onPhoto(url); else cfg.onPlan(url);
+              saved.textContent = "Loaded: " + f.name + " — it's on the board now. In this preview it loads into this page only; nothing is uploaded or kept.";
+              saved.classList.add("show");
+              sampleRow.hidden = false;
+            };
+            reader.readAsDataURL(f);
+          });
+          document.getElementById(cfg.sampleBtnId).addEventListener("click", function () {
+            cfg.onReset();
+            file.value = "";
+            fname.textContent = "Nothing chosen yet";
+            rightsCheck.checked = false;
+            saved.classList.remove("show");
+            sampleRow.hidden = true;
+            showToast("Back to the sample.");
+          });
+        }
+
+        var roomBaseImg = document.querySelector("#room-stage > img");
+        var sampleRoomSrc = roomBaseImg.getAttribute("src");
+        wireVizUpload({
+          kindId: "viz-kind", fileId: "viz-file", fnameId: "viz-fname",
+          rightsId: "viz-rights", rightsCheckId: "viz-rights-check",
+          savedId: "viz-saved", sampleRowId: "viz-sample-row", sampleBtnId: "viz-use-sample",
+          rightsKinds: ["plan", "drawing"],
+          onPhoto: function (url) {
+            roomBaseImg.src = url;
+            document.getElementById("fin-own-note").classList.add("show");
+          },
+          onPlan: function (url) {
+            document.getElementById("user-plan-img").src = url;
+            applyUserPlanShape(url);
+            setPlanMode("user");
+          },
+          onReset: function () {
+            roomBaseImg.src = sampleRoomSrc;
+            document.getElementById("fin-own-note").classList.remove("show");
+            document.getElementById("markers-user").innerHTML = "";
+            setPlanMode("existing");
+          }
+        });
+
+        var outBaseImg = document.querySelector("#out-stage > img");
+        var sampleOutSrc = outBaseImg.getAttribute("src");
+        wireVizUpload({
+          kindId: "out-viz-kind", fileId: "out-viz-file", fnameId: "out-viz-fname",
+          rightsId: "out-viz-rights", rightsCheckId: "out-viz-rights-check",
+          savedId: "out-viz-saved", sampleRowId: "out-viz-sample-row", sampleBtnId: "out-viz-use-sample",
+          rightsKinds: ["drawing"],
+          onPhoto: function (url) {
+            outBaseImg.src = url;
+            applyGardenImageShape(url);
+            document.getElementById("gfin-own-note").classList.add("show");
+          },
+          onPlan: function (url) {
+            /* A drawing becomes the garden board itself — the pieces
+               are arranged on it in Step 2, the same as on a photo —
+               and the shaped garden board takes its proportions */
+            outBaseImg.src = url;
+            applyGardenImageShape(url);
+            document.getElementById("gfin-own-note").classList.add("show");
+          },
+          onReset: function () {
+            outBaseImg.src = sampleOutSrc;
+            setStageRatio(shapeGardenStage, 5.4 / 8);
+            gardenShapeDims = "5.4 m × 8.0 m";
+            updateGardenReadout();
+            document.getElementById("gfin-own-note").classList.remove("show");
+          }
+        });
+      animateRises(document);
+      })();
+    
+    </script>
+  </body>
+</html>
