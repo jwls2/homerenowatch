@@ -1164,10 +1164,11 @@
                 <button class="chip fin-chip active" type="button" data-floor="wood" aria-pressed="true">Wood flooring</button>
                 <button class="chip fin-chip" type="button" data-floor="carpet" aria-pressed="false">Carpet instead</button>
               </div>
+              <p class="hint">Carpet pictures are ready for plain walls, the wallpapered left wall and the tiled back wall. For the other wall finishes the finished picture still shows the wood floor — those carpet pictures are being prepared, and the picture never pretends otherwise.</p>
             </div>
             <div class="finish-group">
               <p class="fg-label" id="fg-wall-label">Walls — each wall its own finish</p>
-              <p class="hint" style="margin-top:0">Tap a wall to put the finish on that wall — tap the wall itself in the room picture below, or tap its name here — then pick the finish. Every wall keeps its own finish, so the wallpaper can move to a different wall whenever you like.</p>
+              <p class="hint" style="margin-top:0">Tap a wall to put the finish on that wall — tap the wall itself in the room picture below, or tap its name here — then pick the finish. Every wall keeps its own finish, so the wallpaper can move to a different wall whenever you like. One honest limit: the finished picture in Step 3 shows one wall’s finish at a time — the wall you picked most recently — while every wall’s finish stays saved in your choices here.</p>
               <div class="chips" role="group" aria-label="Choose a wall" style="margin-top:0.55rem">
                 <button class="chip wall-tab" type="button" data-walltab="back">Back wall · <span data-wallstate="back">Plain</span></button>
                 <button class="chip wall-tab active" type="button" data-walltab="left">Left wall · <span data-wallstate="left">Wallpaper</span></button>
@@ -1477,7 +1478,7 @@
           var img = document.getElementById("fin-after-img");
           var scene = roomScene();
           img.src = ROOM_AFTER[scene][roomFinish.floor];
-          img.alt = roomSceneAlt(scene) + (roomFinish.floor === "wood" ? ", on a dark wood floor" : ", on a light carpet");
+          img.alt = roomSceneAlt(scene) + (/carpet/.test(ROOM_AFTER[scene][roomFinish.floor]) ? ", on a light carpet" : ", on a dark wood floor");
         }
         function syncWallUI() {
           document.querySelectorAll(".wall-tab").forEach(function (t) {
@@ -2087,7 +2088,7 @@
             setChipGroup("floor", roomFinish.floor);
             syncRoomAfter();
             markAfterDirty("room");
-            showToast(roomFinish.floor === "wood" ? "Wood flooring — see it in the finished room in Step 3." : "Carpet instead of wood — see it in the finished room in Step 3.");
+            showToast(roomFinish.floor === "wood" ? "Wood flooring — see it in the finished room in Step 3." : "Carpet instead of wood — see the note under Floor for which finished pictures show carpet.");
           });
         });
         document.querySelectorAll(".wall-tab").forEach(function (t) {

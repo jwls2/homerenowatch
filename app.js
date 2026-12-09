@@ -844,9 +844,19 @@ window.__hrw = (function(){
   const DB_KEY='hrw_db_v1', CK_KEY='hrw_cookie_v1';
   let handler=null, readyPromise=null;
 
-  let lastKnownDb = null;
+  let lastKnownDb = null, persistWarned = false;
   function persistDb(){
-    try{ const bytes=window.__SQLDB__.export(); const enc=window.__b64.enc(bytes); localStorage.setItem(DB_KEY, enc); lastKnownDb=enc; }catch(e){}
+    try{ const bytes=window.__SQLDB__.export(); const enc=window.__b64.enc(bytes); localStorage.setItem(DB_KEY, enc); lastKnownDb=enc; }
+    catch(e){
+      /* A failed save must never be silent: if the browser refuses storage (quota,
+         private mode), tell the user plainly instead of pretending the work saved. */
+      if(persistWarned || !document.body) return;
+      persistWarned = true;
+      const bar=document.createElement('div');
+      bar.setAttribute('style','position:fixed;left:12px;right:12px;top:12px;z-index:99;background:#7a1f1a;color:#fff;padding:12px 16px;border-radius:12px;font:600 15px/1.45 system-ui,sans-serif;box-shadow:0 18px 40px -18px rgba(18,24,28,.7)');
+      bar.textContent='Your browser could not save your latest changes (its storage may be full). Export your evidence pack now so your record is safe, and free up space in this browser.';
+      document.body.appendChild(bar);
+    }
   }
   /* Cross-tab guard: the whole database is one stored value, so a tab holding an
      old copy would silently overwrite a newer one when it next saves. When another
