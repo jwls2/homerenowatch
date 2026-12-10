@@ -810,6 +810,17 @@
         0%, 100% { box-shadow: 0 0 0 0 rgba(43, 122, 100, 0); }
         25%, 60% { box-shadow: 0 0 0 5px rgba(43, 122, 100, 0.9); }
       }
+      .wall-status { margin: 0.6rem 0 0; padding: 0.55rem 0.8rem; border: 1px solid var(--line); border-left: 4px solid var(--mint-mid); border-radius: 10px; background: #eef7f2; font-weight: 500; }
+      .planner-jumps { margin: 0.2rem 0 1rem; }
+      .planner-jumps a { font-weight: 600; color: #0b6e4f; text-decoration: none; border-bottom: 2px solid #57d9ae; padding-bottom: 1px; }
+      .planner-jumps a:hover { border-bottom-color: #0b6e4f; }
+      @media (max-width: 640px) {
+        .wrap { padding-left: 0.6rem; padding-right: 0.6rem; }
+        .tray .tray-item { min-height: 56px; }
+        .item-controls .ic-btn { min-height: 48px; padding: 0.55rem 0.8rem; }
+        .chip { min-height: 48px; }
+        .room-stage, .shape-stage { touch-action: none; }
+      }
       @media (prefers-reduced-motion: reduce) {
         .fin-stage.flash { animation: none; box-shadow: 0 0 0 5px rgba(43, 122, 100, 0.9); }
       }
@@ -1001,12 +1012,14 @@
     <div class="wrap">
       <main>
         <p class="planner-intro">Design your space — plan a room or the garden in three steps. This planner works on sample rooms; in your own projects your photos and plans shape the board.</p>
+      <p class="planner-note">Free to try — this planner is included in every £149 project.</p>
+      <p class="planner-jumps">Jump to: <a href="#room-board">the room board</a> · <a href="#garden-board">the garden board</a></p>
 
 <!-- Design your space visualiser -->
         <div class="card rise viz" style="--d:1">
           <h2>Design your space</h2>
           <p class="sub">Picture the finished job before you commit to anything — inside and outside, the same three simple steps each time.</p>
-          <p class="viz-note"><strong>How this works:</strong> pick your finishes and pieces, then slide to compare the room as it is with the finished room — a designer-made picture of this sample room with your choices in it. In the full app, the finished picture is made from your own photo in the same way. The pieces you place on a board are markers showing where things go; in the finished picture your things appear as real objects in the scene — light, shadow and edges blended in, never pasted-on cut-outs.</p>
+          <p class="viz-note"><strong>How this works:</strong> pick your finishes and pieces, then slide to compare the room as it is with the finished room — a designer-made picture of this sample room with your choices in it. In the full app, the finished picture is made from your own photo in the same way. The pieces you place on a board are photo pieces that mark where things go — a layout plan, not the finished look. The finished picture in Step 3 is a real scene of this sample room with your chosen finishes in it: it shows the finishes, and your board shows where your pieces go.</p>
 
           <h3>Step 1 · Add your room</h3>
           <p class="hint">A photo, a floor plan, or drawings — start with any of them. This sample starts with the living room's plan. Extending? Upload the architect's drawings instead — the “With extension” plan shows how that looks.</p>
@@ -1126,7 +1139,7 @@
               </svg>
               <div class="placed-layer" id="shape-room-layer"></div>
             </div>
-            <p class="shape-readout" id="shape-room-readout">Plan: 4.6 m × 4.2 m — width ÷ depth 1.10, nearly square. Board: 1.10 — the same shape.</p>
+            <p class="shape-readout" id="shape-room-readout">Plan: 4.6 m × 4.2 m — nearly square. The board is shaped to match.</p>
             <div class="shape-size">
               <div>
                 <label for="shape-room-w">Room width, in metres</label>
@@ -1171,24 +1184,25 @@
               <p class="hint" style="margin-top:0">Tap a wall to put the finish on that wall — tap the wall itself in the room picture below, or tap its name here — then pick the finish. Every wall keeps its own finish, so the wallpaper can move to a different wall whenever you like. One honest limit: the finished picture in Step 3 shows one wall’s finish at a time — the wall you picked most recently — while every wall’s finish stays saved in your choices here.</p>
               <div class="chips" role="group" aria-label="Choose a wall" style="margin-top:0.55rem">
                 <button class="chip wall-tab" type="button" data-walltab="back">Back wall · <span data-wallstate="back">Plain</span></button>
-                <button class="chip wall-tab active" type="button" data-walltab="left">Left wall · <span data-wallstate="left">Wallpaper</span></button>
+                <button class="chip wall-tab active" type="button" data-walltab="left">Left wall · <span data-wallstate="left">Plain</span></button>
                 <button class="chip wall-tab" type="button" data-walltab="right">Window wall · <span data-wallstate="right">Plain</span></button>
               </div>
+              <p class="wall-status" id="wall-status" role="status">Selected wall: Left wall — currently Plain painted. Tap a finish below to change just this wall.</p>
               <div class="chips" role="group" aria-label="Finish for the chosen wall" style="margin-top:0.5rem">
-                <button class="chip fin-chip" type="button" data-wallfin="plain" aria-pressed="false">Plain painted</button>
-                <button class="chip fin-chip active" type="button" data-wallfin="wallpaper" aria-pressed="true">Wallpaper</button>
+                <button class="chip fin-chip active" type="button" data-wallfin="plain" aria-pressed="true">Plain painted</button>
+                <button class="chip fin-chip" type="button" data-wallfin="wallpaper" aria-pressed="false">Wallpaper</button>
                 <button class="chip fin-chip" type="button" data-wallfin="tiles" aria-pressed="false">Tiles</button>
               </div>
             </div>
           </div>
           <div>
-            <span class="board-label">The room picture — arrange your things on it</span>
-            <p class="hint">This is the room as it is now. Put your pieces on it where you want them — they mark where everything goes, and the finished picture in Step 3 is made from this layout.</p>
+            <span class="board-label" id="room-board">The room picture — arrange your things on it</span>
+            <p class="hint">This is the room as it is now. Put your pieces on it where you want them — they mark where everything goes. Step 3 shows the room finished with your finishes.</p>
             <div class="room-stage" id="room-stage">
               <img src="assets/room-before.jpg" alt="The sample room as it is now — stripped, tired walls with paint test patches and a bare floor, ready to be designed" width="2000" height="1500" />
               <div id="placed-layer"></div>
             </div>
-            <p class="hint" style="margin-top:0.8rem">Hold a piece and drag it where you want it. Pinch a piece to make it bigger or smaller.</p>
+            <p class="hint" style="margin-top:0.8rem">Same controls as the plan board above: drag to move, pinch to resize, twist to turn.</p>
             <div class="tray" id="tray">
               <button class="tray-item" type="button" data-item="sofa"><img src="assets/item-sofa.png" alt="" width="1173" height="521" /><span>Sofa</span></button>
               <button class="tray-item" type="button" data-item="lamp"><img src="assets/item-lamp.png" alt="" width="404" height="711" /><span>Lamp</span></button>
@@ -1208,24 +1222,25 @@
             <div class="formactions">
               <button class="btn btn-ghost btn-small" id="viz-clear" type="button">Start again</button>
             </div>
-            <p class="hint">When the layout looks right, tap the button — Step 3 below is made from your arrangement.</p>
+            <p class="hint">When the layout looks right, tap the button — Step 3 below shows this room finished with the finishes you picked.</p>
             <div class="formactions">
               <button class="btn make-after" id="make-after-room" type="button">Make my after picture</button>
             </div>
           </div>
 
           <h3>Step 3 · Slide to see before and after</h3>
-          <p class="hint">One picture, before and after. It starts in the middle — half before, half after — so you can see both at once, then slide either way. Slide across to see the same room finished, made good with your finishes and the layout you arranged in Step 2: the sofa against the wall, the mirror above it, the lamp beside it, curtains at the window.</p>
+          <p class="hint">One picture, before and after. It starts in the middle — half before, half after — so you can see both at once, then slide either way. Slide across to see the same room finished with the finishes you picked in Step 2.</p>
           <p class="saved-note" id="fin-own-note">You're planning on your own photo on the board above. Finished pictures from your own photo are made in the full app — this finished view shows the sample room, so you can see how it will look.</p>
           <div class="room-stage fin-stage" id="fin-stage" style="--p:50%">
             <img class="fin-before" src="assets/room-before.jpg" alt="Before — the sample room as it is now: stripped, tired walls with paint test patches and a bare floor" width="2000" height="1500" />
             <div class="fin-after-wrap">
-              <img id="fin-after-img" src="assets/room-after-wallpaper-wood.jpg" alt="After — the sample room finished: wallpaper on the left wall, dark wood floor, the green sofa against the back wall with a round mirror above it, a lamp beside it and sage curtains at the window" width="1824" height="1376" />
+              <img id="fin-after-img" src="assets/room-after-sameroom.jpg" alt="After — the same sample room finished: plain painted walls, a light oak floor, the green sofa against the back wall with a round mirror above it, a lamp beside it and sage curtains at the window" width="1824" height="1376" />
             </div>
             <span class="ba-tag before">Before</span>
             <span class="ba-tag after">After</span>
             <div class="ba-handle" aria-hidden="true"></div>
           </div>
+          <p class="saved-note" id="fin-walls-note" hidden></p>
           <label for="fin-range" style="margin-top:0.9rem">Slide to compare — the room as it was, and finished with your choices</label>
           <input class="ba-range" type="range" id="fin-range" min="0" max="100" value="50" />
 
@@ -1260,7 +1275,7 @@
               </div>
             </div>
             <h3>Step 2 · Add your things</h3>
-            <p class="hint">Pick the path finish below: paving, tarmac and patio tiles are alternatives, and each one comes with stone edging. The path on the garden picture is already traced round its real edge and filled with your finish, lying in the ground — tap “Trace an area” to trace it yourself. Then add your pieces to the garden picture: tap a piece, then tap the picture where it goes — and hold and drag any piece to move it. Pieces stand on the ground where you put them. What you arrange here is what the finished garden in Step 3 is made from.</p>
+            <p class="hint">Pick the path finish below: paving, tarmac and patio tiles are alternatives, and each one comes with stone edging. The path on the garden picture is already traced round its real edge and filled with your finish, lying in the ground — tap “Trace an area” to trace it yourself. Then add your pieces to the garden picture: tap a piece, then tap the picture where it goes — and hold and drag any piece to move it. Pieces stand on the ground where you put them. Step 3 shows the garden finished with the path finish you picked.</p>
             <div class="finish-groups">
               <div class="finish-group">
                 <p class="fg-label" id="fg-path-label">Path — pick one</p>
@@ -1273,7 +1288,7 @@
             </div>
             <div>
               <span class="board-label">Your garden, in its real shape — arrange inside it</span>
-              <p class="hint">This board takes its outline from the garden plan and photo: a long garden, wider at the house and running down to the gate. Arrange inside it the same way as the room — hold and drag, pinch bigger or smaller, spread sideways to make a piece wider, twist to turn it, Straighten to square it. Pieces stay inside the garden outline. Upload a drawing of your own garden above and this board reshapes to its proportions. Shaped from your floor plan — if your plan has measurements on it, we'll use them; if not, we go by the shape.</p>
+              <p class="hint">This board takes its outline from the garden plan and photo: a long garden, wider at the house and running down to the gate. Arrange inside it the same way as the room board — the same controls. Pieces stay inside the garden outline. Upload a drawing of your own garden above and this board reshapes to its proportions. Shaped from your floor plan — if your plan has measurements on it, we'll use them; if not, we go by the shape.</p>
               <div class="shape-stage" id="shape-garden-stage" data-ratio="0.68">
                 <svg viewBox="0 0 300 440" preserveAspectRatio="none" aria-hidden="true">
                   <rect x="10" y="10" width="280" height="420" fill="rgba(233,246,233,0.7)" stroke="#232a30" stroke-width="9" />
@@ -1285,7 +1300,7 @@
                 </svg>
                 <div class="placed-layer" id="shape-garden-layer"></div>
               </div>
-              <p class="shape-readout" id="shape-garden-readout">Garden plan: 5.4 m × 8.0 m — width ÷ length 0.68, long and narrow. Board: 0.68 — the same shape.</p>
+              <p class="shape-readout" id="shape-garden-readout">Garden plan: 5.4 m × 8.0 m — long and narrow. The board is shaped to match.</p>
               <div class="shape-size">
                 <div>
                   <label for="shape-garden-w">Garden width, in metres</label>
@@ -1297,7 +1312,7 @@
                 </div>
                 <button class="btn btn-teal btn-small" id="shape-garden-apply" type="button">Shape the board to my garden</button>
               </div>
-              <p class="hint" style="margin-top:0.8rem">Hold a piece and drag it where you want it. Pinch a piece to make it bigger or smaller — spread two fingers sideways to make it wider, twist to turn it, or drag a selected piece's side handles.</p>
+              <p class="hint" style="margin-top:0.8rem">Same controls as the boards above.</p>
               <div class="tray" id="shape-garden-tray">
                 <button class="tray-item" type="button" data-item="plant"><img src="assets/item-plant.png" alt="" width="269" height="386" /><span>Plant</span></button>
                 <button class="tray-item" type="button" data-item="fence"><img src="assets/item-fence.png" alt="" width="623" height="521" /><span>Fence panel</span></button>
@@ -1315,8 +1330,8 @@
                 <button class="btn btn-ghost btn-small" id="shape-garden-clear" type="button">Start again</button>
               </div>
             </div>
-            <span class="board-label">The garden picture — arrange your things on it</span>
-            <p class="hint">This is the garden as it is now. Put your pieces on it where you want them — they mark where everything goes, and the finished picture in Step 3 is made from this layout.</p>
+            <span class="board-label" id="garden-board">The garden picture — arrange your things on it</span>
+            <p class="hint">This is the garden as it is now. Put your pieces on it where you want them — they mark where everything goes. Step 3 shows the garden finished with your finishes.</p>
             <div class="formactions" style="margin-top:0.2rem">
               <button class="btn btn-ghost btn-small" id="trace-btn" type="button">Trace an area on the photo</button>
               <button class="btn btn-ghost btn-small" id="trace-finish" type="button" hidden>Finish the shape</button>
@@ -1329,7 +1344,7 @@
               <div id="trace-layer"></div>
               <div id="out-placed-layer"></div>
             </div>
-            <p class="hint" style="margin-top:0.8rem">Hold a piece and drag it where you want it. Pinch a piece to make it bigger or smaller — spread two fingers sideways to make it wider, up and down to make it taller, twist two fingers to turn it, or drag a selected piece's side handles.</p>
+            <p class="hint" style="margin-top:0.8rem">Same controls as the boards above.</p>
             <div class="tray" id="out-tray">
               <button class="tray-item" type="button" data-item="plant"><img src="assets/item-plant.png" alt="" width="269" height="386" /><span>Plant</span></button>
               <button class="tray-item" type="button" data-item="fence"><img src="assets/item-fence.png" alt="" width="623" height="521" /><span>Fence panel</span></button>
@@ -1346,13 +1361,13 @@
             <div class="formactions">
               <button class="btn btn-ghost btn-small" id="out-clear" type="button">Start again</button>
             </div>
-            <p class="hint">When the layout looks right, tap the button — Step 3 below is made from your arrangement.</p>
+            <p class="hint">When the layout looks right, tap the button — Step 3 below shows this garden finished with the finishes you picked.</p>
             <div class="formactions">
               <button class="btn make-after" id="make-after-garden" type="button">Make my after picture</button>
             </div>
 
             <h3>Step 3 · Slide to see before and after</h3>
-            <p class="hint">One picture, before and after. It starts in the middle — half before, half after — so you can see both at once, then slide either way. Slide across to see the same garden finished, cleared and made good with the layout you arranged in Step 2: your path laid, the new fence along the boundary, the gate at the end of the path and plants in the beds.</p>
+            <p class="hint">One picture, before and after. It starts in the middle — half before, half after — so you can see both at once, then slide either way. Slide across to see the same garden finished, cleared and made good with the path finish you picked in Step 2 — a new fence along the boundary and a gate at the end of the path.</p>
             <p class="saved-note" id="gfin-own-note">You're planning on your own photo on the board above. Finished pictures from your own photo are made in the full app — this finished view shows the sample garden, so you can see how it will look.</p>
             <div class="room-stage fin-stage" id="gfin-stage" style="--p:50%">
               <img class="fin-before" src="assets/garden-before.jpg" alt="Before — the sample garden as it is now: overgrown, with a worn stone path down the middle, a tired wooden fence, and the brick house at the side" width="1024" height="1024" />
@@ -1445,14 +1460,14 @@
            every wall's own finish). Path finishes are alternatives —
            one at a time. */
         var roomFinish = { floor: "wood" };
-        var roomWalls = { back: "plain", left: "wallpaper", right: "plain" };
+        var roomWalls = { back: "plain", left: "plain", right: "plain" };
         var selWall = "left";
         var lastWallScene = "wallpaper-left";
         var gardenFinish = { path: "paving" };
         var WALL_NAMES = { back: "Back wall", left: "Left wall", right: "Window wall" };
         var FIN_NAMES = { plain: "Plain", wallpaper: "Wallpaper", tiles: "Tiles" };
         var ROOM_AFTER = {
-          "plain": { wood: "assets/room-after-plain-wood.jpg", carpet: "assets/room-after-plain-carpet.jpg" },
+          "plain": { wood: "assets/room-after-sameroom.jpg", carpet: "assets/room-after-plain-carpet.jpg" },
           "wallpaper-left": { wood: "assets/room-after-wallpaper-wood.jpg", carpet: "assets/room-after-wallpaper-carpet.jpg" },
           "wallpaper-back": { wood: "assets/room-after-wallpaper-back-wood.jpg", carpet: "assets/room-after-wallpaper-back-wood.jpg" },
           "wallpaper-right": { wood: "assets/room-after-wallpaper-right-wood.jpg", carpet: "assets/room-after-wallpaper-right-wood.jpg" },
@@ -1472,15 +1487,33 @@
           var parts = scene.split("-");
           var finName = parts[0] === "wallpaper" ? "botanical wallpaper" : "deep green tiles";
           var wallName = { back: "the back wall", left: "the left wall", right: "the window wall" }[parts[1]];
-          return "After — the sample room finished with " + finName + " on " + wallName + " only and the other walls plain: " + base;
+          var alt = "After — the sample room finished with " + finName + " on " + wallName + ": " + base;
+          var others = ["back", "left", "right"].filter(function (w) { return roomWalls[w] !== "plain" && (parts[1] !== w); });
+          if (others.length) alt += ". The picture shows one wall's finish at a time — your other finishes stay saved in Step 2";
+          return alt;
+        }
+        function syncWallsNote() {
+          var note = document.getElementById("fin-walls-note");
+          if (!note) return;
+          var set = ["back", "left", "right"].filter(function (w) { return roomWalls[w] !== "plain"; });
+          if (set.length > 1) {
+            note.hidden = false;
+            note.textContent = "Your wall finishes: " + set.map(function (w) { return WALL_NAMES[w] + " — " + FIN_NAMES[roomWalls[w]]; }).join("; ") + ". The finished picture shows one wall's finish at a time — the wall you picked most recently. Every finish stays saved here.";
+          } else {
+            note.hidden = true;
+            note.textContent = "";
+          }
         }
         function syncRoomAfter() {
+          syncWallsNote();
           var img = document.getElementById("fin-after-img");
           var scene = roomScene();
           img.src = ROOM_AFTER[scene][roomFinish.floor];
-          img.alt = roomSceneAlt(scene) + (/carpet/.test(ROOM_AFTER[scene][roomFinish.floor]) ? ", on a light carpet" : ", on a dark wood floor");
+          img.alt = roomSceneAlt(scene) + (/carpet/.test(ROOM_AFTER[scene][roomFinish.floor]) ? ", on a light carpet" : ", on a wood floor");
         }
         function syncWallUI() {
+          var ws = document.getElementById("wall-status");
+          if (ws) ws.textContent = "Selected wall: " + WALL_NAMES[selWall] + " — currently " + (roomWalls[selWall] === "plain" ? "Plain painted" : FIN_NAMES[roomWalls[selWall]]) + ". Tap a finish below to change just this wall.";
           document.querySelectorAll(".wall-tab").forEach(function (t) {
             var w = t.getAttribute("data-walltab");
             t.classList.toggle("active", w === selWall);
@@ -2064,15 +2097,11 @@
             return true;
           }
         });
-        /* The choices board starts with the designed pieces arranged on
-           it as a rough plan — the same pieces the finished view in
-           Step 3 shows properly placed in the finished room */
-        roomBoard.addItem("sofa");
-        roomBoard.addItem("lamp");
-        roomBoard.addItem("mirror");
-        roomBoard.addItem("curtains");
-        roomBoard.addItem("ceilinglight");
-        roomBoard.addItem("sconce");
+        /* The choices board starts empty — the room as it really is.
+           Pieces wait in the tray below; tap one, then tap the picture
+           where it goes. (Finishing pass: pre-placed pieces read as
+           pasted-on cut-outs floating on the photo — the cold inspector
+           flagged exactly that, so the board now starts honest.) */
         roomBoard.select(null);
 
         /* The before/after slider lives with the finished view, and
@@ -2123,14 +2152,10 @@
           floorY: function () { return 42; },
           onStageTap: function (px, py) { return traceTap(px, py); }
         });
-        /* The garden choices board starts with its pieces fitted into
-           the garden as a rough plan — the fence panel on the far
-           boundary at panel size, the gate in the path's end opening,
-           plants standing in the beds either side of the path */
-        outBoard.addItem("fence");
-        outBoard.addItem("gate");
-        outBoard.addItem("plant");
-        outBoard.addItem("plant", 14, 75, 12);
+        /* The garden choices board starts empty — the garden as it
+           really is; pieces wait in the tray. (Finishing pass: the
+           pre-placed front-on fence and gate read as flat cut-outs at
+           the wrong perspective — flagged by the cold inspector.) */
         outBoard.select(null);
 
         var gfinSlider = makeSlider(document.getElementById("gfin-stage"), document.getElementById("gfin-range"));
@@ -2171,14 +2196,14 @@
           if (!el) return;
           var plan = parseFloat(shapeRoomStage.dataset.ratio || "1.10");
           var board = measuredRatio(shapeRoomStage);
-          el.textContent = "Plan: " + roomShapeDims + " — width ÷ depth " + plan.toFixed(2) + ", " + shapeWords(plan) + ". Board: " + board.toFixed(2) + " — the same shape.";
+          el.textContent = "Plan: " + roomShapeDims + " — " + shapeWords(plan) + ". The board is shaped to match.";
         }
         function updateGardenReadout() {
           var el = document.getElementById("shape-garden-readout");
           if (!el) return;
           var plan = parseFloat(shapeGardenStage.dataset.ratio || "0.68");
           var board = measuredRatio(shapeGardenStage);
-          el.textContent = "Garden plan: " + gardenShapeDims + " — width ÷ length " + plan.toFixed(2) + ", " + shapeWords(plan) + ". Board: " + board.toFixed(2) + " — the same shape.";
+          el.textContent = "Garden plan: " + gardenShapeDims + " — " + shapeWords(plan) + ". The board is shaped to match.";
         }
         function showRoomOutline(which) {
           document.getElementById("shape-room-outline-existing").hidden = which !== "existing";
@@ -2207,7 +2232,7 @@
             roomShapeDims = "your plan's own proportions";
             showRoomOutline("user");
             updateRoomReadout();
-            showToast("Your plan's shape is on the board — width ÷ depth " + ratio.toFixed(2) + ", " + shapeWords(ratio) + ". Shaped from your floor plan: if it has measurements we'll use them; if not, we go by the shape.");
+            showToast("Your plan's shape is on the board — " + shapeWords(ratio) + ". Shaped from your floor plan: if it has measurements we'll use them; if not, we go by the shape.");
           };
           img.src = url;
         }
@@ -2218,7 +2243,7 @@
             var ratio = setStageRatio(shapeGardenStage, img.naturalWidth / img.naturalHeight);
             gardenShapeDims = "your photo or drawing's own proportions";
             updateGardenReadout();
-            showToast("Your garden's shape is on its board — width ÷ length " + ratio.toFixed(2) + ", " + shapeWords(ratio) + ".");
+            showToast("Your garden's shape is on its board — " + shapeWords(ratio) + ".");
           };
           img.src = url;
         }
@@ -2251,7 +2276,7 @@
           var ratio = setStageRatio(shapeRoomStage, w / d);
           roomShapeDims = w + " m × " + d + " m";
           updateRoomReadout();
-          showToast("Board reshaped to your room: " + w + " m × " + d + " m — width ÷ depth " + ratio.toFixed(2) + ", " + shapeWords(ratio) + ".");
+          showToast("Board reshaped to your room: " + w + " m × " + d + " m — " + shapeWords(ratio) + ".");
         });
         document.getElementById("shape-garden-apply").addEventListener("click", function () {
           var w = parseFloat(document.getElementById("shape-garden-w").value);
@@ -2260,7 +2285,7 @@
           var ratio = setStageRatio(shapeGardenStage, w / d);
           gardenShapeDims = w + " m × " + d + " m";
           updateGardenReadout();
-          showToast("Garden board reshaped: " + w + " m × " + d + " m — width ÷ length " + ratio.toFixed(2) + ", " + shapeWords(ratio) + ".");
+          showToast("Garden board reshaped: " + w + " m × " + d + " m — " + shapeWords(ratio) + ".");
         });
         window.addEventListener("resize", function () { updateRoomReadout(); updateGardenReadout(); });
         applyRoomShape("existing");
