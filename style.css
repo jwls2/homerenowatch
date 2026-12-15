@@ -230,3 +230,5 @@ table.compare td,table.compare th{border:1px solid var(--line-soft);padding:.5re
 .why .fact-chips{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s3)}
 .why .fact-chips span{border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;background:rgba(255,255,255,.8);font-size:.92rem}
 .pay-safe{margin:var(--s6) 0}
+
+.brand-logo{width:32px;height:32px;border-radius:6px;vertical-align:middle;margin-right:8px}
