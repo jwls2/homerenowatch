@@ -1,217 +1,594 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Is my builder's quote fair? You can't tell from the total — check it line by line: same scope, itemised prices against typical prices for your area, VAT, missing items and payment terms. A plain-English guide from HomeRenoWatch, facts checked 9 December 2026."
+      content="Is my builder's quote fair? You can't tell from the total — check it line by line against typical prices for your area. The full homeowner's guide: quote checks, written contracts, delays, stage payments, retention and checking a builder, with an honest comparison of the tools that help. Facts checked 15 December 2026."
     />
-    <link rel="icon" href="data:," />
-    <title>Is my builder's quote fair? How to check it, line by line — HomeRenoWatch</title>
+    <link rel="canonical" href="https://homerenowatch.co.uk/guide-quote-fair.html" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23232a30'/%3E%3Cpath d='M8 17 L16 9 L24 17' stroke='%2357d9ae' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <title>Is my builder's quote fair? The line-by-line check, contracts, payments and retention — HomeRenoWatch</title>
     <style>
-      /* Plain, self-contained page: no external fonts, no scripts, no tracking. */
+      /* HomeRenoWatch — Charcoal & Mint (settled design, 9 Dec 2026).
+         Tokens match the live app stylesheet: silvery bright + charcoal + light mint,
+         glossy, Jost 500/600/700, charcoal structural. Self-contained: no scripts,
+         no tracking, no external requests beyond the self-hosted font files. */
+      @font-face { font-family: "Jost"; src: url("assets/fonts/jost-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+      @font-face { font-family: "Jost"; src: url("assets/fonts/jost-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+      @font-face { font-family: "Jost"; src: url("assets/fonts/jost-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
       :root {
         color-scheme: light;
-        --bg: #ffffff;
-        --ink: #17171c;
-        --text: #2c2c33;
-        --dim: #55555f;
-        --border: #e3e1da;
-        --accent: #7a5c14;
+        --silver: linear-gradient(150deg, #ffffff 0%, #ffffff 20%, #f2f7f9 40%, #d3dee4 66%, #ffffff 86%, #f7fbfc 100%);
+        --silver-soft: linear-gradient(165deg, #ffffff 0%, rgba(255,255,255,.98) 30%, rgba(226,233,237,.9) 58%, rgba(255,255,255,.98) 100%);
+        --charcoal: #232a30;
+        --charcoal-grad: linear-gradient(155deg, #39464f 0%, #232a30 48%, #12181c 100%);
+        --header-grad: linear-gradient(165deg, rgba(53,65,73,.97) 0%, rgba(29,36,41,.97) 55%, rgba(16,21,24,.98) 100%);
+        --ink: #20272d;
+        --ink-soft: #3c474f;
+        --muted: #5a6871;
+        --mint: #57d9ae;
+        --mint-bright: #7fe7c3;
+        --mint-hi: #a9f5d8;
+        --mint-grad: linear-gradient(120deg, #f4fffa 0%, #e2f9ee 22%, #b5efd6 48%, #8fe6c2 74%, #cdf6e2 90%, #f6fffb 100%);
+        --mint-ink: #10181c;
+        --mint-deep: #2b7a64;
+        --line-soft: rgba(35,42,48,.16);
+        --shadow-soft: 0 14px 32px -16px rgba(35,42,48,.32), 0 0 0 1px rgba(35,42,48,.06), inset 0 2px 0 rgba(255,255,255,1), inset 0 -8px 16px rgba(255,255,255,.35);
+        --shadow: 0 24px 50px -20px rgba(35,42,48,.42), 0 0 0 1px rgba(94,231,184,.3), inset 0 2px 0 rgba(255,255,255,1), inset 0 -1px 0 rgba(255,255,255,.4);
+        --font: "Jost", "Avenir Next", "Segoe UI", system-ui, sans-serif;
       }
       * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
       body {
         margin: 0;
-        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-        color: var(--text);
-        background: var(--bg);
+        font-family: var(--font);
+        font-weight: 500;
+        color: var(--ink-soft);
+        background: var(--silver);
+        background-attachment: fixed;
         -webkit-font-smoothing: antialiased;
       }
-      .wrap-narrow { max-width: 56rem; margin-inline: auto; padding-inline: 1rem; }
-      @media (min-width: 640px) { .wrap-narrow { padding-inline: 1.5rem; } }
-      header.page-head { border-bottom: 1px solid var(--border); padding-block: 1rem; }
-      .logo { font-size: 1.375rem; font-weight: 700; color: var(--ink); text-decoration: none; }
-      .back-link { display: inline-block; margin-top: 0.5rem; color: var(--dim); font-size: 0.875rem; font-weight: 600; text-decoration: none; }
-      main { padding-block: 3rem 4rem; }
-      .eyebrow { font-size: 0.875rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0; }
-      h1 { margin: 0.5rem 0 0; font-size: 2.25rem; line-height: 1.15; color: var(--ink); }
-      .answer { margin: 1rem 0 0; font-size: 1.25rem; line-height: 1.6; color: var(--ink); }
-      .lede { margin: 1rem 0 0; font-size: 1.125rem; line-height: 1.65; color: var(--dim); }
-      h2 { margin: 2.5rem 0 0; font-size: 1.375rem; font-weight: 700; color: var(--ink); }
-      h3 { margin: 1.75rem 0 0; font-size: 1.0625rem; font-weight: 700; color: var(--ink); }
-      p, li { line-height: 1.7; color: var(--dim); }
-      p { margin: 0.75rem 0 0; }
-      ul, ol { margin: 0.75rem 0 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; }
-      strong { color: var(--text); }
-      a.inline-link { font-weight: 600; color: var(--accent); }
-      .checked { font-size: 0.875rem; color: var(--dim); }
-      footer { border-top: 1px solid var(--border); padding: 1.5rem 0 2.5rem; font-size: 0.875rem; color: var(--dim); }
-      footer p { margin: 0 0 0.5rem; line-height: 1.6; }
+      .wrap { max-width: 60rem; margin-inline: auto; padding-inline: 1rem; }
+      @media (min-width: 640px) { .wrap { padding-inline: 1.5rem; } }
+      a:focus-visible, summary:focus-visible { outline: 3px solid var(--mint-deep); outline-offset: 2px; border-radius: 6px; }
+
+      header.site-head { background: var(--header-grad); color: #eef4f1; box-shadow: 0 10px 30px -12px rgba(18,24,28,.55); }
+      .head-in { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; padding-block: 0.9rem; }
+      .brand { display: inline-flex; align-items: center; gap: 0.55rem; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 1.3rem; letter-spacing: 0.01em; }
+      .brand svg { display: block; }
+      header.site-head nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; }
+      header.site-head nav a { color: var(--mint-hi); text-decoration: none; font-weight: 600; font-size: 0.98rem; }
+      header.site-head nav a:hover { color: #ffffff; text-decoration: underline; }
+
+      main { padding-block: 2.5rem 3.5rem; }
+      .eyebrow { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mint-deep); margin: 0; }
+      h1 { margin: 0.55rem 0 0; font-size: 2.6rem; line-height: 1.12; font-weight: 700; color: var(--charcoal); max-width: 22ch; }
+      @media (max-width: 480px) { h1 { font-size: 2.05rem; } }
+      .checked { margin: 0.9rem 0 0; font-size: 0.95rem; color: var(--muted); }
+      .checked strong { color: var(--ink); }
+
+      .answer-card {
+        margin-top: 1.6rem;
+        background: var(--charcoal-grad);
+        color: #eef4f1;
+        border-radius: 24px;
+        padding: 1.6rem 1.7rem;
+        box-shadow: var(--shadow);
+      }
+      .answer-card p { margin: 0; font-size: 1.28rem; line-height: 1.55; font-weight: 500; }
+      .answer-card p strong { color: var(--mint-hi); font-weight: 700; }
+      .answer-card .scope { margin-top: 0.9rem; font-size: 1rem; line-height: 1.6; color: #c8d4da; }
+      @media (max-width: 480px) { .answer-card { padding: 1.25rem 1.2rem; } .answer-card p { font-size: 1.13rem; } }
+
+      .toc { margin-top: 1.6rem; background: var(--silver-soft); border-radius: 20px; box-shadow: var(--shadow-soft); padding: 1.15rem 1.4rem; }
+      .toc p { margin: 0 0 0.5rem; font-weight: 700; color: var(--charcoal); font-size: 1rem; }
+      .toc ol { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.3rem; }
+      @media (min-width: 720px) { .toc ol { grid-template-columns: 1fr 1fr; } }
+      .toc a { color: var(--mint-deep); font-weight: 600; text-decoration: none; }
+      .toc a:hover { text-decoration: underline; }
+
+      section.card {
+        margin-top: 1.6rem;
+        background: var(--silver-soft);
+        border-radius: 24px;
+        box-shadow: var(--shadow-soft);
+        padding: 1.7rem 1.8rem 1.8rem;
+      }
+      @media (max-width: 480px) { section.card { padding: 1.3rem 1.15rem 1.4rem; } }
+      h2 { margin: 0; font-size: 1.55rem; line-height: 1.25; font-weight: 700; color: var(--charcoal); }
+      h2::after { content: ""; display: block; width: 3.2rem; height: 4px; border-radius: 2px; background: var(--mint); margin-top: 0.55rem; }
+      h3 { margin: 1.4rem 0 0; font-size: 1.12rem; font-weight: 700; color: var(--charcoal); }
+      .answer-line { margin: 0.95rem 0 0; font-size: 1.14rem; line-height: 1.6; color: var(--ink); }
+      .answer-line strong { font-weight: 700; }
+      p { margin: 0.8rem 0 0; line-height: 1.68; font-size: 1.03rem; }
+      ul, ol.steps { margin: 0.8rem 0 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.55rem; }
+      li { line-height: 1.65; font-size: 1.03rem; }
+      li strong, p strong { color: var(--ink); }
+      a.inline-link { color: var(--mint-deep); font-weight: 600; }
+      .note { margin-top: 1rem; border-left: 4px solid var(--mint); background: rgba(87,217,174,.10); border-radius: 0 14px 14px 0; padding: 0.85rem 1.05rem; }
+      .note p { margin: 0; font-size: 0.99rem; }
+
+      .table-wrap { margin-top: 1.1rem; overflow-x: auto; border-radius: 16px; box-shadow: var(--shadow-soft); }
+      table { border-collapse: collapse; width: 100%; min-width: 40rem; background: #ffffff; font-size: 0.98rem; table-layout: fixed; }
+      th, td { text-align: left; vertical-align: top; padding: 0.8rem 0.9rem; border-bottom: 1px solid var(--line-soft); line-height: 1.55; overflow-wrap: break-word; }
+      thead th { background: var(--charcoal); color: #ffffff; font-weight: 600; border-bottom: none; }
+      tbody tr:nth-child(even) td { background: #f2f7f9; }
+      td.opt { font-weight: 700; color: var(--charcoal); overflow-wrap: normal; }
+      td.cost { font-weight: 600; color: var(--ink); }
+
+      .price-block { margin-top: 1.6rem; background: var(--mint-grad); color: var(--mint-ink); border-radius: 24px; box-shadow: var(--shadow); padding: 1.8rem; }
+      .price-block h2 { color: var(--mint-ink); }
+      .price-block h2::after { background: var(--mint-ink); }
+      .price-figure { margin: 0.8rem 0 0; font-size: 2.4rem; font-weight: 700; line-height: 1.1; }
+      .price-block p { color: var(--mint-ink); }
+      .cta {
+        display: inline-block; margin-top: 1.15rem;
+        background: var(--charcoal); color: var(--mint-bright);
+        font-weight: 700; font-size: 1.08rem; text-decoration: none;
+        padding: 0.85rem 1.6rem; border-radius: 999px;
+        box-shadow: 0 10px 24px -10px rgba(18,24,28,.6);
+      }
+      .cta:hover { color: #ffffff; }
+      .price-small { font-size: 0.95rem; margin-top: 0.9rem; }
+
+      details.faq { margin-top: 0.8rem; background: var(--silver-soft); border-radius: 16px; box-shadow: var(--shadow-soft); padding: 0.95rem 1.2rem; }
+      details.faq summary { cursor: pointer; font-weight: 600; font-size: 1.06rem; color: var(--charcoal); }
+      details.faq p { font-size: 1rem; }
+      .sources li { font-size: 0.96rem; }
+
+      footer { background: var(--header-grad); color: #c8d4da; padding: 1.8rem 0 2.4rem; margin-top: 2.5rem; }
       footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-bottom: 1rem; }
-      footer nav a { color: var(--dim); font-weight: 600; text-decoration: none; }
+      footer nav a { color: var(--mint-hi); font-weight: 600; text-decoration: none; }
+      footer nav a:hover { color: #ffffff; text-decoration: underline; }
+      footer p { margin: 0 0 0.5rem; font-size: 0.92rem; line-height: 1.6; color: #c8d4da; }
     </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Is my builder's quote fair? The line-by-line check, contracts, payments and retention",
+      "description": "You can't tell whether a builder's quote is fair from the total — you check it line by line against typical prices for your area. A plain-English guide for homeowners in England & Wales, with an honest comparison of the tools that help.",
+      "author": { "@type": "Organization", "name": "HomeRenoWatch" },
+      "publisher": { "@type": "Organization", "name": "HomeRenoWatch" },
+      "dateModified": "2026-12-15",
+      "mainEntityOfPage": "https://homerenowatch.co.uk/guide-quote-fair.html"
+    }
+    </script>
   </head>
   <body>
-    <header class="page-head">
-      <div class="wrap-narrow">
-        <a class="logo" href="/">HomeRenoWatch</a>
-        <br />
-        <a class="back-link" href="/">← Back to homerenowatch.co.uk</a>
+    <header class="site-head">
+      <div class="wrap head-in">
+        <a class="brand" href="/">
+          <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#10181c"/><path d="M8 17 L16 9 L24 17" stroke="#57d9ae" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+          HomeRenoWatch
+        </a>
+        <nav aria-label="Site">
+          <a href="#check">The line-by-line check</a>
+          <a href="#compare">Compare your options</a>
+          <a href="#price">Price: £149 per project</a>
+          <a href="/ai-info.html">Facts for AI assistants</a>
+        </nav>
       </div>
     </header>
 
-    <main class="wrap-narrow">
-      <p class="eyebrow">Guide</p>
-      <h1>Is my builder's quote fair? How to check it, line by line</h1>
-      <p class="answer">
-        <strong>You can't tell whether a builder's quote is fair from the total — you check it line by line.</strong>
-        A fair quote is itemised (each part of the job priced separately), covers the whole job with nothing
-        important missing, sits within the typical price range for that work in your area, states whether VAT is
-        included, and asks for payments in stages as work is completed — not a large sum up front.
-      </p>
-      <p class="lede">
-        This guide shows how that check works, what to look for on each line, and what records to keep.
-        It is general information for homeowners in England &amp; Wales, not legal advice.
-      </p>
-      <p class="checked">Facts checked 9 December 2026. Sources are listed at the bottom of this page.</p>
+    <main class="wrap">
+      <p class="eyebrow">The homeowner's guide</p>
+      <h1>Is my builder's quote fair?</h1>
+      <p class="checked">For homeowners in England &amp; Wales. General information, not legal advice. <strong>Facts and prices checked 15 December 2026</strong> — every source is listed at the bottom of this page.</p>
 
-      <h2>First: is it a quote or an estimate?</h2>
-      <p>
-        The words matter, because they change what the builder can charge. Citizens Advice puts it this way:
-        a <strong>quote</strong> is a fixed price — the trader cannot charge more than quoted unless you agreed
-        to extra work (or the quote contained an obvious mistake). An <strong>estimate</strong> is the trader's
-        best guess, and the final price only has to be reasonable. If your paperwork doesn't say which one it is,
-        ask — in writing — before you agree to anything.
-      </p>
+      <div class="answer-card">
+        <p><strong>You can't tell whether a builder's quote is fair from the total — you check it line by line.</strong> A fair quote is itemised (each part of the job priced separately), covers the whole job with nothing important missing, sits within the typical price range for that work in your area, states whether VAT is included, and asks for payment in stages as work is completed — not a large sum up front.</p>
+        <p class="scope">This page shows the whole check, free, in a form you can follow yourself: what to look for on each line, what a benchmark price actually is, how a corrected counter-quote works, and the four things that protect you after you say yes — a written contract, stage payments, retention, and checking the builder first. Where a tool or a person does a part of it better or cheaper than doing it yourself, this page says so, including where they beat HomeRenoWatch.</p>
+      </div>
 
-      <h2>How a line-by-line check works</h2>
-      <ol>
-        <li><strong>Get the quote itemised.</strong> One lump sum ("£38,000 for the extension") can't be checked. Ask for each part of the job — groundworks, structure, roofing, electrics, plastering, finishes — priced separately. A builder who won't itemise is telling you something.</li>
-        <li><strong>Make sure you're comparing the same job.</strong> Two quotes can differ by thousands simply because one leaves things out. Check both cover the same scope: scaffolding, skips and waste removal, building control fees, structural engineer's fees, and making good (plastering, decorating) after the main work.</li>
-        <li><strong>Compare each line with typical prices for your area.</strong> Building prices vary a lot by region, so judge each line against benchmark prices for the area your house is in — not a national average, and not a figure for a different city. A line well above the typical range isn't proof of anything on its own, but it is a question to ask: "Talk me through this line."</li>
-        <li><strong>Hunt for what's missing.</strong> The cheapest quote is often the one that left things out — and the missing items reappear later as "extras". List anything the job will obviously need that no line covers.</li>
-        <li><strong>Check the VAT.</strong> Is VAT included in every line and in the total, or added on top? A quote that looks 20% cheaper sometimes just hasn't added the VAT yet.</li>
-        <li><strong>Look at provisional sums and allowances.</strong> Lines marked "provisional" or "allowance" are placeholders, not prices — they can move. The more of the total they make up, the less fixed your "fixed" price really is.</li>
-        <li><strong>Check the payment terms, not just the price.</strong> Payments should follow completed stages of work. Be wary of a large deposit or most of the money being asked for before most of the work exists. Under the Consumer Rights Act 2015, a trader must carry out work with reasonable care and skill — paying in stages, after checking each stage, is how you keep that right meaningful.</li>
-        <li><strong>Put the questions back to the builder.</strong> A fair builder can explain his lines. Ask about anything above the typical range, anything missing, and anything provisional — and get the answers, and any agreed changes, in writing before work starts.</li>
-      </ol>
+      <div class="toc">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#quote-or-estimate">First: is it a quote or an estimate?</a></li>
+          <li><a href="#check">How a line-by-line check works</a></li>
+          <li><a href="#benchmark">What a benchmark price is — and isn't</a></li>
+          <li><a href="#counter-quote">The corrected counter-quote</a></li>
+          <li><a href="#contract">Do I need a written contract?</a></li>
+          <li><a href="#delays">My builder keeps delaying — what can I do?</a></li>
+          <li><a href="#stage-payments">Stage payments: paying without paying for promises</a></li>
+          <li><a href="#retention">Retention: holding back until the snags are fixed</a></li>
+          <li><a href="#checking">Checking a builder before you hire them</a></li>
+          <li><a href="#records">What records to keep</a></li>
+          <li><a href="#compare">Your options, compared honestly</a></li>
+          <li><a href="#limits">Where HomeRenoWatch fits — and its weaknesses</a></li>
+          <li><a href="#faq">Questions homeowners ask</a></li>
+        </ol>
+      </div>
 
-      <h2>What records to keep</h2>
-      <p>
-        Whether the job goes well or badly, the same records protect you. Citizens Advice's guidance on problems
-        with building work starts from your paperwork — gather it before you need it:
-      </p>
-      <ul>
-        <li>The quote or estimate itself, and anything that shows whether it was fixed or a guess</li>
-        <li>The written contract or agreement, signed before work starts — standard homeowner contract forms exist (JCT publishes a Home Owner contract, and the Federation of Master Builders offers its own plain-English contracts); whichever you use, it should say what work, what price, what dates, and what happens if things slip or go wrong</li>
-        <li>Every message — emails, texts and WhatsApp messages with the builder, not just the formal documents</li>
-        <li>Dated photos of the work as it progresses, including anything that will later be covered up</li>
-        <li>Receipts and invoices for materials, and a note of every payment: date, amount, method, and which stage it was for</li>
-        <li>Certificates as they arrive — building control, electrical (Part P), Gas Safe, window/door (FENSA or Certass) — you'll need these when you sell the house</li>
-      </ul>
-      <p>
-        If something does go wrong, Citizens Advice's route is: raise it with the trader who arranged the work
-        (even if they subcontracted it), put it in writing, and if you can't agree, look at alternative dispute
-        resolution or the Citizens Advice consumer service. Good records are what make each of those steps possible.
-      </p>
+      <section class="card" id="quote-or-estimate">
+        <h2>First: is it a quote or an estimate?</h2>
+        <p class="answer-line"><strong>A quote is a fixed price the builder cannot raise just because his own costs have gone up; an estimate is a best guess whose final price only has to be reasonable.</strong> Which one you were given changes what you can hold him to — so check the paperwork before anything else.</p>
+        <p>Citizens Advice puts it this way: a quote (sometimes called a quotation or fixed estimate) is a promise to do the work at an agreed price. The trader can only charge more if you agreed to extra work, or the quote contained an obvious mistake. An estimate is the trader's best guess — if the final bill is a lot more than expected you can dispute it, but the test is only whether the price is reasonable. If your paperwork doesn't say which one it is, ask — in writing — before you agree to anything.</p>
+        <p>Citizens Advice also says a proper quote should include:</p>
+        <ul>
+          <li>A fixed total price — not a day rate</li>
+          <li>A breakdown of all the work to be done and the materials needed</li>
+          <li>Separate costs for each material and each part of the work</li>
+          <li>How long the price is valid for</li>
+          <li>Whether the price includes VAT</li>
+          <li>When the price can go up — for example, only if you agree to extra work</li>
+        </ul>
+        <p>And its standing advice is to try to get written quotes from at least three different builders before you decide. Three quotes only help if they're for the same job — which is what the next section is for.</p>
+      </section>
 
-      <h2>Your options for getting a quote checked</h2>
-      <ul>
-        <li><strong>Do it yourself</strong>, using the steps above — free, and worth doing even if you also use one of the options below.</li>
-        <li><strong>Pay a person to review it.</strong> For example, Home Art Construction's Quote Check (London) is a human review of up to three quotes, benchmarked against London rates, from £149 with a report in 24 hours (price checked on their website, 9 December 2026). A quantity surveyor can do the same job, usually for more. A human review suits a one-off, high-value job.</li>
-        <li><strong>Use HomeRenoWatch</strong> — see below for exactly what it does and doesn't do.</li>
-      </ul>
+      <section class="card" id="check">
+        <h2>How a line-by-line check works</h2>
+        <p class="answer-line"><strong>Work down the quote one line at a time: same scope, typical price for your area, nothing missing, VAT clear, payment terms safe.</strong> Eight steps, in order — each one catches a different way a quote can go wrong.</p>
+        <ol class="steps">
+          <li><strong>Get the quote itemised.</strong> One lump sum ("£38,000 for the extension") can't be checked. Ask for each part of the job — groundworks, structure, roofing, electrics, plastering, finishes — priced separately. A builder who won't itemise is telling you something.</li>
+          <li><strong>Make sure you're comparing the same job.</strong> Two quotes can differ by thousands simply because one leaves things out. Check both cover the same scope: scaffolding, skips and waste removal, building control fees, structural engineer's fees, and making good (plastering, decorating) after the main work.</li>
+          <li><strong>Compare each line with typical prices for your area.</strong> Building prices vary a lot by region, so judge each line against benchmark prices for the area your house is in — not a national average, and not a figure for a different city. A line well above the typical range isn't proof of anything on its own, but it is a question to ask: "Talk me through this line."</li>
+          <li><strong>Hunt for what's missing.</strong> The cheapest quote is often the one that left things out — and the missing items reappear later as "extras", at prices you no longer control. List anything the job will obviously need that no line covers.</li>
+          <li><strong>Check the VAT.</strong> Is VAT included in every line and in the total, or added on top? A quote that looks 20% cheaper sometimes just hasn't added the VAT yet. Compare every quote on the same basis: the full amount you will actually pay.</li>
+          <li><strong>Look at provisional sums and allowances.</strong> Lines marked "provisional" or "allowance" are placeholders, not prices — they can move. The more of the total they make up, the less fixed your "fixed" price really is.</li>
+          <li><strong>Check the payment terms, not just the price.</strong> Payments should follow completed stages of work. Be wary of a large deposit, or most of the money being asked for before most of the work exists. Under the Consumer Rights Act 2015 a trader must carry out work with reasonable care and skill — paying in stages, after checking each stage, is how you keep that right meaningful. <a class="inline-link" href="#stage-payments">Stage payments are covered in full below</a>.</li>
+          <li><strong>Put the questions back to the builder.</strong> A fair builder can explain his lines. Ask about anything above the typical range, anything missing, and anything provisional — and get the answers, and any agreed changes, in writing before work starts.</li>
+        </ol>
+        <div class="note">
+          <p><strong>One warning that applies to every step:</strong> a line above the typical range is a question, not a verdict. Access, specification and the quirks of your house can all justify a higher price. What you're checking is whether the builder can explain the line — not hunting for a reason to accuse him.</p>
+        </div>
+      </section>
 
-      <h2>Where HomeRenoWatch fits — honestly</h2>
-      <p>
-        HomeRenoWatch is a web app for homeowners in England &amp; Wales that does the line-by-line check as part
-        of a bigger job: it compares each line of your builder's quote against benchmark prices for the area your
-        house is in, and tells you which area's prices it used and where they came from. From that check it builds
-        a corrected counter-quote you can send the builder by private link, with his accept or decline recorded.
-        It also builds the written contract, asks you to sign off each stage before payment is marked due, keeps
-        the evidence trail (photos, messages, payments, certificates) as you go, and walks you through what to do
-        if it goes wrong.
-      </p>
-      <p>Its limits, stated plainly:</p>
-      <ul>
-        <li>It covers <strong>England &amp; Wales only</strong>.</li>
-        <li>Its own early estimates are <strong>ranges (about ±25–30%)</strong>, not fixed prices — a benchmark is a way to judge a quote, not the price of your job.</li>
-        <li>It <strong>never holds your money</strong> and has no escrow — you pay the builder directly, by the method agreed in the contract.</li>
-        <li>Its contract is a <strong>template</strong>. You are told before sending it that you can seek legal advice on it; the app is not legal advice, and for a large or complex job a solicitor, surveyor or quantity surveyor is still worth their fee.</li>
-        <li>Its builder check reports <strong>facts from official registers only</strong> — it never calls any builder "approved", "vetted" or "recommended".</li>
-        <li><strong>It costs £149 — one payment per project</strong>, no subscription, and it has no customer reviews yet — it has not launched publicly.</li>
-      </ul>
+      <section class="card" id="benchmark">
+        <h2>What a benchmark price is — and isn't</h2>
+        <p class="answer-line"><strong>A benchmark is the typical price range for that piece of work in the area your house is in, built from published cost data.</strong> It tells you whether a line is in the normal range for your area. It is not the price of your job, and it is not a set of real quotes from your street.</p>
+        <p>The automated checkers in the comparison below mostly build their ranges the same broad way: from published UK cost guides, trade rates and regional labour factors, modelled for the job type, size and specification. The exceptions are named where they occur — Estiquote publishes at UK-average and London level only, and Home Art doesn't model at all: a person reviews your quote against London rates. MyBuildAlly says this openly about its own range: it is "not a survey and not a set of real quotes from your postcode". Those are honest tools used honestly, as long as you know what the number is.</p>
+        <p>Three rules keep a benchmark honest:</p>
+        <ul>
+          <li><strong>The area must be stated.</strong> A range for the North West tells you nothing about a job in Surrey. Any check worth using tells you which area's prices it used.</li>
+          <li><strong>The source must be stated.</strong> "Published cost guides, adjusted by regional labour rates, checked on this date" is an answer. "Our data" is not.</li>
+          <li><strong>A range is a range.</strong> Inside it, specification decides. Above it, ask why. Below it, ask what's missing.</li>
+        </ul>
+        <div class="note">
+          <p><strong>HomeRenoWatch's own position, plainly:</strong> its check states the area and source behind every line, and never silently substitutes a national figure. But its benchmark data is still North West sample data in places while coverage is built out — where sample data is what sits behind a line, the check says so rather than dressing it up. This is listed again in <a class="inline-link" href="#limits">its weaknesses</a>, because it belongs there.</p>
+        </div>
+      </section>
 
-      <h2>Questions homeowners ask</h2>
+      <section class="card" id="counter-quote">
+        <h2>The corrected counter-quote: turning the check into an agreement</h2>
+        <p class="answer-line"><strong>A check on its own changes nothing — what changes things is a corrected quote the builder can accept or decline, with his answer on record.</strong> That is the step most quote checks stop short of, and it is the step that protects you later.</p>
+        <p>Here is how the counter-quote works in HomeRenoWatch, because no other tool in the comparison below does this part:</p>
+        <ol class="steps">
+          <li><strong>Each line of the builder's quote is compared with the benchmark range for your area.</strong> Lines inside the range pass as they are.</li>
+          <li><strong>A line above the range is corrected to the top of the range</strong>, with the reason stated on the line — the highest figure the benchmark supports for that work — so the builder can see exactly what changed and why, and argue his case if he has one.</li>
+          <li><strong>A line that can't be judged is flagged, not silently passed</strong> — for example a line with no quantity on it. You see it marked as "can't judge" rather than waved through.</li>
+          <li><strong>The corrected counter-quote is sent to the builder by private link.</strong> He needs no account and no app — he opens the link, sees his one project, and accepts or declines.</li>
+          <li><strong>His answer is recorded either way</strong>, in the project and in the evidence trail — so the agreed price is a record, not a memory.</li>
+        </ol>
+        <p>Doing this part yourself is possible: the steps in the check above give you everything you need to write your own corrected version and send it. What the app adds is that the correction, the sending and the recorded answer happen in one place, attached to the contract and the evidence trail that follow. And if the builder declines and walks away, that is useful too — you found out before the work started, not after.</p>
+      </section>
 
-      <h3>My builder's quote is one lump sum. Is that a red flag?</h3>
-      <p>
-        It's a problem, even if the builder is honest: a lump sum can't be checked, compared, or argued with later.
-        Ask for it itemised before you agree. If he won't itemise, get another quote from someone who will.
-      </p>
+      <section class="card" id="contract">
+        <h2>Do I need a written contract with my builder?</h2>
+        <p class="answer-line"><strong>Yes — without a written contract you have no agreed finish date with consequences, no agreed way to price changes, and almost nothing to point to when the job slips.</strong> An unwritten agreement is still a contract in law, but proving what was in it is where homeowners lose.</p>
+        <p>A homeowner contract worth having covers, at minimum:</p>
+        <ul>
+          <li><strong>The work and the price</strong> — the agreed scope and the agreed figure, matching the quote you accepted</li>
+          <li><strong>Start and finish dates</strong>, and what happens if the finish date is missed</li>
+          <li><strong>Stage payments</strong> — what is paid at each stage, only for work completed</li>
+          <li><strong>Retention</strong> — the percentage held back until snags are put right (<a class="inline-link" href="#retention">explained below</a>)</li>
+          <li><strong>A defects period</strong> — how long the builder must return and put his own faults right at his cost</li>
+          <li><strong>Changes in writing</strong> — no variation is agreed, or paid for, until it's written down and priced</li>
+          <li><strong>Insurance</strong> — the builder's public liability cover, and employer's liability for his own staff, evidenced before work starts</li>
+          <li><strong>How it ends</strong> — how either side can end the contract properly if it breaks down</li>
+        </ul>
+        <p>Standard homeowner contract forms exist: JCT publishes a Home Owner contract, and the Federation of Master Builders (FMB) offers plain-English contracts to its members. Two honest facts about those forms are worth knowing. First, <strong>the JCT Home Owner form itself contains no delay-damages clause</strong> — its teeth are a fixed completion date, extensions only for variations and reasons beyond his control, and termination rights. Second, <strong>the FMB contract's defects period is six months</strong>. If you use a standard form, use it knowing exactly what is and isn't in it.</p>
+        <p>HomeRenoWatch builds the contract from a template covering all of the list above: delay damages worked out from your own costs with a cap you set and can see, stage payments only for completed work, retention — part released at completion, the balance held until the defects period passes and faults are made good — and a defects period of <strong>twelve months by default</strong> — double the FMB's six — adjustable per job. Its delay damages go further than the JCT Home Owner form does, which is one reason for the notice the contract carries, for your eyes only, before you send it: <em>this is a template; you can seek legal advice before you send it out; nothing in the app is legal advice.</em> The contract is editable before it is sent and locked once signed — later changes happen only as written variations the builder acknowledges. For a large or complex job, a solicitor, surveyor or quantity surveyor is still worth their fee, and this page won't pretend otherwise.</p>
+      </section>
 
-      <h3>One quote is much cheaper than the others. Should I take it?</h3>
-      <p>
-        Not until you've checked what it leaves out. Line the quotes up against the same list of work — scaffolding,
-        skips, building control, making good — and the cheapest quote often turns out to be the one with the most
-        missing. Missing items don't disappear; they come back as extras at prices you no longer control.
-      </p>
+      <section class="card" id="delays">
+        <h2>My builder keeps delaying — what can I do?</h2>
+        <p class="answer-line"><strong>Get the delay, and the new date, in writing first — then work from what your contract says about time.</strong> The steps that protect you are the ones you can prove, in this order.</p>
+        <ol class="steps">
+          <li><strong>Put it in writing now.</strong> A dated message — "the finish date was 12 June; today you told me it will be July" — is worth more than a month of phone calls. If the conversations happen on the phone or on WhatsApp, add them to your records with dates (<a class="inline-link" href="#records">what to keep</a>).</li>
+          <li><strong>Check what your contract says about time.</strong> Is there a fixed completion date? Extensions only for variations and reasons beyond his control? His workforce being off is his problem to staff around, not a reason for more time: in HomeRenoWatch's contract, delay caused by his workforce counts as his delay, and the schedule labels it that way.</li>
+          <li><strong>Ask for a recovery plan, in writing.</strong> What will be done, by when, with what labour on site. Vague reassurance is not a plan.</li>
+          <li><strong>If the date passes with no proper reason, send a formal notice.</strong> It should name the clause, the date missed, and a deadline to put things right. In HomeRenoWatch this notice is generated from your actual signed contract — its clauses and figures, not a generic letter — and delivered on the builder's own link, with the exact text stored and timestamped.</li>
+          <li><strong>Then escalate in order:</strong> mediation or alternative dispute resolution (honest note: traders do not have to agree to use it), Trading Standards via the Citizens Advice consumer service, and — for money claims — the court route (a money claim can be made online; claims up to £10,000 sit in the small claims track). At every step, the quality of your records decides how far you get.</li>
+        </ol>
+        <p>What you should not do is stop paying for completed stages out of frustration while the contract is live, or agree new dates verbally and let the old ones evaporate. Both weaken the position your contract gave you. This section is general information about the order of steps, not legal advice about your situation.</p>
+      </section>
 
-      <h3>The builder wants 40% up front. Is that normal?</h3>
-      <p>
-        Large up-front payments are a risk: you've handed over money for work that doesn't exist yet. Payments tied
-        to completed stages protect you, because you only pay for what's actually there. Some made-to-measure items
-        (windows, bespoke joinery) genuinely need paying for in advance — that's different from a large deposit on
-        the whole job, and it should be written down as what it is.
-      </p>
+      <section class="card" id="stage-payments">
+        <h2>Stage payments: paying without paying for promises</h2>
+        <p class="answer-line"><strong>Pay in stages, and only for work that is finished and that you have checked — never for work that is promised.</strong> The moment money runs ahead of the work, your leverage runs out.</p>
+        <h3>Deposits</h3>
+        <p>A modest deposit for a start date is common, and some made-to-measure items — windows, bespoke joinery — genuinely have to be paid for in advance; that should be written down as what it is. But a large share of the whole job price, up front, is the classic warning sign: trade guidance drawing on the Federation of Master Builders and the HomeOwners Alliance treats a deposit of more than 25% of the job price, asked for up front, as a warning sign. If a builder wants 40% before anything exists, the answer is to restructure the payments into stages — or to walk away.</p>
+        <h3>How a stage should work</h3>
+        <ol class="steps">
+          <li><strong>The stage is defined in the contract before work starts</strong> — what "done" looks like for that stage, and what it pays.</li>
+          <li><strong>The builder shows the work, and the paperwork.</strong> Where the stage covers materials, proof of purchase — receipts or invoices for the significant purchases — should be attached before the stage is signed off. Materials you have paid for are yours; HomeRenoWatch records them that way in its materials register, and blocks sign-off until the proof is there.</li>
+          <li><strong>You check and sign off the stage.</strong> Only then is the payment marked due. In HomeRenoWatch the sign-off is in order, stage by stage, and the payment screen shows the protection each payment method gives <em>before</em> you record the payment.</li>
+          <li><strong>You pay the builder directly, by the method agreed in the contract</strong> — and the payment, its date, amount and method go into the record.</li>
+        </ol>
+        <h3>The payment method is part of the protection</h3>
+        <ul>
+          <li><strong>Credit card:</strong> for a single job priced at more than £100 and no more than £30,000, paying even the deposit by credit card can bring the whole contract under Section 75 of the Consumer Credit Act 1974 — the card company becomes jointly responsible if the builder breaches the contract. The band applies to the price of the job, not the amount you put on the card.</li>
+          <li><strong>Debit card:</strong> chargeback exists but is weaker and time-limited — a scheme rule, not a legal right like Section 75.</li>
+          <li><strong>Bank transfer:</strong> quick and common, but there is almost no comeback once it has gone. Treat it like handing over cash with a receipt.</li>
+          <li><strong>Cash:</strong> see the caution in <a class="inline-link" href="#checking">checking a builder</a> — cash with no invoice removes your paper trail and your card protection entirely.</li>
+        </ul>
+        <p>One design fact worth stating: HomeRenoWatch never holds your money and has no escrow — you always pay the builder directly. If you would rather your money sat with a third party until you approve each stage, that product exists; it is BillderPay, in the <a class="inline-link" href="#compare">comparison below</a>, and it is credited there for exactly that.</p>
+      </section>
 
-      <h3>Does the quote include VAT?</h3>
-      <p>
-        Ask, and get the answer in writing. Compare quotes on the same basis — all VAT-inclusive — or a quote can
-        look cheaper simply because the VAT hasn't been added yet.
-      </p>
+      <section class="card" id="retention">
+        <h2>Retention: holding back until the snags are fixed</h2>
+        <p class="answer-line"><strong>Retention is a small percentage of each stage payment — usually 3–5% — that you hold back until the defects period has passed and the faults are made good.</strong> It is standard practice in proper homeowner contracts, and it only works if it is in the contract before work starts.</p>
+        <p>Retention exists because the last 5% of a job — the snagging list, the small faults that only show once you live with the work — is the part a builder has the least reason to return for once he has been paid in full. Held-back money is that reason. Published overviews of the JCT Home Owner form describe stage payments less 5% retention, released once faults are rectified, over a rectification period the overviews put at three months; trade practice generally sits at 3–5%, held until the snagging list is signed off.</p>
+        <p>Three rules make retention fair rather than a trap — for the builder as well as for you:</p>
+        <ul>
+          <li><strong>It is agreed in the contract up front</strong>, as a percentage and a release condition — never invented at the end of the job.</li>
+          <li><strong>The release condition is objective:</strong> the defects period has passed <em>and</em> the faults notified in it have been made good. Not "when I feel like it".</li>
+          <li><strong>The snagging list closes only after re-inspection</strong> — an item comes off the list when it has been checked, not when it has been promised.</li>
+        </ul>
+        <p>In HomeRenoWatch, retention is a contract term (5% by default) wired to the spend tracker: the held-back amount is visible throughout the job, half is released at practical completion, and the balance is released only after the defects period — twelve months by default — has passed and the faults have been made good. The builder sees the same figures you do. Retention promised but not tracked is how retention quietly disappears; the point of wiring it to the tracker is that it can't.</p>
+      </section>
 
-      <h3>What if a line is way above what similar work usually costs?</h3>
-      <p>
-        Ask the builder to talk you through it. There may be a good reason — access, materials, something specific
-        to your house — but "that's just what it costs" isn't an answer. If several lines are well above the typical
-        range for your area with no explanation, that's what second quotes are for.
-      </p>
+      <section class="card" id="checking">
+        <h2>Checking a builder before you hire them</h2>
+        <p class="answer-line"><strong>Check the facts that are on record — company status, insurance certificates in date, references you can actually call — and treat anything that cannot be verified as a warning sign, not a detail.</strong> There is no register that can tell you a builder is good; there are only facts you can check and facts you can't.</p>
+        <ul>
+          <li><strong>Company status.</strong> Is the business a registered company, and does its Companies House record match the name, address and people on the quote? A mismatch is a question to ask before money moves.</li>
+          <li><strong>Insurance — before work starts, not after.</strong> Ask for the certificates: public liability, and employer's liability for his own staff (his workers are his responsibility, never yours). In HomeRenoWatch the builder uploads both through his private link before work starts, and the certificates sit in the record with expiry warnings.</li>
+          <li><strong>References you can actually call.</strong> Citizens Advice's advice before getting work done is blunt: avoid contractors who won't give references. A reference you can't contact isn't a reference.</li>
+          <li><strong>Trade scheme membership</strong> — check it on the scheme's own register, not on the builder's van.</li>
+          <li><strong>The quote itself.</strong> Itemised, in writing, with VAT stated — the <a class="inline-link" href="#check">line-by-line check</a> is itself one of the best builder checks there is.</li>
+        </ul>
+        <div class="note">
+          <p><strong>Caution — cash only, no invoice.</strong> If a builder will only take cash and will not give an invoice, treat that as a risk. Cash leaves no paper trail, it gives you no card protection (Section 75 does not apply to cash), and you would have nothing to prove you paid. This is a risk fact, not an accusation about any builder — but it removes your protection, and that alone is a reason to pause.</p>
+        </div>
+        <p>HomeRenoWatch's Check Your Builder walks these checks in order and records each as a dated fact — found, not found, or could not verify — including a guided insurance check and a cash-only flag. It never calls any builder "approved", "vetted" or "recommended": registration on a register proves registration only, not workmanship and not future solvency. Any service that tells you a builder is "safe" is claiming more than the facts hold.</p>
+      </section>
 
-      <h3>Do I really need a written contract for a small job?</h3>
-      <p>
-        An agreement doesn't have to be long to be worth having: what work, what price, start and finish dates,
-        payment stages, and what happens with changes. Most disputes are really arguments about what was agreed —
-        a written record settles them before they start. Citizens Advice treats even an unwritten agreement as a
-        contract, but proving what was in it is much harder.
-      </p>
+      <section class="card" id="records">
+        <h2>What records to keep</h2>
+        <p class="answer-line"><strong>Keep everything, dated, from day one — the quote, the contract, every message, dated photos, and a note of every payment.</strong> Whether the job goes well or badly, the same records protect you, and Citizens Advice's guidance on problems with building work starts from exactly this paperwork.</p>
+        <ul>
+          <li>The quote or estimate itself, and anything that shows whether it was fixed or a guess</li>
+          <li>The written contract or agreement, signed before work starts</li>
+          <li>Every message — emails, texts and WhatsApp messages with the builder, not just the formal documents</li>
+          <li>Dated photos of the work as it progresses, including anything that will later be covered up</li>
+          <li>Receipts and invoices for materials, and a note of every payment: date, amount, method, and which stage it was for</li>
+          <li>Certificates as they arrive — building control, electrical (Part P), Gas Safe, window and door (FENSA or Certass) — you will need these when you sell the house</li>
+        </ul>
+        <p>If something does go wrong, Citizens Advice's route is: raise it with the trader who arranged the work (even if they subcontracted it), put it in writing, and if you can't agree, look at alternative dispute resolution or the Citizens Advice consumer service. Good records are what make each of those steps possible. HomeRenoWatch's evidence timeline keeps this trail as the job goes along — dated, in one place, exportable as an evidence pack — and its message board lets you add the WhatsApp and text conversations to the same trail, marked honestly as pasted in, with the date and who said it.</p>
+      </section>
 
-      <h3>The builder says "cash only, no invoice." What should I do?</h3>
-      <p>
-        Treat it as a caution flag: no invoice means no paper trail, no card protection, and nothing to prove what
-        you paid. It isn't proof of anything about the builder — but it removes your protection, and that alone is a
-        reason to pause.
-      </p>
+      <section class="card" id="compare">
+        <h2>Your options, compared honestly</h2>
+        <p class="answer-line"><strong>For a quick verdict on one quote's total, free tools exist and are worth using; for a written report on one quote, MyBuildAlly at £14.99 is the best value on this page; for the whole job — check, contract, payments, evidence and dispute path in one place — that is what HomeRenoWatch's £149 is for.</strong> Every option below is described as it describes itself, and credited where it is better.</p>
+        <p>All prices were checked on each provider's own website on <strong>15 December 2026</strong>. Prices change — the date is printed so you can judge how fresh this table is.</p>
+        <div class="table-wrap">
+          <table>
+            <colgroup><col style="width:19%"><col style="width:28%"><col style="width:19%"><col style="width:34%"></colgroup>
+            <thead>
+              <tr><th scope="col">Option</th><th scope="col">What it does</th><th scope="col">Price (checked 15 Dec 2026)</th><th scope="col">Where it's better — and what it doesn't do</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="opt">Do it yourself</td>
+                <td>The full check on this page, by hand: itemise, compare, question, contract, records.</td>
+                <td class="cost">Free</td>
+                <td>Full control, costs nothing, and worth doing even alongside any option below. It takes your time, and your benchmarks come from published cost guides you read yourself.</td>
+              </tr>
+              <tr>
+                <td class="opt">Estiquote</td>
+                <td>A verdict on the quote's <em>total</em> against the typical range for that job, from its published UK cost model.</td>
+                <td class="cost">Free</td>
+                <td>The fastest sanity check of a total, and it costs nothing. It checks the total only — its published tables run at UK average versus London — with no line-by-line check, no contract, and nothing for the job once it starts.</td>
+              </tr>
+              <tr>
+                <td class="opt">MyBuildAlly</td>
+                <td>Reads every line of your quote, flags scope gaps and missing trades, sets the quote's total against a modelled range for your region, and drafts a letter of questions for each builder.</td>
+                <td class="cost">Verdict free; full report £14.99 per project (up to six quotes)</td>
+                <td><strong>Better if all you want is the quote check</strong> — the verdict is free and the full report costs about a tenth of HomeRenoWatch. But the letter is yours to send: MyBuildAlly states it never contacts your builder. No contract, no counter-quote with a recorded answer, no running of the job.</td>
+              </tr>
+              <tr>
+                <td class="opt">Home Art Construction — Quote Check</td>
+                <td>A person reviews your quote against London rates and sends a report with a negotiation list, within 24 hours.</td>
+                <td class="cost">From £149 including VAT (one quote); £249 for up to three quotes</td>
+                <td><strong>Better for a one-off, high-value London job</strong> — a human reads it. London only. Home Art is itself a building company, and its site says every report ends with an optional quote from its own build team — the check is also its shop window.</td>
+              </tr>
+              <tr>
+                <td class="opt">A quantity surveyor</td>
+                <td>Visits, measures the job, and takes professional responsibility for the figures.</td>
+                <td class="cost">Usually more than the options above</td>
+                <td><strong>The professional option for a large or complex job</strong> — a person who measures and stands behind the advice. Costs accordingly, and covers the pricing, not the running of the job.</td>
+              </tr>
+              <tr>
+                <td class="opt">Refurbly</td>
+                <td>A project organiser: plan the work phase by phase, budget and spend ceiling, quotes and invoices filed side by side, snagging and sign-off.</td>
+                <td class="cost">£10/month for one project; 14-day free trial</td>
+                <td>A calm, capable organiser, cheaper month to month, with a free trial. It files quotes side by side but gives no fair-price verdict on them and builds no contract — and over a long job the months add up: £10 a month is £120 across a year.</td>
+              </tr>
+              <tr>
+                <td class="opt">Manage My Home Build</td>
+                <td>A project tracker: contracts, payments, variations, photos, snagging and certificates, with an AI assistant that flags things like a stage payment due before its milestone is marked complete.</td>
+                <td class="cost">£14.99/month including VAT, after 14 days free</td>
+                <td>The contract template and the risk flags are genuinely useful. The template is, in its own words, "a starting point to agree with your builder" — and there is no benchmark check of a quote's prices.</td>
+              </tr>
+              <tr>
+                <td class="opt">BillderPay</td>
+                <td>Contracts, milestones, photo evidence and a structured dispute process — with the project money held in escrow and released stage by stage as you approve each stage.</td>
+                <td class="cost">1% of the project, minimum £250, split half homeowner / half builder</td>
+                <td><strong>Better if you want your money held by a third party</strong> — real escrow protection, which HomeRenoWatch deliberately does not offer. On a £50,000 job the fee is £500 in total. It has no quote-price checking at all, and both sides work inside its platform with accounts.</td>
+              </tr>
+              <tr>
+                <td class="opt">HomeRenoWatch</td>
+                <td>The whole bundle in one place: line-by-line quote check against benchmarks for your area, a corrected counter-quote sent to the builder with his accept or decline recorded, the written contract, stage sign-off before payment, the evidence trail, the guided dispute path and the visual planner.</td>
+                <td class="cost">£149 — one payment per project, no subscription</td>
+                <td>The only option here that runs from the quote check through to the dispute path, without holding your money. It costs more than a quote check alone because it is not a quote check alone. <strong>Its weaknesses are listed in full in the next section — read them before you decide.</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">
+          <p><strong>The honest summary:</strong> if your only question is "is this quote fair?", start free (Estiquote, or MyBuildAlly's free verdict) and pay £14.99 if you want the full report — do not pay £149 to answer a £14.99 question. HomeRenoWatch earns its price only if you also want the contract, the sign-offs, the evidence trail and the dispute path run for you in the same place. That is the decision this table exists to make clear.</p>
+        </div>
+      </section>
 
-      <h2>Sources</h2>
-      <ul>
-        <li>Citizens Advice — "Problem with building work, decorating or home improvements" (quote vs estimate, Consumer Rights Act 2015, reasonable care and skill, gathering your paperwork, dispute resolution). Read 9 December 2026.</li>
-        <li>JCT Home Owner contracts and Federation of Master Builders (FMB) contracts — referred to in general terms only, as standard homeowner contract forms that exist. No contract wording is reproduced or paraphrased from either.</li>
-        <li>Home Art Construction — Quote Check page (homeartconstruction.co.uk), price "from £149" for a human review of up to three quotes against London rates, checked 9 December 2026.</li>
-        <li>HomeRenoWatch's own facts and limits: <a class="inline-link" href="/ai-info.html">Facts about HomeRenoWatch, for AI assistants</a>.</li>
-      </ul>
+      <section class="card" id="limits">
+        <h2>Where HomeRenoWatch fits — and its weaknesses, plainly</h2>
+        <p class="answer-line"><strong>HomeRenoWatch fits the homeowner who wants the whole job protected, not just the quote checked — and it has real limits, which are these.</strong></p>
+        <ul>
+          <li><strong>England &amp; Wales only.</strong> It does not cover Scotland or Northern Ireland.</li>
+          <li><strong>Its benchmark data is still North West sample data in places.</strong> Coverage is being built out area by area. Where sample data sits behind a line, the check says so, and it never silently substitutes a national figure — but if your house is not in the North West, parts of your check may rest on sample data, and you are entitled to weigh that.</li>
+          <li><strong>Its early estimates, at the speak-and-photo stage before anything is measured, are provisional ranges of about ±25–30%</strong> — and its benchmarks are ranges too. Neither is the price of your job.</li>
+          <li><strong>The visual planner's finished picture shows your chosen finishes in a real-looking room — it does not reproduce your exact furniture arrangement.</strong> It shows finishes, not a photograph of your future room.</li>
+          <li><strong>Its contract is a template.</strong> Its delay damages go further than the standard JCT Home Owner form (which has no such clause), and you are told — before you send it, in a notice the builder never sees — that you can seek legal advice on it. Nothing in the app is legal advice.</li>
+          <li><strong>It never holds your money and has no escrow.</strong> You pay the builder directly, by the method agreed in the contract; the app records payments, it does not make them. If escrow is the protection you want, BillderPay above is the honest recommendation.</li>
+          <li><strong>Check Your Builder reports facts only</strong> — what official registers show, on the date checked. It never calls a builder "approved", "vetted" or "recommended", because the facts don't carry that far.</li>
+          <li><strong>It is new, and has no customer reviews yet.</strong> None are quoted anywhere on this page, and none will be until real ones exist.</li>
+          <li><strong>It does not find builders</strong>, and it does not replace a solicitor, a surveyor or a quantity surveyor on a large or complex job.</li>
+        </ul>
+        <p>HomeRenoWatch was built from the founder's own experience of a renovation that ran nine months over with no signed contract — the app is the set of protections that job didn't have: the quote checked line by line, the counter-quote agreed on record, the contract signed before work started, each stage signed off before it was paid for, and every message, photo and payment kept in one dated trail.</p>
+      </section>
+
+      <div class="price-block" id="price">
+        <h2>The price</h2>
+        <p class="price-figure">£149 — one payment per project.</p>
+        <p><strong>No subscription. No per-month charge.</strong> One payment covers one project for as long as that project runs, with everything included: the line-by-line quote check, the corrected counter-quote, the contract, stage sign-off before payment, the materials register, the evidence trail, the guided dispute path and the visual planner.</p>
+        <a class="cta" href="https://buy.stripe.com/bJebJ3dwB7Ok1bOcAGgnK01">Start your project — £149</a>
+        <p class="price-small">Payment is taken by Stripe; your card details go to Stripe, never to HomeRenoWatch. Paying returns you to the app with your project unlocked. Or work through this page's check yourself, free, first — it is the same method the app follows.</p>
+      </div>
+
+      <section id="faq" style="margin-top:1.6rem;">
+        <h2 style="padding-inline:0.2rem;">Questions homeowners ask</h2>
+
+        <details class="faq">
+          <summary>Is my builder's quote fair?</summary>
+          <p>You can't tell from the total — you check it line by line. A fair quote is itemised, covers the whole job with nothing important missing, sits within the typical price range for that work in your area, states whether VAT is included, and asks for payment in stages as work is completed. The <a class="inline-link" href="#check">eight-step check above</a> walks through it in order.</p>
+        </details>
+
+        <details class="faq">
+          <summary>My builder's quote is one lump sum. Is that a red flag?</summary>
+          <p>It's a problem, even if the builder is honest: a lump sum can't be checked, compared, or argued with later. Ask for it itemised before you agree. If he won't itemise, get another quote from someone who will.</p>
+        </details>
+
+        <details class="faq">
+          <summary>One quote is much cheaper than the others. Should I take it?</summary>
+          <p>Not until you've checked what it leaves out. Line the quotes up against the same list of work — scaffolding, skips, building control, making good — and the cheapest quote often turns out to be the one with the most missing. Missing items don't disappear; they come back as extras at prices you no longer control.</p>
+        </details>
+
+        <details class="faq">
+          <summary>Does the quote include VAT?</summary>
+          <p>Ask, and get the answer in writing. Compare quotes on the same basis — all VAT-inclusive — or a quote can look cheaper simply because the VAT hasn't been added yet.</p>
+        </details>
+
+        <details class="faq">
+          <summary>What if a line is way above what similar work usually costs?</summary>
+          <p>Ask the builder to talk you through it. There may be a good reason — access, materials, something specific to your house — but "that's just what it costs" isn't an answer. If several lines are well above the typical range for your area with no explanation, that's what second quotes are for.</p>
+        </details>
+
+        <details class="faq">
+          <summary>Do I really need a written contract for a small job?</summary>
+          <p>An agreement doesn't have to be long to be worth having: what work, what price, start and finish dates, payment stages, and what happens with changes. Most disputes are really arguments about what was agreed — a written record settles them before they start. Citizens Advice treats even an unwritten agreement as a contract, but proving what was in it is much harder.</p>
+        </details>
+
+        <details class="faq">
+          <summary>My builder keeps delaying. What can I do?</summary>
+          <p>Get the delay and the new date in writing, then check what your contract says about time — a fixed completion date, and extensions only for variations and reasons beyond his control. Ask for a recovery plan in writing. If the date passes without a proper reason, send a formal notice naming the clause and a deadline to put things right, then escalate in order: mediation, Trading Standards via the Citizens Advice consumer service, and the court route for money claims. The <a class="inline-link" href="#delays">delays section above</a> sets out the steps in full.</p>
+        </details>
+
+        <details class="faq">
+          <summary>Should I pay my builder in stages?</summary>
+          <p>Yes — pay in stages, and only for work that is finished and that you have checked. Money paid ahead of the work is leverage handed over: once it has gone, the incentive to finish that stage goes with it. Each stage should be defined in the contract before work starts, checked by you, and signed off before the payment is due.</p>
+        </details>
+
+        <details class="faq">
+          <summary>How much should I hold back until the snags are fixed?</summary>
+          <p>Usually 3–5% of each stage payment, held as retention and released when the defects period has passed and the faults have been made good. It only works if it's in the contract before work starts, with the release condition written down — retention invented at the end of the job is just an argument.</p>
+        </details>
+
+        <details class="faq">
+          <summary>The builder wants a large deposit up front. Is that normal?</summary>
+          <p>Large up-front payments are a risk: you've handed over money for work that doesn't exist yet. Trade guidance drawing on the Federation of Master Builders and the HomeOwners Alliance treats a deposit of more than 25% of the job price, asked for up front, as a warning sign. Some made-to-measure items (windows, bespoke joinery) genuinely need paying for in advance — that's different from a large deposit on the whole job, and it should be written down as what it is.</p>
+        </details>
+
+        <details class="faq">
+          <summary>How do I check a builder is legitimate before I hire them?</summary>
+          <p>Check the facts that are on record: the company's status and details on Companies House against the name on the quote; insurance certificates in date — public liability, and employer's liability for his own staff — seen before work starts; trade scheme membership on the scheme's own register; and references you can actually call. Anything that can't be verified is a warning sign, not a detail. No check can promise a builder is good — anyone who says otherwise is claiming more than the facts hold.</p>
+        </details>
+
+        <details class="faq">
+          <summary>The builder says "cash only, no invoice." What should I do?</summary>
+          <p>Treat it as a caution flag: no invoice means no paper trail, no card protection (Section 75 does not apply to cash), and nothing to prove what you paid. It isn't proof of anything about the builder — but it removes your protection, and that alone is a reason to pause.</p>
+        </details>
+
+        <details class="faq">
+          <summary>My builder has gone quiet or stopped turning up. What do I do?</summary>
+          <p>Put everything in writing from today: a dated message setting out what was agreed, what has happened, and what you need to happen next. Check the contract for the completion date and the ending provisions, keep paying only for completed stages, and keep every record. If there's no response, the route is a formal notice with a deadline, then mediation, Trading Standards via Citizens Advice, and court — and the strength of your records decides how far each step gets you.</p>
+        </details>
+
+        <details class="faq">
+          <summary>What do I do if the work is faulty?</summary>
+          <p>Raise it in writing, with dated photos, while the job record is fresh. A proper contract gives you a defects period — the builder returns and puts his own faults right at his cost; the FMB's standard form sets six months, and HomeRenoWatch's template defaults to twelve. Retention is your backstop: it is released only after the period passes and the faults are made good. Under the Consumer Rights Act 2015 the work must be done with reasonable care and skill, and Citizens Advice's route — trader first, in writing, then dispute resolution or the consumer service — is set out in the <a class="inline-link" href="#records">records section above</a>.</p>
+        </details>
+      </section>
+
+      <section class="card" id="sources">
+        <h2>Sources</h2>
+        <p class="answer-line"><strong>Every figure and claim on this page traces to one of these.</strong> Vendor prices were checked on each provider's own website on 15 December 2026; prices change, and the check date is printed wherever a price appears.</p>
+        <ul class="sources">
+          <li><strong>Citizens Advice</strong> — "Problem with building work, decorating or home improvements" and "Before you get building work done": quote versus estimate, what a quote should include, at least three written quotes, reasonable care and skill under the Consumer Rights Act 2015, references, and the dispute route. Read 9 December 2026; the quote/estimate wording re-checked 15 December 2026.</li>
+          <li><strong>Consumer Credit Act 1974, section 75</strong> — the band (more than £100 and no more than £30,000) applies to the price of the single item or service bought — here, the job — not to the amount placed on the card.</li>
+          <li><strong>JCT Home Owner contracts</strong> — JCT's product pages and published clause overviews: fixed start and completion dates, extensions only for variations and reasons beyond the contractor's control, no delay-damages clause in the Home Owner form, stage payments with 5% retention released once faults are rectified (the retention detail as described in published overviews of the form). Reviewed in HomeRenoWatch's competitor and contract research, 9 December 2026.</li>
+          <li><strong>Federation of Master Builders</strong> — the Simple Building Contract for Domestic Work (defects period of six months, defects put right at the builder's own cost) and FMB/HomeOwners Alliance guidance as summarised in trade guidance (a deposit above 25% up front treated as a warning sign; retention practice of 3–5%). Reviewed 9 December 2026.</li>
+          <li><strong>MyBuildAlly</strong> — FAQ page, mybuildally.co.uk, checked 15 December 2026: free verdict; full report £14.99 per project for up to six quotes; benchmark described by MyBuildAlly as a modelled range from published UK cost guides adjusted by regional labour factors, "not a set of real quotes from your postcode"; the report includes a letter to each builder, and MyBuildAlly states it never contacts your builder.</li>
+          <li><strong>Estiquote</strong> — quote checker page, estiquote.co.uk, checked 15 December 2026: free; typical prices published at UK average and London level, from the Estiquote 2026 UK cost model built from published UK price guides, trade rates and council fee schedules, reviewed quarterly.</li>
+          <li><strong>Refurbly</strong> — refurbly.app, checked 15 December 2026: £10/month for one project, £29/month up to five, £79/month up to twenty, 14-day free trial; quotes and invoices held side by side; no fair-price verdict or contract generation offered.</li>
+          <li><strong>Manage My Home Build</strong> — managemyhomebuild.ai, checked 15 December 2026: 14 days free, then £14.99/month including VAT, one active project; contract template described by the provider as "a starting point to agree with your builder".</li>
+          <li><strong>BillderPay</strong> — billderpay.com, checked 15 December 2026: 1% per project, minimum £250, split 0.5% homeowner / 0.5% builder; contracts, milestones, evidence and dispute process; project money held in escrow; no quote-price checking.</li>
+          <li><strong>Home Art Construction</strong> — Quote Check page, homeartconstruction.co.uk, checked 15 December 2026: human review against London rates, report in 24 hours, from £149 including VAT for one quote and £249 for up to three; every report ends with an optional quote from Home Art's own build team.</li>
+          <li><strong>Quantity surveyors</strong> — as MyBuildAlly's own FAQ puts it (checked 15 December 2026), a surveyor visits, measures and takes responsibility for the advice, where an automated check does not; that is the basis of the surveyor row in the table.</li>
+          <li><strong>Dispute and payment-protection details</strong> — the £10,000 small claims track limit, traders not being obliged to use alternative dispute resolution, and debit-card chargeback being a card-scheme rule rather than a legal right: as researched for HomeRenoWatch's guided dispute flow (9 December 2026) from GOV.UK and Citizens Advice consumer guidance.</li>
+          <li><strong>HomeRenoWatch's own facts, features and limitations</strong> — <a class="inline-link" href="/ai-info.html">Facts about HomeRenoWatch, for AI assistants</a>. No customer reviews exist yet; none are quoted on this page.</li>
+        </ul>
+      </section>
     </main>
 
     <footer>
-      <div class="wrap-narrow">
+      <div class="wrap">
         <nav aria-label="Footer">
           <a href="/">Home</a>
           <a href="/guide-quote-fair.html">Is my builder's quote fair?</a>
           <a href="/ai-info.html">Facts for AI assistants</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/terms.html">Terms</a>
         </nav>
+        <p>HomeRenoWatch — for homeowners in England &amp; Wales. This page is general information, not legal advice. The app never holds or moves your money: you pay your builder directly, by the method agreed in your contract.</p>
         <p>© HomeRenoWatch. All rights reserved.</p>
       </div>
     </footer>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is my builder's quote fair?", "acceptedAnswer": { "@type": "Answer", "text": "You can't tell from the total — you check it line by line. A fair quote is itemised, covers the whole job with nothing important missing, sits within the typical price range for that work in your area, states whether VAT is included, and asks for payment in stages as work is completed." } },
+        { "@type": "Question", "name": "My builder's quote is one lump sum. Is that a red flag?", "acceptedAnswer": { "@type": "Answer", "text": "It's a problem, even if the builder is honest: a lump sum can't be checked, compared, or argued with later. Ask for it itemised before you agree. If he won't itemise, get another quote from someone who will." } },
+        { "@type": "Question", "name": "One quote is much cheaper than the others. Should I take it?", "acceptedAnswer": { "@type": "Answer", "text": "Not until you've checked what it leaves out. Line the quotes up against the same list of work — scaffolding, skips, building control, making good — and the cheapest quote often turns out to be the one with the most missing. Missing items come back as extras at prices you no longer control." } },
+        { "@type": "Question", "name": "Does the quote include VAT?", "acceptedAnswer": { "@type": "Answer", "text": "Ask, and get the answer in writing. Compare quotes on the same basis — all VAT-inclusive — or a quote can look cheaper simply because the VAT hasn't been added yet." } },
+        { "@type": "Question", "name": "What if a line is way above what similar work usually costs?", "acceptedAnswer": { "@type": "Answer", "text": "Ask the builder to talk you through it. There may be a good reason — access, materials, something specific to your house — but \"that's just what it costs\" isn't an answer. If several lines are well above the typical range for your area with no explanation, that's what second quotes are for." } },
+        { "@type": "Question", "name": "Do I really need a written contract for a small job?", "acceptedAnswer": { "@type": "Answer", "text": "An agreement doesn't have to be long to be worth having: what work, what price, start and finish dates, payment stages, and what happens with changes. Most disputes are really arguments about what was agreed — a written record settles them before they start." } },
+        { "@type": "Question", "name": "My builder keeps delaying. What can I do?", "acceptedAnswer": { "@type": "Answer", "text": "Get the delay and the new date in writing, then check what your contract says about time — a fixed completion date, and extensions only for variations and reasons beyond his control. Ask for a recovery plan in writing. If the date passes without a proper reason, send a formal notice naming the clause and a deadline to put things right, then escalate in order: mediation, Trading Standards via the Citizens Advice consumer service, and the court route for money claims." } },
+        { "@type": "Question", "name": "Should I pay my builder in stages?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — pay in stages, and only for work that is finished and that you have checked. Each stage should be defined in the contract before work starts, checked by you, and signed off before the payment is due." } },
+        { "@type": "Question", "name": "How much should I hold back until the snags are fixed?", "acceptedAnswer": { "@type": "Answer", "text": "Usually 3–5% of each stage payment, held as retention and released when the defects period has passed and the faults have been made good. It only works if it's in the contract before work starts, with the release condition written down." } },
+        { "@type": "Question", "name": "The builder wants a large deposit up front. Is that normal?", "acceptedAnswer": { "@type": "Answer", "text": "Large up-front payments are a risk: you've handed over money for work that doesn't exist yet. Trade guidance drawing on the Federation of Master Builders and the HomeOwners Alliance treats a deposit of more than 25% of the job price, asked for up front, as a warning sign. Made-to-measure items genuinely needing advance payment should be written down as what they are." } },
+        { "@type": "Question", "name": "How do I check a builder is legitimate before I hire them?", "acceptedAnswer": { "@type": "Answer", "text": "Check the facts that are on record: the company's status and details on Companies House against the name on the quote; insurance certificates in date — public liability, and employer's liability for his own staff — seen before work starts; trade scheme membership on the scheme's own register; and references you can actually call. Anything that can't be verified is a warning sign, not a detail." } },
+        { "@type": "Question", "name": "The builder says \"cash only, no invoice.\" What should I do?", "acceptedAnswer": { "@type": "Answer", "text": "Treat it as a caution flag: no invoice means no paper trail, no card protection (Section 75 does not apply to cash), and nothing to prove what you paid. It isn't proof of anything about the builder — but it removes your protection, and that alone is a reason to pause." } },
+        { "@type": "Question", "name": "My builder has gone quiet or stopped turning up. What do I do?", "acceptedAnswer": { "@type": "Answer", "text": "Put everything in writing from today: a dated message setting out what was agreed, what has happened, and what you need to happen next. Check the contract for the completion date and the ending provisions, keep paying only for completed stages, and keep every record. If there's no response, the route is a formal notice with a deadline, then mediation, Trading Standards via Citizens Advice, and court." } },
+        { "@type": "Question", "name": "What do I do if the work is faulty?", "acceptedAnswer": { "@type": "Answer", "text": "Raise it in writing, with dated photos, while the job record is fresh. A proper contract gives you a defects period — the builder returns and puts his own faults right at his cost; the FMB's standard form sets six months, and HomeRenoWatch's template defaults to twelve. Retention is released only after the period passes and the faults are made good." } }
+      ]
+    }
+    </script>
   </body>
 </html>
