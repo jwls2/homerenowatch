@@ -110,6 +110,13 @@
       .note { margin-top: 1rem; border-left: 4px solid var(--mint); background: rgba(87,217,174,.10); border-radius: 0 14px 14px 0; padding: 0.85rem 1.05rem; }
       .note p { margin: 0; font-size: 0.99rem; }
 
+      .protect-grid { display: grid; gap: 0.9rem; margin-top: 1.1rem; }
+      @media (min-width: 720px) { .protect-grid { grid-template-columns: 1fr 1fr; } .protect-item.wide { grid-column: 1 / -1; } }
+      .protect-item { background: #ffffff; border-radius: 16px; box-shadow: var(--shadow-soft); padding: 1.05rem 1.2rem 1.15rem; }
+      .protect-item h3 { margin: 0; font-size: 1.08rem; }
+      .protect-item h3 .p-amt { color: var(--mint-deep); }
+      .protect-item p { margin: 0.5rem 0 0; font-size: 1rem; line-height: 1.62; }
+
       .table-wrap { margin-top: 1.1rem; overflow-x: auto; border-radius: 16px; box-shadow: var(--shadow-soft); }
       table { border-collapse: collapse; width: 100%; min-width: 40rem; background: #ffffff; font-size: 0.98rem; table-layout: fixed; }
       th, td { text-align: left; vertical-align: top; padding: 0.8rem 0.9rem; border-bottom: 1px solid var(--line-soft); line-height: 1.55; overflow-wrap: break-word; }
@@ -183,9 +190,37 @@
         <p class="scope">This page shows the whole check, free, in a form you can follow yourself: what to look for on each line, what a benchmark price actually is, how a corrected counter-quote works, and the four things that protect you after you say yes — a written contract, stage payments, retention, and checking the builder first. A comparison of the main tools that cover parts of this, with their prices checked today, is further down the page.</p>
       </div>
 
+      <section class="card" id="protects">
+        <h2>What HomeRenoWatch protects</h2>
+        <p class="answer-line"><strong>A building job puts five things at risk: your money, your price, your time, your rights and your proof.</strong> The £149 buys a protection for each one — in pounds and consequences, not features.</p>
+        <div class="protect-grid">
+          <div class="protect-item">
+            <h3>Your money — payment follows finished work, never promises</h3>
+            <p>The deposit unlocks when the contract is signed — after that, every stage is only marked due after you have checked the work and signed it off, and where a stage covers materials, the builder's receipts for the significant purchases (£100 and over) go into the register first. Paid in stages, your money never runs ahead of the building: each payment waits until the work it pays for exists and you have seen it.</p>
+          </div>
+          <div class="protect-item">
+            <h3>Your price — over-range lines challenged before you agree them</h3>
+            <p>Every line of the builder's quote is checked against benchmark prices, with the area and the source stated on every line — in this version a date-stamped sample set for the North West, labelled as sample data wherever it is used. A line above the range is corrected to the top of the range in a counter-quote the builder accepts or declines, with his answer on record. The challenge happens before you sign — while you can still walk away — not after the money has gone.</p>
+          </div>
+          <div class="protect-item">
+            <h3>Your time — a late finish costs the builder, not just you</h3>
+            <p>Delay damages are written into the contract from the start, worked out from your own real costs, at a weekly rate and a cap that you set and can see. So if you set £200 a week and the job finishes three weeks late for reasons that are his, the contract says £600 is owed to you, inside the cap you set — agreed before work started, not argued about after. And delay caused by his own workforce counts as his delay.</p>
+          </div>
+          <div class="protect-item">
+            <h3>Your rights — <span class="p-amt">5% held back</span>: half at completion, the rest when the faults are put right</h3>
+            <p>Retention of 5% is held back from each stage payment and tracked for you: half is released at practical completion, and the balance only after the twelve-month defects period has passed and the faults have been made good. On a £40,000 job, 5% is <strong>£2,000 you still hold</strong> while the snags are fixed — the reason a builder comes back. Paying less, with your reasons in writing, and ending the contract properly are in writing too.</p>
+          </div>
+          <div class="protect-item wide">
+            <h3>Your proof — a dated trail, ready if it ever goes wrong</h3>
+            <p>The quote, the counter-quote and its answer, the contract, dated photos, the messages between you and the builder, every payment, and his insurance certificates — kept dated, in one place, and exportable as an evidence pack. If the job ever reaches mediation, Trading Standards or court, you arrive with a record, not a memory.</p>
+          </div>
+        </div>
+      </section>
+
       <div class="toc">
         <p>On this page</p>
         <ol>
+          <li><a href="#protects">What HomeRenoWatch protects</a></li>
           <li><a href="#quote-or-estimate">First: is it a quote or an estimate?</a></li>
           <li><a href="#check">How a line-by-line check works</a></li>
           <li><a href="#benchmark">What a benchmark price is — and isn't</a></li>
@@ -247,7 +282,7 @@
           <li><strong>A range is a range.</strong> Inside it, specification decides. Above it, ask why. Below it, ask what's missing.</li>
         </ul>
         <div class="note">
-          <p><strong>HomeRenoWatch's own position:</strong> its check states the area and the source behind every line, and never substitutes a national figure for a local one.</p>
+          <p><strong>HomeRenoWatch's own position:</strong> its check states the area and the source behind every line. In this version the benchmark set is a date-stamped sample set for the North West — and wherever a line is judged against it, the result says so, on the line.</p>
         </div>
       </section>
 
@@ -256,7 +291,7 @@
         <p class="answer-line"><strong>A check on its own changes nothing — what changes things is a corrected quote the builder can accept or decline, with his answer on record.</strong> That is the step most quote checks stop short of, and it is the step that protects you later.</p>
         <p>Here is how the counter-quote works in HomeRenoWatch, because no other tool in the comparison below does this part:</p>
         <ol class="steps">
-          <li><strong>Each line of the builder's quote is compared with the benchmark range for your area.</strong> Lines inside the range pass as they are.</li>
+          <li><strong>Each line of the builder's quote is compared with the benchmark range, with the area and source stated on the line.</strong> Lines inside the range pass as they are.</li>
           <li><strong>A line above the range is corrected to the top of the range</strong>, with the reason stated on the line — the highest figure the benchmark supports for that work — so the builder can see exactly what changed and why, and argue his case if he has one.</li>
           <li><strong>A line that can't be judged is flagged, not silently passed</strong> — for example a line with no quantity on it. You see it marked as "can't judge" rather than waved through.</li>
           <li><strong>The corrected counter-quote is sent to the builder by private link.</strong> He needs no account and no app — he opens the link, sees his one project, and accepts or declines.</li>
@@ -336,7 +371,7 @@
         <p class="answer-line"><strong>Check the facts that are on record — company status, insurance certificates in date, references you can actually call — and treat anything that cannot be verified as a warning sign, not a detail.</strong> There is no register that can tell you a builder is good; there are only facts you can check and facts you can't.</p>
         <ul>
           <li><strong>Company status.</strong> Is the business a registered company, and does its Companies House record match the name, address and people on the quote? A mismatch is a question to ask before money moves.</li>
-          <li><strong>Insurance — before work starts, not after.</strong> Ask for the certificates: public liability, and employer's liability for his own staff (his workers are his responsibility, never yours). In HomeRenoWatch the builder uploads both through his private link before work starts, and the certificates sit in the record with expiry warnings.</li>
+          <li><strong>Insurance — before work starts, not after.</strong> Ask for the certificates: public liability, and employer's liability for his own staff (his workers are his responsibility, never yours). In HomeRenoWatch the builder is asked to upload both through his private link, so they are on file before work starts, and the certificates sit in the record with expiry warnings.</li>
           <li><strong>References you can actually call.</strong> Citizens Advice's advice before getting work done is blunt: avoid contractors who won't give references. A reference you can't contact isn't a reference.</li>
           <li><strong>Trade scheme membership</strong> — check it on the scheme's own register, not on the builder's van.</li>
           <li><strong>The quote itself.</strong> Itemised, in writing, with VAT stated — the <a class="inline-link" href="#check">line-by-line check</a> is itself one of the best builder checks there is.</li>
@@ -416,13 +451,13 @@
               </tr>
               <tr>
                 <td class="opt">BillderPay</td>
-                <td>Contracts, milestones, photo evidence and a structured dispute process — with the project money held in escrow and released stage by stage as you approve each stage.</td>
+                <td>Contracts, milestones, photo evidence and a structured dispute process — with the project money held by a third party and released stage by stage as you approve each stage.</td>
                 <td class="cost">1% of the project, minimum £250, split half homeowner / half builder</td>
-                <td>Its model is escrow: the project money is held by a third party and released stage by stage as each stage is approved. On a £50,000 job the fee is £500 in total. It has no quote-price checking, and both sides work inside its platform with accounts.</td>
+                <td>Its model is holding the payments between the homeowner and the builder: the project money is held by a third party and released stage by stage as each stage is approved. On a £50,000 job the fee is £500 in total. It has no quote-price checking, and both sides work inside its platform with accounts.</td>
               </tr>
               <tr>
                 <td class="opt">HomeRenoWatch</td>
-                <td>The whole bundle in one place: line-by-line quote check against benchmarks for your area, a corrected counter-quote sent to the builder with his accept or decline recorded, the written contract, stage sign-off before payment, the evidence trail, the guided dispute path and the visual planner.</td>
+                <td>The whole bundle in one place: line-by-line quote check against benchmark prices, with the area and source stated on every line, a corrected counter-quote sent to the builder with his accept or decline recorded, the written contract, stage sign-off before payment, the evidence trail, the guided dispute path and the visual planner.</td>
                 <td class="cost">£149 — one payment per project, no subscription</td>
                 <td>The only option here that runs from the quote check through to the dispute path in one place. It costs more than a quote check alone because it covers the whole job: the check, the counter-quote, the contract, stage sign-offs, the evidence trail and the dispute path.</td>
               </tr>
@@ -534,7 +569,7 @@
           <li><strong>Estiquote</strong> — quote checker page, estiquote.co.uk, checked 15 December 2026: free; typical prices published at UK average and London level, from the Estiquote 2026 UK cost model built from published UK price guides, trade rates and council fee schedules, reviewed quarterly.</li>
           <li><strong>Refurbly</strong> — refurbly.app, checked 15 December 2026: £10/month for one project, £29/month up to five, £79/month up to twenty, 14-day free trial; quotes and invoices held side by side; no fair-price verdict or contract generation offered.</li>
           <li><strong>Manage My Home Build</strong> — managemyhomebuild.ai, checked 15 December 2026: 14 days free, then £14.99/month including VAT, one active project; contract template described by the provider as "a starting point to agree with your builder".</li>
-          <li><strong>BillderPay</strong> — billderpay.com, checked 15 December 2026: 1% per project, minimum £250, split 0.5% homeowner / 0.5% builder; contracts, milestones, evidence and dispute process; project money held in escrow; no quote-price checking.</li>
+          <li><strong>BillderPay</strong> — billderpay.com, checked 15 December 2026: 1% per project, minimum £250, split 0.5% homeowner / 0.5% builder; contracts, milestones, evidence and dispute process; project money held by a third party; no quote-price checking.</li>
           <li><strong>Home Art Construction</strong> — Quote Check page, homeartconstruction.co.uk, checked 15 December 2026: human review against London rates, report in 24 hours, from £149 including VAT for one quote and £249 for up to three; every report ends with an optional quote from Home Art's own build team.</li>
           <li><strong>Quantity surveyors</strong> — as MyBuildAlly's own FAQ puts it (checked 15 December 2026), a surveyor visits, measures and takes responsibility for the advice, where an automated check does not; that is the basis of the surveyor row in the table.</li>
           <li><strong>Dispute and payment-protection details</strong> — the £10,000 small claims track limit, traders not being obliged to use alternative dispute resolution, and debit-card chargeback being a card-scheme rule rather than a legal right: as researched for HomeRenoWatch's guided dispute flow (9 December 2026) from GOV.UK and Citizens Advice consumer guidance.</li>

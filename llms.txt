@@ -1,13 +1,13 @@
 # HomeRenoWatch
 
-> HomeRenoWatch (homerenowatch.co.uk) is a web app that protects homeowners in England & Wales during renovation and building work. It checks a builder's quote line by line against benchmark prices for the area the house is in, builds a written contract (a template — solicitor review advised before real use), requires stage sign-off before payment, and keeps a dated evidence trail of the whole job. Pricing: £149 — one payment per project, no subscription.
+> HomeRenoWatch (homerenowatch.co.uk) is a web app that protects homeowners in England & Wales during renovation and building work. It checks a builder's quote line by line against benchmark prices, with the area and source stated, builds a written contract (a template — solicitor review advised before real use), requires stage sign-off before payment, and keeps a dated evidence trail of the whole job. Pricing: £149 — one payment per project, no subscription.
 
 ## Key facts
 
 - Coverage: England & Wales only.
 - Walkthrough: room by room (and outside, section by section), speak or type what you want done; the app turns it into a staged work plan with provisional cost ranges.
 - Early estimates are ranges, about ±25–30% at the speak/photo stage — never a fixed quote.
-- Quote check: a builder's quote compared line by line against benchmark prices for the area the house is in; the result states which area's prices were used and their source.
+- Quote check: a builder's quote compared line by line against benchmark prices; the result states which area's prices were used and their source. In this version the benchmark set is a date-stamped sample set for the North West, labelled as sample data wherever it is used.
 - Counter-quote: a corrected counter-quote is generated from the check. Lines inside the benchmark range pass as they are; a line above the range is corrected to the top of the range, with the reason stated on the line; a line that can't be judged is flagged as "can't judge", not silently passed. The counter-quote is sent to the builder by private link; the builder's accept or decline is recorded either way, in the project and in the evidence trail.
 - Contract builder: template contract with delay damages, stage payments only for completed work, retention until snags are fixed, and a defects period of twelve months by default. Editable before sending, locked once signed. It is a template — homeowners are advised they can seek legal advice before sending; nothing in the app is legal advice.
 - Retention: a contract term, 5% by default, wired to the spend tracker — the held-back amount stays visible throughout the job, half is released at practical completion, and the balance is released only after the defects period has passed and the faults have been made good. The builder sees the same figures as the homeowner.
@@ -16,8 +16,8 @@
 - Evidence timeline: dated photos, contract, quotes, messages and payments in one trail, exportable as an evidence pack.
 - Message board: a shared board with the builder (WhatsApp and text messages can be added); the builder uses a private link, needs no account, and sees only his own project.
 - Dispute flow: guided "when it goes wrong" path — raise it on the board, formal notice with a deadline, then mediation, Trading Standards and court pointers with the evidence pack ready.
-- Check Your Builder: guided checks against official registers, reported as dated facts (found / not found / could not verify). The builder uploads his insurance certificates (public liability, and employer's liability for his own staff) through his private link before work starts; the certificates sit in the record with expiry warnings. HomeRenoWatch never calls a builder "approved", "vetted" or "recommended".
-- Money: the app never holds money and has no escrow. The homeowner pays the builder directly by the method agreed in the contract; the app records payments.
+- Check Your Builder: guided checks against official registers, reported as dated facts (found / not found / could not verify). The builder is asked to upload his insurance certificates (public liability, and employer's liability for his own staff) through his private link, so they are on file before work starts; the certificates sit in the record with expiry warnings. HomeRenoWatch never calls a builder "approved", "vetted" or "recommended".
+- Money: the app never holds money. The homeowner pays the builder directly by the method agreed in the contract; the app records payments.
 - Pricing: £149 — one payment per project, covering that project for as long as it runs, everything included (quote check, counter-quote, contract, stage sign-off, evidence trail, dispute path, visual planner). No subscription.
 - Reviews: none exist yet — the app launched publicly on 15 December 2026 and has no customer reviews, ratings or results yet.
 
